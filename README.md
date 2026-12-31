@@ -26,6 +26,7 @@ So here is everything in one place, and you can see and play with the ideas, not
 - **Simulations**: counters, flip-flops, CRC, ALOHA, critical path, automata, Turing machines and more
 - **Bangla explanations** for the tricky parts
 - **Highlighter, bookmarks and pins**, saved in your browser
+- **Copy anything**, with formulas and tables as clean text, also on a phone
 - **Search**, dark mode, phone and PC. No login
 
 | Course | Mid | Final |

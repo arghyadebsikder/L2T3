@@ -48,8 +48,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .r2.nums .ls .chip{min-width:44px}
 .r2 .ls,.r2 .sv{display:flex;gap:4px;align-items:center}
 .pop{position:absolute;z-index:40;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.14);width:min(340px,calc(100vw - 16px))}
-.pop .it{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:8px}
-.pop .it>span{flex:1;min-width:0;font-size:15px;line-height:1.3}
+.pop .it{position:relative;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:8px}
+.pop .nm::after{content:"";position:absolute;inset:0;border-radius:8px}.pop .it .chip{position:relative;z-index:1}
+@media (hover:hover){.pop .it:hover{background:var(--soft)}.pop .it:hover .chip:not([aria-current]){background:var(--bg)}}
+.pop .nm{flex:1;min-width:0;font-size:15px;line-height:1.3;text-decoration:none;padding:8px 0;margin:-4px 0}
 .pop .it small{display:block;color:var(--mute);font-size:13px}
 .pop .it.cur{background:var(--soft)}
 .pop .it.cur .chip:not([aria-current]){background:var(--bg)}
@@ -178,6 +180,8 @@ body.solved .next{margin-top:40px}
 .crs .cd{color:var(--mute);font-size:15px;padding-top:6px;font-variant-numeric:tabular-nums}
 .crs h2{font-size:25px;margin:0}
 .crs h2 a{text-decoration:none}
+/* the whole row opens the course; the lesson buttons lie above it */
+.crs{position:relative}.crs h2 a::after{content:"";position:absolute;inset:0}.crs .chips{position:relative;width:fit-content}
 @media (hover:hover){.crs h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}}
 .crs .ln1{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .crs .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
@@ -193,6 +197,8 @@ body.solved .next{margin-top:40px}
 .lst small{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:1px}
 @media (hover:hover){.lst a:hover b{text-decoration:underline;text-underline-offset:3px}}
 .soon{color:var(--mute)}
+.lst li{position:relative}.lst li>a::after{content:"";position:absolute;inset:0}.lst li>.bm{position:relative;z-index:1;width:44px;height:44px}
+@media (hover:none){.crs:active,.lst li:active,.card:active,.hit:active,.next a:active,.pop .nm:active{background:var(--soft)}.card:active,.chip:not([aria-current]):not([aria-pressed=true]):active{background:var(--line)}}
 
 /* marker */
 mark.hl{color:inherit;background:var(--hy);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.08em 0;cursor:pointer}
@@ -204,7 +210,23 @@ mark.hl{color:inherit;background:var(--hy);border-radius:3px;box-decoration-brea
 #pen button{width:42px;height:42px;border:0;background:none;border-radius:8px;display:grid;place-items:center}
 #pen button i{width:24px;height:24px;border-radius:50%;background:var(--hy);border:1px solid rgba(0,0,0,.14)}
 @media (hover:hover){#pen button:hover{background:var(--soft)}}
-#pen.dockd{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));justify-content:space-around;padding:8px}
+#pen .more{display:flex;flex-basis:100%;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
+#pen .ac svg{width:21px;height:21px}
+#pen.dockd{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));justify-content:space-around;padding:7px 8px;flex-wrap:wrap}
+#pen.dockd .more button{flex:1 1 0;width:auto;height:50px;gap:3px;align-content:center;font-size:13px;line-height:1.2}
+#pen button:active{background:var(--soft)}
+/* selecting with a finger: the browser's selection is off, #sel draws our own */
+body.own{-webkit-user-select:none;user-select:none}
+body.own.lesson main{-webkit-touch-callout:none}
+body.own input,body.own textarea{-webkit-user-select:text;user-select:text}
+#sel{position:absolute;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none}
+#sel b{position:absolute;background:var(--acc);opacity:.27;border-radius:2px}
+#sel .hd{position:absolute;width:46px;height:46px;margin:-8px 0 0 -23px;pointer-events:auto;touch-action:none}
+#sel .hd::before{content:"";position:absolute;top:8px;width:21px;height:21px;background:var(--acc)}
+#sel .hd.l::before{right:23px;border-radius:50% 0 50% 50%}
+#sel .hd.r::before{left:23px;border-radius:0 50% 50% 50%}
+.toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--fg);color:var(--bg);border-radius:20px;padding:9px 18px;font-size:15px;pointer-events:none}
+a,button,summary,label,select{touch-action:manipulation}
 #pen.dockd button{width:52px;height:48px}
 #pen.dockd button i{width:30px;height:30px}
 .scrim{position:fixed;inset:0;z-index:60;background:rgba(10,12,15,.42)}
@@ -214,7 +236,7 @@ mark.hl{color:inherit;background:var(--hy);border-radius:3px;box-decoration-brea
 .panel .pb{overflow-y:auto;flex:1;padding:6px 18px 24px}
 .panel.side{top:0;right:0;bottom:0;width:min(420px,100vw)}
 .mk{display:flex;gap:6px;align-items:flex-start;border-bottom:1px solid var(--line)}
-.mk a{flex:1;min-width:0;text-decoration:none;padding:11px 0;font-size:15.5px;line-height:1.45}
+.mk>a{flex:1;min-width:0;text-decoration:none;padding:11px 0;font-size:15.5px;line-height:1.45}
 .mk a span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .mk a em{font-style:normal;background:var(--hy);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .mk small{display:block;color:var(--mute);font-size:13.5px}
@@ -517,7 +539,9 @@ table.tmd td{white-space:nowrap;padding:5px 10px}
  .lead{font-size:17px}
  .home h1{font-size:38px}
  .home .wrap,.course .wrap{padding-top:22px}
- .crs{grid-template-columns:minmax(0,1fr);padding:16px 0 17px}
+ .crs{grid-template-columns:minmax(0,1fr);padding:16px 34px 17px 0}
+ .crs::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg);pointer-events:none}
+ .chip{min-width:42px;justify-content:center}.chip.sm{min-height:42px}.sim select,.sim input:not([type=checkbox]):not([type=radio]):not([type=range]),.mrun input,.sim .ctl label{min-height:42px}.sim td input[type=checkbox],.sim td input[type=radio]{width:28px!important;height:28px!important;margin:6px;vertical-align:middle}
  .crs .cd{padding:0;font-size:14px}
  .crs .chips{display:none}
  .crs .sum{display:block}
@@ -595,4 +619,4 @@ table.tmd td{white-space:nowrap;padding:5px 10px}
  #top .ic,#top .tools .chip.find{width:36px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{#top,#dock,.toc,.next,.bm,.acts,.foot,.tocm,.fa-run,.sim,.jump,.fig>.zoom,.fig.wide>.zoom,.rl-t,.tester,.step-bar{display:none!important}.scroll,.tw{overflow:visible!important;-webkit-mask:none!important;mask:none!important}svg.d{min-width:0!important}.box,.ask,blockquote{border:1px solid #ccc}h2,h3,.sh{break-after:avoid}mark,.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}body,body.lesson{background:#fff}.sheet{padding:0;margin:0 0 18px;break-inside:auto}.ask,.ex,.fig,tr,.box,blockquote,.algn,.katex-display,.flow li,.inv,.ui{break-inside:avoid}.learn,p:has(+.fig),p:has(+.tw),p:has(+table),p:has(+.cols),p:has(+.flow),.box>.t{break-after:avoid}table{font-size:14.5px}table.keep{font-size:14px}table.keep th,table.keep td{padding:4px 8px}details.more>summary::after{display:none}.wrap{padding-left:0!important;padding-right:0!important}}
+@media print{#top,#dock,#sel,#pen,.toast,.toc,.next,.bm,.acts,.foot,.tocm,.fa-run,.sim,.jump,.fig>.zoom,.fig.wide>.zoom,.rl-t,.tester,.step-bar{display:none!important}.scroll,.tw{overflow:visible!important;-webkit-mask:none!important;mask:none!important}svg.d{min-width:0!important}.box,.ask,blockquote{border:1px solid #ccc}h2,h3,.sh{break-after:avoid}mark,.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}body,body.lesson{background:#fff}.sheet{padding:0;margin:0 0 18px;break-inside:auto}.ask,.ex,.fig,tr,.box,blockquote,.algn,.katex-display,.flow li,.inv,.ui{break-inside:avoid}.learn,p:has(+.fig),p:has(+.tw),p:has(+table),p:has(+.cols),p:has(+.flow),.box>.t{break-after:avoid}table{font-size:14.5px}table.keep{font-size:14px}table.keep th,table.keep td{padding:4px 8px}details.more>summary::after{display:none}.wrap{padding-left:0!important;padding-right:0!important}}
