@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TCP/IP and addressing · CSE225 · L2T3</title>
+<meta name="description" content="The TCP/IP suite, how it differs from OSI, and the four kinds of address">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/mid/tcp-ip-addressing/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/mid/tcp-ip-addressing/"><meta property="og:title" content="TCP/IP and addressing · CSE225 · L2T3"><meta property="og:description" content="The TCP/IP suite, how it differs from OSI, and the four kinds of address"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse225" data-p="mid" data-s="tcp-ip-addressing">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#suite">The TCP/IP suite</a><a href="#compare">OSI and TCP/IP compared</a><a href="#addresses">Four kinds of address</a><a href="#hop">Which address changes on the way?</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE225 · Lesson 4</p><h1>TCP/IP and addressing</h1><p class="lead">The model the Internet really uses, and the four addresses that get a message to the right program.</p><div class="acts"><button class="chip" data-pin="cse225/mid/tcp-ip-addressing" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#suite">The TCP/IP suite</a></li><li><a href="#compare">OSI and TCP/IP compared</a></li><li><a href="#addresses">Four kinds of address</a></li><li><a href="#hop">Which address changes on the way?</a></li></ul></details></div><section class="sheet" id="suite" data-sec="The TCP/IP suite"><div class="sh"><h2>The TCP/IP suite</h2><span class="src">Slides 3–4</span><button class="bm" data-bm="suite" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>TCP/IP was first defined with <strong>four</strong> layers: host-to-network, internet, transport and application. Compared with OSI we usually say it has <strong>five</strong>: physical, data link, network, transport and application.</p>
+<div class="map"><div class="h">OSI layers</div><div class="h">TCP/IP protocols</div>
+<div><b>Application<br>Presentation<br>Session</b></div><div style="background:var(--warm)"><b>Application</b><small>SMTP, FTP, HTTP, DNS, SNMP, TELNET</small></div>
+<div><b>Transport</b></div><div style="background:var(--ok-s)"><b>Transport</b><small>SCTP, TCP, UDP</small></div>
+<div><b>Network</b></div><div style="background:var(--acc-s)"><b>Network (internet)</b><small>IP, with ICMP, IGMP, ARP and RARP</small></div>
+<div><b>Data link<br>Physical</b></div><div style="background:var(--soft)"><b>Host-to-network</b><small>Whatever the underlying network uses</small></div></div>
+</section>
+<section class="sheet" id="compare" data-sec="OSI and TCP/IP compared"><div class="sh"><h2>OSI and TCP/IP compared</h2><span class="src">Slide 5</span><button class="bm" data-bm="compare" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>OSI</th>
+<th>TCP/IP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seven layers</td>
+<td>Four layers (five when compared with OSI)</td>
+</tr>
+<tr>
+<td>A general reference model that does not depend on any protocol</td>
+<td>Built around the standard protocols of the Internet</td>
+</tr>
+<tr>
+<td>Used mainly as a guide</td>
+<td>A working implementation</td>
+</tr>
+<tr>
+<td>Separate presentation and session layers</td>
+<td>No separate presentation or session layer</td>
+</tr>
+<tr>
+<td>Follows a vertical approach</td>
+<td>Follows a horizontal approach</td>
+</tr>
+<tr>
+<td>The transport layer guarantees delivery of packets</td>
+<td>The transport layer does not always guarantee delivery</td>
+</tr>
+<tr>
+<td>The transport layer is connection-oriented</td>
+<td>The transport layer is both connection-oriented and connectionless</td>
+</tr>
+<tr>
+<td>The network layer is both connection-oriented and connectionless</td>
+<td>The network layer is connectionless</td>
+</tr>
+<tr>
+<td>Services, interfaces and protocols are clearly separated</td>
+<td>They are not clearly separated</td>
+</tr>
+<tr>
+<td>Protocols are hidden and easy to replace</td>
+<td>Replacing a protocol is not easy</td>
+</tr>
+<tr>
+<td>Has a problem fitting protocols into the model</td>
+<td>Does not fit any other set of protocols</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="addresses" data-sec="Four kinds of address"><div class="sh"><h2>Four kinds of address</h2><span class="src">Slides 6–7</span><button class="bm" data-bm="addresses" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Address</th>
+<th>Layer</th>
+<th>Size</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Address"><strong>Physical</strong> (link)</td>
+<td data-l="Layer">Data link</td>
+<td data-l="Size">48 bits for Ethernet</td>
+<td data-l="Example">07:01:02:01:2C:4B</td>
+</tr>
+<tr>
+<td data-l="Address"><strong>Logical</strong> (IP)</td>
+<td data-l="Layer">Network</td>
+<td data-l="Size">32 bits (IPv4) or 128 bits (IPv6)</td>
+<td data-l="Example">132.24.75.9</td>
+</tr>
+<tr>
+<td data-l="Address"><strong>Port</strong></td>
+<td data-l="Layer">Transport</td>
+<td data-l="Size">16 bits</td>
+<td data-l="Example">753</td>
+</tr>
+<tr>
+<td data-l="Address"><strong>Specific</strong></td>
+<td data-l="Layer">Application</td>
+<td data-l="Size">–</td>
+<td data-l="Example"><code>www.daffodilvarsity.edu.bd</code> or an e-mail address</td>
+</tr>
+</tbody></table>
+<h3 id="physical">Physical address</h3>
+<ul>
+<li>The address of a node inside its own LAN or WAN. Also called the link address.</li>
+<li>Ethernet uses 6 bytes, written as 12 hexadecimal digits with a colon after every two.</li>
+<li>It can be <strong>unicast</strong> (one receiver), <strong>multicast</strong> (a group) or <strong>broadcast</strong> (everyone).</li>
+</ul>
+<h3 id="logical">Logical address</h3>
+<ul>
+<li>Works across networks of any kind, so it can identify a host anywhere on the Internet.</li>
+<li>No two public hosts on the Internet can have the same IP address.</li>
+<li>It can also be unicast, multicast or broadcast, with limits on broadcasting.</li>
+</ul>
+<h3 id="port">Port address</h3>
+<ul>
+<li>Many programs run on one computer at the same time. The port number says which <strong>program</strong> a message is for.</li>
+<li>That is how different applications share one network connection.</li>
+<li>A port address is 16 bits and is written as one decimal number.</li>
+</ul>
+<h3 id="specific">Specific address</h3>
+<ul>
+<li>A user-friendly address made for one application. An e-mail address names the receiver of a mail. A URL finds a page on the web.</li>
+<li>It is changed into port and logical addresses before the data is sent.</li>
+</ul>
+</section>
+<section class="sheet" id="hop" data-sec="Which address changes on the way?"><div class="sh"><h2>Which address changes on the way?</h2><span class="src">Slides 9–10</span><button class="bm" data-bm="hop" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Physical addresses change at every hop. Logical and port addresses stay the same</strong> from the source to the destination.</p>
+<div class="sim" data-sim="hops" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="ex"><p class="t">Port addresses in one picture</p>
+<p>Computer A runs three programs with ports a, b and c. Computer P runs two programs with ports j and k. Program <strong>a</strong> on A sends to program <strong>j</strong> on P. Both have the same logical addresses A and P for all programs, so only the <strong>port</strong> tells P’s transport layer to give the message to j and not to k.</p>
+</div>
+<p>This picture was asked in <a href="../../../data-communication-cse225/mid/solved-fall-26/#2b">Fall 26 Q2(b)</a>.</p>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/wave.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dc.js?v=mybksvq3" defer></script>
+</body></html>

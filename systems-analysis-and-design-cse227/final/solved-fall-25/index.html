@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solved Final: Fall 25 · CSE227 · L2T3</title>
+<meta name="description" content="Fitness centre: marketing channels, payment systems, monthly invoice, QR code tests, access control, PERT with a change request">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/solved-fall-25/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/solved-fall-25/"><meta property="og:title" content="Solved Final: Fall 25 · CSE227 · L2T3"><meta property="og:description" content="Fitness centre: marketing channels, payment systems, monthly invoice, QR code tests, access control, PERT with a change request"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson solved" data-c="cse227" data-p="final" data-s="solved-fall-25">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap">
+<main>
+<div class="sheet"><p class="tag">CSE227 Systems Analysis and Design</p><h1>Solved Final: Fall 25</h1><p class="meta">Batch 66 · 40 marks · 2 hours · <a href="https://ourdiu.com/questions/1203" target="_blank" rel="noopener">original paper</a></p><p class="meta">Model answers, not official. Write them in your own words.</p><div class="acts"><button class="chip" data-pin="cse227/final/solved-fall-25" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><nav class="jump" aria-label="Questions"><a href="#1a">Q1</a><a href="#2a">Q2</a><a href="#3i">Q3</a></nav></div><section class="q" id="1a" data-sec="Q1(a)"><div class="sh"><h2>Question 1(a)<span>5 marks · CO1</span></h2><button class="bm" data-bm="1a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/e-commerce/#channels">Channels</a></p>
+<details class="more"><summary>The scenario (Fitness Center Automation System)</summary>
+<p>You have been assigned to develop a Fitness Center Automation System for a 3-branch fitness club that runs in Dhaka, Chattogram and Sylhet. The centers are open from 6 am to 11 pm and provide gym workouts, personal training, group fitness classes and nutrition consultations. The system must handle three membership plans: <strong>Regular (Tk. 2,500/month), Premium (Tk. 4,500/month) and Elite (Tk. 7,000/month)</strong>, along with a mandatory <strong>registration fee of Tk. 3,000</strong>. Optional services include <strong>personal training (Tk. 1,500 per session)</strong> and <strong>nutrition consultations (Tk. 800)</strong> for non-Elite members, while Elite members receive nutrition consultations for free.</p>
+<p>For security, passwords must follow strict strength rules, login is restricted to <strong>one device at a time</strong>, and changing devices needs <strong>OTP</strong> verification. Members are able to schedule group classes with limited seats (Yoga, HIIT, Cardio Dance), and the system must track attendance and generate class occupancy reports. Entry to the fitness center is controlled using a <strong>QR-code digital pass, which becomes inactive if payment is overdue</strong>. Members are also required to complete a health declaration form upon registration, so that the system can recommend appropriate exercises according to medical constraints or health conditions.</p>
+<p>Your task is to design a system that efficiently manages memberships, payments, scheduling, attendance, health data and secure access control across all branches while ensuring a smooth user experience.</p>
+</details>
+<div class="ask">
+<p>Explain how the Fitness Center can use digital marketing channels (email, social media, SMS, app notifications) to promote upcoming classes and boost member engagement.</p>
+</div>
+<p><strong>Plan:</strong> for each channel say <strong>when</strong>, <strong>what</strong> and <strong>why</strong>. The system already has attendance, plans and class seats, so every message can be personal.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Channel</th>
+<th>Use it for</th>
+<th>Example</th>
+<th>Why this channel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Channel"><strong>Email</strong></td>
+<td data-l="Use it for">longer news, once a week</td>
+<td data-l="Example">Sunday: the class plan of the week, a tip from a trainer, the member’s own attendance report</td>
+<td data-l="Why this channel">space for details and pictures, costs almost nothing</td>
+</tr>
+<tr>
+<td data-l="Channel"><strong>Social media</strong></td>
+<td data-l="Use it for">reaching new people and building a community</td>
+<td data-l="Example">30-second video of a HIIT class, a member’s before-and-after story, a live Yoga session on Friday, an event page with “Interested”</td>
+<td data-l="Why this channel">people share it, ads can target people near a branch</td>
+</tr>
+<tr>
+<td data-l="Channel"><strong>SMS</strong></td>
+<td data-l="Use it for">short and urgent</td>
+<td data-l="Example">“Cardio Dance today 7 pm, Sylhet: 3 seats left. Reply YES”</td>
+<td data-l="Why this channel">works without Internet, read within minutes</td>
+</tr>
+<tr>
+<td data-l="Channel"><strong>App notifications</strong></td>
+<td data-l="Use it for">members at the right moment</td>
+<td data-l="Example">“Your Yoga class starts in 2 hours”, “We have not seen you for 7 days. Book a free HIIT trial”</td>
+<td data-l="Why this channel">one tap opens the booking page, free of cost</td>
+</tr>
+</tbody></table>
+<p><strong>A plan for one new class</strong> (Yoga, starts on Monday)</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 624 60" style="--w:624px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M136 27H162"/><path class="ah" d="M162 27L153 31L153 23Z"/><path class="ln" d="M298 27H324"/><path class="ah" d="M324 27L315 31L315 23Z"/><path class="ln" d="M460 27H486"/><path class="ah" d="M486 27L477 31L477 23Z"/><rect x="0" y="2" width="136" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="68" y="23.5" class="b">7 days before</text><text x="68" y="40.5" class="sm">social media video</text><rect x="162" y="2" width="136" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="230" y="23.5" class="b">4 days before</text><text x="230" y="40.5" class="sm">email with schedule</text><rect x="324" y="2" width="136" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="392" y="23.5" class="b">1 day before</text><text x="392" y="40.5" class="sm">app: book now</text><rect x="486" y="2" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="553" y="23.5" class="b">3 hours before</text><text x="553" y="40.5" class="sm">last seats by SMS</text></g></svg></div></figure>
+<p><strong>More engagement:</strong> a monthly challenge (12 visits = a free nutrition consultation), points for bringing a friend, a poll “Which class do you want next?”.</p>
+<p><strong>Rules:</strong> ask for permission, at most one SMS a week, always offer “stop”, and never mention health data in a message.</p>
+<p><strong>Measure:</strong> opened emails, bookings from each channel, and the class occupancy report of the system.</p>
+<div class="box"><p class="t">Answer</p>
+<p><strong>Social media</strong> to attract, <strong>email</strong> to inform, <strong>app notifications</strong> to remind, and <strong>SMS</strong> for the last seats. Together they fill the classes and bring back members who stopped coming.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>শুধু channel-এর নাম না, প্রতিটার জন্য <strong>কখন, কী লেখা হবে, কেন</strong> এই তিনটা জিনিস দাও। গল্পের জিনিস ব্যবহার করো: Yoga, HIIT, Cardio Dance, তিনটা শহর, limited seat।</p>
+</div>
+</section>
+<section class="q" id="1b" data-sec="Q1(b)"><div class="sh"><h2>Question 1(b)<span>3 marks · CO1</span></h2><button class="bm" data-bm="1b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/e-commerce/#payment">Electronic payment</a></p>
+<div class="ask">
+<p>The system processes online payments for memberships and training fees. Compare three electronic payment systems and argue which is most suitable for this fitness center.</p>
+</div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Mobile financial service (bKash, Nagad)</th>
+<th>Credit / debit card</th>
+<th>Bank transfer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">How</td>
+<td data-l="Mobile financial service (bKash, Nagad)">wallet on the phone, PIN and OTP</td>
+<td data-l="Credit / debit card">card through a payment gateway</td>
+<td data-l="Bank transfer">from account to account</td>
+</tr>
+<tr>
+<td data-l="">Speed</td>
+<td data-l="Mobile financial service (bKash, Nagad)">confirmed within seconds</td>
+<td data-l="Credit / debit card">within seconds</td>
+<td data-l="Bank transfer">minutes to a day</td>
+</tr>
+<tr>
+<td data-l="">Who has it</td>
+<td data-l="Mobile financial service (bKash, Nagad)">almost every member</td>
+<td data-l="Credit / debit card">mostly people with a bank account</td>
+<td data-l="Bank transfer">people with online banking</td>
+</tr>
+<tr>
+<td data-l="">Monthly payment</td>
+<td data-l="Mobile financial service (bKash, Nagad)">the app sends a reminder, one tap</td>
+<td data-l="Credit / debit card">can be charged <strong>automatically</strong></td>
+<td data-l="Bank transfer">must be done by hand each month</td>
+</tr>
+<tr>
+<td data-l="">Cost for the club</td>
+<td data-l="Mobile financial service (bKash, Nagad)">about 1–2%</td>
+<td data-l="Credit / debit card">about 1.5–3%</td>
+<td data-l="Bank transfer">very low</td>
+</tr>
+<tr>
+<td data-l="">Weak point</td>
+<td data-l="Mobile financial service (bKash, Nagad)">daily limits</td>
+<td data-l="Credit / debit card">card data must be protected</td>
+<td data-l="Bank transfer">nobody knows at once whether it is paid</td>
+</tr>
+</tbody></table>
+<p><strong>What does this club need?</strong> Small amounts every month (Tk. 2,500 to 7,000), quick confirmation, because the <strong>QR pass must become active at once</strong>, and members in three cities.</p>
+<ul>
+<li>Bank transfer is too slow for the QR pass.</li>
+<li>Cards are good for automatic payment, but many members have none.</li>
+<li>Mobile financial services confirm at once and nearly everybody has them.</li>
+</ul>
+<div class="box"><p class="t">Answer</p>
+<p><strong>Mobile financial service</strong> is the most suitable main method. Offer <strong>cards as the second choice</strong> for Elite members who want automatic monthly payment.</p>
+</div>
+</section>
+<section class="q" id="2a" data-sec="Q2(a)"><div class="sh"><h2>Question 2(a)<span>5 marks · CO2</span></h2><button class="bm" data-bm="2a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/input-output-design/#invoice">Invoice</a></p>
+<div class="ask">
+<p>Design a <strong>Monthly Payment Invoice</strong> for the members. It may include Invoice Number, Member Details, Base Membership Fee, Registration Fee (if applicable), Optional Services (PT Sessions, Nutrition Consultations), Discount (if any), Total Payable Amount, Payment Status (Paid/Unpaid), Due Date, Payment Gateway Reference ID.</p>
+</div>
+<p><strong>Example:</strong> a new Premium member in her first month with 4 training sessions and 1 nutrition consultation.</p>
+<div class="inv"><div class="ih"><div><b>FITZONE CLUB</b><small>Dhaka · Chattogram · Sylhet · 09600-000000</small></div><strong>MONTHLY INVOICE</strong></div><div class="im"><p><span>Invoice no.</span><b>FZ-2026-11-0286</b></p><p><span>Billing month</span><b>November 2026</b></p><p><span>Invoice date</span><b>01 Nov 2026</b></p><p><span>Due date</span><b>07 Nov 2026</b></p></div><div class="ivc"><div><h5>Member</h5><p><span>Name</span><b>Nusrat Jahan</b></p><p><span>Member ID</span><b>CTG-01457</b></p><p><span>Mobile</span><b>01911-000000</b></p></div><div><h5>Membership</h5><p><span>Plan</span><b>Premium</b></p><p><span>Branch</span><b>Chattogram</b></p><p><span>Joined</span><b>01 Nov 2026</b></p></div></div><div class="tw"><table class="itb"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount (Tk)</th></tr></thead><tbody><tr><td>Base membership fee, Premium</td><td>1</td><td>4,500</td><td>4,500</td></tr><tr><td>Registration fee (first month only)</td><td>1</td><td>3,000</td><td>3,000</td></tr><tr><td>Personal training session</td><td>4</td><td>1,500</td><td>6,000</td></tr><tr><td>Nutrition consultation</td><td>1</td><td>800</td><td>800</td></tr></tbody></table></div><div class="is"><i class="stp">PAID</i><div><p><span>Subtotal</span><b>14,300</b></p><p><span>Discount: welcome offer, 10% of base fee</span><b>−450</b></p><p class="tot"><span>Total payable</span><b>13,850</b></p></div></div><div class="ift"><p>Paid on 03 Nov 2026 by bKash · Payment gateway reference ID: PG-88F2-41C7</p><p>The QR pass stops working when an invoice is unpaid after the due date.</p></div></div>
+<p><strong>What changes for other members</strong></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Member</th>
+<th>Base fee</th>
+<th>Registration</th>
+<th>Nutrition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Regular</td>
+<td>2,500</td>
+<td>only in the first month</td>
+<td>800 each</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>4,500</td>
+<td>only in the first month</td>
+<td>800 each</td>
+</tr>
+<tr>
+<td>Elite</td>
+<td>7,000</td>
+<td>only in the first month</td>
+<td><strong>0 (free)</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4500</mn><mo>+</mo><mn>3000</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>1500</mn><mo>+</mo><mn>800</mn><mo>−</mo><mn>450</mn><mo>=</mo><mrow><mn mathvariant="bold">13</mn><mtext> </mtext><mn mathvariant="bold">850</mn></mrow></mrow><annotation encoding="application/x-tex">4500+3000+4\times1500+800-450=\mathbf{13\,850}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">800</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">450</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">13</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">850</span></span></span></span></span> Tk. All ten items of the question are on the invoice.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>এখানে দামগুলো scenario-তেই দেওয়া আছে, তাই নিজের মতো দাম বসানো যাবে না। Registration fee শুধু <strong>প্রথম মাসে</strong>, আর Elite হলে nutrition <strong>0</strong>। এই দুইটা নিয়ম দেখালে examiner খুশি হবেন।</p>
+</div>
+</section>
+<section class="q" id="2b" data-sec="Q2(b)"><div class="sh"><h2>Question 2(b)<span>7 marks · CO2</span></h2><button class="bm" data-bm="2b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/system-testing/#cases">Test case design</a></p>
+<div class="ask">
+<p>Create test cases and test data required to evaluate the functionality of the <strong>QR-code-based login/access system</strong>.</p>
+</div>
+<p><strong>Plan:</strong> read the rules in the scenario. Each rule gives at least one valid and one invalid test: payment on time, one device only, OTP for a new device, open 6 am to 11 pm, three branches.</p>
+<p><strong>Common test data:</strong> member CTG-01457 (Premium, paid until 30 Nov, due date 07 Dec), phone P1, branch Chattogram.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Description</th>
+<th>Test data</th>
+<th>Expected result</th>
+<th>Actual result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr class="grp"><td colspan="6"><strong>Valid</strong></td></tr>
+<tr>
+<td data-l="Test ID">TC‑01</td>
+<td data-l="Description">Normal entry</td>
+<td data-l="Test data">Valid QR on phone P1, 05 Dec, 5 pm</td>
+<td data-l="Expected result">Gate opens, attendance saved</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑02</td>
+<td data-l="Description">Entry at another branch</td>
+<td data-l="Test data">Same QR at Sylhet</td>
+<td data-l="Expected result">Gate opens, branch “Sylhet” saved</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑03</td>
+<td data-l="Description">Login on a new phone</td>
+<td data-l="Test data">Phone P2, right OTP 482913</td>
+<td data-l="Expected result">P2 works, P1 is logged out</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr class="grp"><td colspan="6"><strong>Boundary</strong></td></tr>
+<tr>
+<td data-l="Test ID">TC‑04</td>
+<td data-l="Description">Last day of payment</td>
+<td data-l="Test data">Unpaid, 07 Dec, 11 pm</td>
+<td data-l="Expected result">Gate opens</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑05</td>
+<td data-l="Description">First overdue day</td>
+<td data-l="Test data">Unpaid, 08 Dec, 6 am</td>
+<td data-l="Expected result">“Payment overdue”, gate stays closed</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑06</td>
+<td data-l="Description">Opening hour</td>
+<td data-l="Test data">5:59 am and 6:00 am</td>
+<td data-l="Expected result">Closed at 5:59, opens at 6:00</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑07</td>
+<td data-l="Description">Paid a minute ago</td>
+<td data-l="Test data">Overdue member pays at 6:10 pm, scans at 6:11 pm</td>
+<td data-l="Expected result">Pass is active again</td>
+<td data-l="Actual result">Still blocked for 10 minutes</td>
+<td data-l="Status"><strong>Fail</strong></td>
+</tr>
+<tr class="grp"><td colspan="6"><strong>Invalid</strong></td></tr>
+<tr>
+<td data-l="Test ID">TC‑08</td>
+<td data-l="Description">Unknown or damaged QR</td>
+<td data-l="Test data">Random QR code</td>
+<td data-l="Expected result">“Code not valid”, attempt recorded</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑09</td>
+<td data-l="Description">Screenshot sent to a friend</td>
+<td data-l="Test data">Picture of the QR, 2 minutes old</td>
+<td data-l="Expected result">“Code expired” (the code changes every 30 seconds)</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑10</td>
+<td data-l="Description">Same pass twice</td>
+<td data-l="Test data">Second scan while the member is inside</td>
+<td data-l="Expected result">“Already inside”, staff is called</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑11</td>
+<td data-l="Description">Wrong OTP on a new phone</td>
+<td data-l="Test data">000000, three times</td>
+<td data-l="Expected result">Account locked for 15 minutes, SMS to the member</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑12</td>
+<td data-l="Description">Scanner offline</td>
+<td data-l="Test data">Network cut for 5 minutes</td>
+<td data-l="Expected result">Scanner uses its saved list, sends the data later</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Answer</p>
+<p>12 cases: 3 valid, 4 boundary, 5 invalid. <strong>TC‑07 failed</strong> in this example: the payment status reaches the gate too late. It is reported, fixed and tested again.</p>
+</div>
+<div class="box"><p class="t">Assumptions</p>
+<p>The scenario does not say how long a QR code is valid or when an account is locked. The 30 seconds, 3 tries and 15 minutes are my choice. Write your own assumptions above the table.</p>
+</div>
+</section>
+<section class="q" id="2c" data-sec="Q2(c)"><div class="sh"><h2>Question 2(c)<span>5 marks · CO2</span></h2><button class="bm" data-bm="2c" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/information-security/#tools">Tools</a>, <a href="../../../systems-analysis-and-design-cse227/final/information-security/#answers">Attack and defence</a></p>
+<div class="ask">
+<p>Analyze the system and outline a security and access control strategy that protects member information and prevents unauthorized access to facilities.</p>
+</div>
+<p><strong>Step 1. What must be protected?</strong></p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Asset</th>
+<th>Danger</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Health declarations</td>
+<td>very private, a leak hurts the member</td>
+</tr>
+<tr>
+<td>Personal data, payments</td>
+<td>identity theft, fraud</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>shared or stolen passwords</td>
+</tr>
+<tr>
+<td>The building</td>
+<td>entry without membership or payment</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 2. Three layers of defence</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Measure</th>
+<th>How it protects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Layer"><strong>1. Who are you?</strong> (authentication)</td>
+<td data-l="Measure">strong passwords (8+ characters, A–Z, a–z, 0–9, symbol), <strong>one device at a time</strong>, <strong>OTP</strong> for a new device</td>
+<td data-l="How it protects">a stolen password alone is not enough, accounts cannot be shared</td>
+</tr>
+<tr>
+<td data-l="Layer"><strong>2. What may you see?</strong> (authorization)</td>
+<td data-l="Measure"><strong>role-based access control</strong></td>
+<td data-l="How it protects">everybody sees only what the job needs</td>
+</tr>
+<tr>
+<td data-l="Layer"><strong>3. May you enter?</strong> (physical)</td>
+<td data-l="Measure">QR pass that changes every 30 seconds, checked against payment and identity, turnstile, photo on the guard’s screen, CCTV</td>
+<td data-l="How it protects">no entry with a screenshot, with an overdue payment or for a second person</td>
+</tr>
+</tbody></table>
+<p><strong>Step 3. Roles</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Role</th>
+<th>Own profile</th>
+<th>Health data</th>
+<th>Payments</th>
+<th>Class lists</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Role">Member</td>
+<td data-l="Own profile">yes</td>
+<td data-l="Health data">own only</td>
+<td data-l="Payments">own only</td>
+<td data-l="Class lists">book</td>
+<td data-l="Settings">no</td>
+</tr>
+<tr>
+<td data-l="Role">Trainer</td>
+<td data-l="Own profile">yes</td>
+<td data-l="Health data"><strong>only of own trainees</strong></td>
+<td data-l="Payments">no</td>
+<td data-l="Class lists">own classes</td>
+<td data-l="Settings">no</td>
+</tr>
+<tr>
+<td data-l="Role">Reception</td>
+<td data-l="Own profile">yes</td>
+<td data-l="Health data">no</td>
+<td data-l="Payments">status only</td>
+<td data-l="Class lists">yes</td>
+<td data-l="Settings">no</td>
+</tr>
+<tr>
+<td data-l="Role">Accountant</td>
+<td data-l="Own profile">yes</td>
+<td data-l="Health data">no</td>
+<td data-l="Payments">yes</td>
+<td data-l="Class lists">no</td>
+<td data-l="Settings">no</td>
+</tr>
+<tr>
+<td data-l="Role">Admin</td>
+<td data-l="Own profile">yes</td>
+<td data-l="Health data">no</td>
+<td data-l="Payments">yes</td>
+<td data-l="Class lists">yes</td>
+<td data-l="Settings">yes, every action is logged</td>
+</tr>
+</tbody></table>
+<p><strong>Step 4. Protecting the data itself</strong></p>
+<ul>
+<li><strong>Encryption:</strong> HTTPS on the way, encrypted storage for health data. Card data stays with the payment gateway.</li>
+<li><strong>Audit log:</strong> who opened which record, and when. Strange behaviour gives an alarm.</li>
+<li><strong>Firewall, antivirus, updates, daily backup</strong> in a second place.</li>
+<li><strong>People:</strong> training for the staff, agreement of the member before health data is collected, accounts closed on the day someone leaves.</li>
+</ul>
+<div class="box"><p class="t">Answer</p>
+<p>Combine <strong>strong login (password + one device + OTP)</strong>, <strong>role-based access</strong> so that health data is seen only by the member and the own trainer, <strong>encryption and logging</strong>, and a <strong>changing QR pass linked to the payment status</strong> at the gate.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>তিনটা প্রশ্ন দিয়ে উত্তর সাজাও: <strong>তুমি কে?</strong> (login, OTP), <strong>তুমি কী দেখতে পারবে?</strong> (role), <strong>তুমি কি ঢুকতে পারবে?</strong> (QR, gate)। তারপর তথ্যের জন্য encryption আর backup যোগ করো।</p>
+</div>
+</section>
+<section class="q" id="3i" data-sec="Q3 I"><div class="sh"><h2>Question 3 I<span>4 marks · CO3</span></h2><button class="bm" data-bm="3i" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#method">Five steps</a></p>
+<div class="ask">
+<p>The following table shows the time and dependency of the different activities to complete the system.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Activity</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+<th>H</th>
+<th>I</th>
+<th>J</th>
+<th>K</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dependency</td>
+<td>–</td>
+<td>A</td>
+<td>–</td>
+<td>A, C</td>
+<td>B</td>
+<td>C</td>
+<td>D, E</td>
+<td>D, F</td>
+<td>G, H</td>
+<td>E, F</td>
+<td>I, J</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>5</td>
+<td>7</td>
+<td>4</td>
+<td>6</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>8</td>
+<td>6</td>
+<td>7</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p><strong>I.</strong> Draw the complete PERT diagram showing all dependencies. Do not skip nodes, label all activities and arrows clearly.</p>
+</div>
+
+<p><strong>Plan:</strong> six activities wait for two others: D, G, H, I, J and K. At each of these places dummies are needed.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d pert" viewBox="0 0 724 360" style="--w:724px" role="img" aria-label="Network diagram. Critical path A-B-E-G-I-K, 31 weeks"><path class="ln" d="M138 61L138 117" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M138 122L143 112L133 112Z"/><path class="ln" d="M138 215L138 159" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M138 154L133 164L143 164Z"/><path class="ln" d="M265 138L341 138" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M346 138L336 133L336 143Z"/><path class="ln" d="M261.6 147.5L345.8 216.7" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M349.6 219.8L345.1 209.6L338.7 217.4Z"/><path class="ln" d="M265 230L341 230" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M346 230L336 225L336 235Z"/><path class="ln" d="M474 215L474 159" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M474 154L469 164L479 164Z"/><path class="ln" d="M367.6 59.9L466.1 302.5" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M468 307.2L468.9 296L459.6 299.8Z"/><path class="ln" d="M263.9 235.7L454.6 314" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M459.2 315.9L451.8 307.5L448 316.7Z"/><path class="ln" d="M586 307L586 159" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M586 154L581 164L591 164Z"/><path class="ln" d="M362 61L362 117" style="stroke:var(--acc);stroke-width:2.8;stroke-dasharray:6 5"/><path class="ah" d="M362 122L367 112L357 112Z" style="fill:var(--acc)"/><path class="ln" d="M37.6 147.5L121.8 216.7" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M125.6 219.8L121.1 209.6L114.7 217.4Z"/><path class="ln" d="M153 138L229 138" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M234 138L224 133L224 143Z"/><path class="ln" d="M153 230L229 230" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M234 230L224 225L224 235Z"/><path class="ln" d="M377 230L453 230" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M458 230L448 225L448 235Z"/><path class="ln" d="M489 322L565 322" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M570 322L560 317L560 327Z"/><path class="ln" d="M37.6 128.5L121.8 59.3" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M125.6 56.2L114.7 58.6L121.1 66.4Z" style="fill:var(--acc)"/><path class="ln" d="M153 46L229 46" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M234 46L224 41L224 51Z" style="fill:var(--acc)"/><path class="ln" d="M265 46L341 46" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M346 46L336 41L336 51Z" style="fill:var(--acc)"/><path class="ln" d="M377 138L453 138" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M458 138L448 133L448 143Z" style="fill:var(--acc)"/><path class="ln" d="M489 138L565 138" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M570 138L560 133L560 143Z" style="fill:var(--acc)"/><path class="ln" d="M601 138L677 138" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M682 138L672 133L672 143Z" style="fill:var(--acc)"/><text x="147" y="96" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₁</text><text x="147" y="188" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₂</text><text x="306" y="130" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₅</text><text x="313.6" y="178.7" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₆</text><text x="306" y="222" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₃</text><text x="483" y="188" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₉</text><text x="429.1" y="183.5" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₈</text><text x="366.6" y="268.9" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₄</text><text x="595" y="234" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₁₀</text><text x="353" y="96" class="sm" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₇</text><g transform="translate(82 184) rotate(39.4)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">0–4–4</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">C (4)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">6–4–2</text></g><g transform="translate(194 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">5–6–11</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">D (6)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">12–6–6</text></g><g transform="translate(194 230) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">4–5–9</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">F (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">12–5–7</text></g><g transform="translate(410.4 230) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">11–8–19</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">H (8)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">20–8–12</text></g><g transform="translate(530 322) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">16–7–23</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">J (7)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">26–7–19</text></g><g transform="translate(82 92) rotate(-39.4)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">0–5–5</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">A (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">5–5–0</text></g><g transform="translate(194 46) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">5–7–12</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">B (7)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">12–7–5</text></g><g transform="translate(306 46) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">12–4–16</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">E (4)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">16–4–12</text></g><g transform="translate(429.4 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">16–4–20</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">G (4)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">20–4–16</text></g><g transform="translate(530 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">20–6–26</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">I (6)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">26–6–20</text></g><g transform="translate(642 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">26–5–31</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">K (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">31–5–26</text></g><circle cx="26" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="26" y="143" class="b">0</text><circle cx="138" cy="46" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="138" y="51" class="b">1</text><circle cx="250" cy="46" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="250" y="51" class="b">4</text><circle cx="138" cy="230" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="138" y="235" class="b">2</text><circle cx="138" cy="138" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="138" y="143" class="b">3</text><circle cx="250" cy="138" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="250" y="143" class="b">6</text><circle cx="362" cy="46" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="362" y="51" class="b">7</text><circle cx="250" cy="230" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="250" y="235" class="b">5</text><circle cx="362" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="362" y="143" class="b">8</text><circle cx="474" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="474" y="143" class="b">12</text><circle cx="362" cy="230" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="362" y="235" class="b">9</text><circle cx="474" cy="230" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="474" y="235" class="b">11</text><circle cx="586" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="586" y="143" class="b">14</text><circle cx="474" cy="322" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="474" y="327" class="b">10</text><circle cx="586" cy="322" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="586" y="327" class="b">13</text><circle cx="698" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="698" y="143" class="b">15</text></svg></div><figcaption>Above: ES–time–EF. Below: LF–time–LS. Critical events 0 → 1 → 4 → 7 → 8 → 12 → 14 → 15.</figcaption></figure>
+<div class="box"><p class="t">Answer</p>
+<p>The network has 16 events, 11 activities and 10 dummies. No dependency of the table is missing.</p>
+</div>
+<div class="box"><p class="t">Fewer dummies are also right</p>
+<p>H and G start in different events, so H may also end directly where G ends, without a dummy. The same is true for J and I. The slides always use a dummy, so this drawing does too.</p>
+</div>
+</section>
+<section class="q" id="3ii" data-sec="Q3 II"><div class="sh"><h2>Question 3 II<span>4 marks · CO3</span></h2><button class="bm" data-bm="3ii" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#method">Five steps</a></p>
+<div class="ask">
+<p>Show forward and backward calculation and determine the Early Start (ES), Early Finish (EF), Late Start (LS) and Late Finish (LF) of all activities.</p>
+</div>
+<p><strong>Forward pass:</strong> ES = the largest EF of what it waits for.</p>
+<div class="tw"><table class="keep cpm fwd"><thead><tr><th>Activity</th><th>Time</th><th>Waits for</th><th>ES</th><th>EF = ES + time</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>5</td><td>–</td><td><strong>0</strong></td><td>0 + 5 = <strong>5</strong></td></tr><tr><td><strong>B</strong></td><td>7</td><td>A</td><td>EF of A = <strong>5</strong></td><td>5 + 7 = <strong>12</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>–</td><td><strong>0</strong></td><td>0 + 4 = <strong>4</strong></td></tr><tr><td><strong>D</strong></td><td>6</td><td>A, C</td><td>max(5, 4) = <strong>5</strong></td><td>5 + 6 = <strong>11</strong></td></tr><tr><td><strong>E</strong></td><td>4</td><td>B</td><td>EF of B = <strong>12</strong></td><td>12 + 4 = <strong>16</strong></td></tr><tr><td><strong>F</strong></td><td>5</td><td>C</td><td>EF of C = <strong>4</strong></td><td>4 + 5 = <strong>9</strong></td></tr><tr><td><strong>G</strong></td><td>4</td><td>D, E</td><td>max(11, 16) = <strong>16</strong></td><td>16 + 4 = <strong>20</strong></td></tr><tr><td><strong>H</strong></td><td>8</td><td>D, F</td><td>max(11, 9) = <strong>11</strong></td><td>11 + 8 = <strong>19</strong></td></tr><tr><td><strong>I</strong></td><td>6</td><td>G, H</td><td>max(20, 19) = <strong>20</strong></td><td>20 + 6 = <strong>26</strong></td></tr><tr><td><strong>J</strong></td><td>7</td><td>E, F</td><td>max(16, 9) = <strong>16</strong></td><td>16 + 7 = <strong>23</strong></td></tr><tr><td><strong>K</strong></td><td>5</td><td>I, J</td><td>max(26, 23) = <strong>26</strong></td><td>26 + 5 = <strong>31</strong></td></tr></tbody></table></div>
+<p><strong>Backward pass:</strong> LF = the smallest LS of what needs it. Begin with K.</p>
+<div class="tw"><table class="keep cpm bwd"><thead><tr><th>Activity</th><th>Time</th><th>Needed by</th><th>LF</th><th>LS = LF − time</th></tr></thead><tbody><tr><td><strong>K</strong></td><td>5</td><td>–</td><td>project end = <strong>31</strong></td><td>31 − 5 = <strong>26</strong></td></tr><tr><td><strong>J</strong></td><td>7</td><td>K</td><td>LS of K = <strong>26</strong></td><td>26 − 7 = <strong>19</strong></td></tr><tr><td><strong>I</strong></td><td>6</td><td>K</td><td>LS of K = <strong>26</strong></td><td>26 − 6 = <strong>20</strong></td></tr><tr><td><strong>H</strong></td><td>8</td><td>I</td><td>LS of I = <strong>20</strong></td><td>20 − 8 = <strong>12</strong></td></tr><tr><td><strong>G</strong></td><td>4</td><td>I</td><td>LS of I = <strong>20</strong></td><td>20 − 4 = <strong>16</strong></td></tr><tr><td><strong>F</strong></td><td>5</td><td>H, J</td><td>min(12, 19) = <strong>12</strong></td><td>12 − 5 = <strong>7</strong></td></tr><tr><td><strong>E</strong></td><td>4</td><td>G, J</td><td>min(16, 19) = <strong>16</strong></td><td>16 − 4 = <strong>12</strong></td></tr><tr><td><strong>D</strong></td><td>6</td><td>G, H</td><td>min(16, 12) = <strong>12</strong></td><td>12 − 6 = <strong>6</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>D, F</td><td>min(6, 7) = <strong>6</strong></td><td>6 − 4 = <strong>2</strong></td></tr><tr><td><strong>B</strong></td><td>7</td><td>E</td><td>LS of E = <strong>12</strong></td><td>12 − 7 = <strong>5</strong></td></tr><tr><td><strong>A</strong></td><td>5</td><td>B, D</td><td>min(5, 6) = <strong>5</strong></td><td>5 − 5 = <strong>0</strong></td></tr></tbody></table></div>
+<p><strong>All together</strong></p>
+<div class="tw"><table class="keep cpm all"><thead><tr><th>Activity</th><th>Time</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th><th>Critical?</th></tr></thead><tbody><tr class="cur"><td><strong>A</strong></td><td>5</td><td>0</td><td>5</td><td>0</td><td>5</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr class="cur"><td><strong>B</strong></td><td>7</td><td>5</td><td>12</td><td>5</td><td>12</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>0</td><td>4</td><td>2</td><td>6</td><td>2</td><td></td></tr><tr><td><strong>D</strong></td><td>6</td><td>5</td><td>11</td><td>6</td><td>12</td><td>1</td><td></td></tr><tr class="cur"><td><strong>E</strong></td><td>4</td><td>12</td><td>16</td><td>12</td><td>16</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>F</strong></td><td>5</td><td>4</td><td>9</td><td>7</td><td>12</td><td>3</td><td></td></tr><tr class="cur"><td><strong>G</strong></td><td>4</td><td>16</td><td>20</td><td>16</td><td>20</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>H</strong></td><td>8</td><td>11</td><td>19</td><td>12</td><td>20</td><td>1</td><td></td></tr><tr class="cur"><td><strong>I</strong></td><td>6</td><td>20</td><td>26</td><td>20</td><td>26</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>J</strong></td><td>7</td><td>16</td><td>23</td><td>19</td><td>26</td><td>3</td><td></td></tr><tr class="cur"><td><strong>K</strong></td><td>5</td><td>26</td><td>31</td><td>26</td><td>31</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr></tbody></table></div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>D-এর LF বের করতে সাবধান: D-এর পরে G আর H দুইজনই আছে। G-এর LS 16, H-এর LS 12। ছোটটা নিতে হবে, তাই D-এর LF = <strong>12</strong>। অনেকে শুধু G দেখে 16 লিখে ফেলে।</p>
+</div>
+</section>
+<section class="q" id="3iii" data-sec="Q3 III"><div class="sh"><h2>Question 3 III<span>2 marks · CO3</span></h2><button class="bm" data-bm="3iii" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#parts">The parts</a></p>
+<div class="ask">
+<p>Using your calculations, determine the complete critical path and the total project duration.</p>
+</div>
+<p>Activities with slack 0: A, B, E, G, I, K.</p>
+<div class="tw"><table class="keep cpm paths"><thead><tr><th>Path</th><th>Length</th></tr></thead><tbody><tr class="cur"><td class="l"><strong>A → B → E → G → I → K</strong></td><td>5 + 7 + 4 + 4 + 6 + 5 = <strong>31</strong></td></tr><tr><td class="l">A → D → H → I → K</td><td>5 + 6 + 8 + 6 + 5 = 30</td></tr><tr><td class="l">C → D → H → I → K</td><td>4 + 6 + 8 + 6 + 5 = 29</td></tr><tr><td class="l">A → B → E → J → K</td><td>5 + 7 + 4 + 7 + 5 = 28</td></tr><tr><td class="l">C → F → H → I → K</td><td>4 + 5 + 8 + 6 + 5 = 28</td></tr><tr><td class="l">A → D → G → I → K</td><td>5 + 6 + 4 + 6 + 5 = 26</td></tr><tr><td class="l">C → D → G → I → K</td><td>4 + 6 + 4 + 6 + 5 = 25</td></tr><tr><td class="l">C → F → J → K</td><td>4 + 5 + 7 + 5 = 21</td></tr></tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p>Critical path: <strong>A → B → E → G → I → K</strong> = 5 + 7 + 4 + 4 + 6 + 5 = <strong>31 weeks</strong></p>
+</div>
+<p>The duration unit is not printed in the table. Weeks are used, because part IV speaks of “3 extra weeks”.</p>
+</section>
+<section class="q" id="3iv" data-sec="Q3 IV"><div class="sh"><h2>Question 3 IV<span>5 marks · CO3</span></h2><button class="bm" data-bm="3iv" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#change">When the client changes the plan</a></p>
+<div class="ask">
+<p>The client unexpectedly requests a change that adds <strong>3 extra weeks to Activity E</strong>. Evaluate its impact on the critical path, total project duration, slack distribution of affected tasks, and whether the project delay is avoidable or not. (Show calculation and reasoning.)</p>
+</div>
+<p><strong>Step 1. Slack of E is 0,</strong> so E is critical. Every extra week makes the project a week longer.</p>
+<p><strong>Step 2. New calculation</strong> with E = 4 + 3 = 7 weeks</p>
+<div class="tw"><table class="keep cpm all"><thead><tr><th>Activity</th><th>Time</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th><th>Critical?</th></tr></thead><tbody><tr class="cur"><td><strong>A</strong></td><td>5</td><td>0</td><td>5</td><td>0</td><td>5</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr class="cur"><td><strong>B</strong></td><td>7</td><td>5</td><td>12</td><td>5</td><td>12</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>0</td><td>4</td><td>5</td><td>9</td><td>5</td><td></td></tr><tr><td><strong>D</strong></td><td>6</td><td>5</td><td>11</td><td>9</td><td>15</td><td>4</td><td></td></tr><tr class="cur"><td><strong>E</strong></td><td>7</td><td>12</td><td>19</td><td>12</td><td>19</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>F</strong></td><td>5</td><td>4</td><td>9</td><td>10</td><td>15</td><td>6</td><td></td></tr><tr class="cur"><td><strong>G</strong></td><td>4</td><td>19</td><td>23</td><td>19</td><td>23</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>H</strong></td><td>8</td><td>11</td><td>19</td><td>15</td><td>23</td><td>4</td><td></td></tr><tr class="cur"><td><strong>I</strong></td><td>6</td><td>23</td><td>29</td><td>23</td><td>29</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>J</strong></td><td>7</td><td>19</td><td>26</td><td>22</td><td>29</td><td>3</td><td></td></tr><tr class="cur"><td><strong>K</strong></td><td>5</td><td>29</td><td>34</td><td>29</td><td>34</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr></tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d gantt" viewBox="0 0 700 395" style="--w:700px" role="img" aria-label="Gantt chart, 34 weeks"><path class="gr" d="M40 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="40" y="374" class="sm">0</text><path class="gr" d="M77.8 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="77.8" y="374" class="sm">2</text><path class="gr" d="M115.5 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="115.5" y="374" class="sm">4</text><path class="gr" d="M153.3 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="153.3" y="374" class="sm">6</text><path class="gr" d="M191.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="191.1" y="374" class="sm">8</text><path class="gr" d="M228.8 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="228.8" y="374" class="sm">10</text><path class="gr" d="M266.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="266.6" y="374" class="sm">12</text><path class="gr" d="M304.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="304.4" y="374" class="sm">14</text><path class="gr" d="M342.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="342.1" y="374" class="sm">16</text><path class="gr" d="M379.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="379.9" y="374" class="sm">18</text><path class="gr" d="M417.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="417.6" y="374" class="sm">20</text><path class="gr" d="M455.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="455.4" y="374" class="sm">22</text><path class="gr" d="M493.2 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="493.2" y="374" class="sm">24</text><path class="gr" d="M530.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="530.9" y="374" class="sm">26</text><path class="gr" d="M568.7 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="568.7" y="374" class="sm">28</text><path class="gr" d="M606.5 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="606.5" y="374" class="sm">30</text><path class="gr" d="M644.2 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="644.2" y="374" class="sm">32</text><path class="gr" d="M682 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="682" y="374" class="sm">34</text><path class="ln" d="M40 6V357H692" style="fill:none"/><text x="690" y="390" class="sm" text-anchor="end">weeks</text><text x="28" y="26" class="b" text-anchor="end">A</text><rect x="40" y="33" width="94.4" height="4" style="fill:var(--mute);opacity:.55"/><rect x="40" y="10" width="94.4" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="87.2" y="25" class="b" style="fill:var(--bg)">A (5)</text><text x="28" y="57" class="b" text-anchor="end">B</text><rect x="134.4" y="64" width="132.2" height="4" style="fill:var(--mute);opacity:.55"/><rect x="134.4" y="41" width="132.2" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="200.5" y="56" class="b" style="fill:var(--bg)">B (7)</text><text x="28" y="88" class="b" text-anchor="end">C</text><rect x="40" y="95" width="75.5" height="4" style="fill:var(--mute);opacity:.55"/><rect x="40" y="72" width="75.5" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="77.8" y="87" class="b">C (4)</text><text x="28" y="119" class="b" text-anchor="end">D</text><rect x="134.4" y="126" width="113.3" height="4" style="fill:var(--mute);opacity:.55"/><rect x="134.4" y="103" width="113.3" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="191.1" y="118" class="b">D (6)</text><text x="28" y="150" class="b" text-anchor="end">E</text><rect x="266.6" y="157" width="75.5" height="4" style="fill:var(--mute);opacity:.55"/><rect x="266.6" y="134" width="132.2" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="332.7" y="149" class="b" style="fill:var(--bg)">E (7)</text><text x="28" y="181" class="b" text-anchor="end">F</text><rect x="115.5" y="188" width="94.4" height="4" style="fill:var(--mute);opacity:.55"/><rect x="115.5" y="165" width="94.4" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="162.7" y="180" class="b">F (5)</text><text x="28" y="212" class="b" text-anchor="end">G</text><rect x="342.1" y="219" width="75.5" height="4" style="fill:var(--mute);opacity:.55"/><rect x="398.8" y="196" width="75.5" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="436.5" y="211" class="b" style="fill:var(--bg)">G (4)</text><text x="28" y="243" class="b" text-anchor="end">H</text><rect x="247.7" y="250" width="151.1" height="4" style="fill:var(--mute);opacity:.55"/><rect x="247.7" y="227" width="151.1" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="323.2" y="242" class="b">H (8)</text><text x="28" y="274" class="b" text-anchor="end">I</text><rect x="417.6" y="281" width="113.3" height="4" style="fill:var(--mute);opacity:.55"/><rect x="474.3" y="258" width="113.3" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="530.9" y="273" class="b" style="fill:var(--bg)">I (6)</text><text x="28" y="305" class="b" text-anchor="end">J</text><rect x="342.1" y="312" width="132.2" height="4" style="fill:var(--mute);opacity:.55"/><rect x="398.8" y="289" width="132.2" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="464.9" y="304" class="b">J (7)</text><text x="28" y="336" class="b" text-anchor="end">K</text><rect x="530.9" y="343" width="94.4" height="4" style="fill:var(--mute);opacity:.55"/><rect x="587.6" y="320" width="94.4" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="634.8" y="335" class="b" style="fill:var(--bg)">K (5)</text></svg></div><figcaption>The thin grey line is the old plan.</figcaption></figure>
+<p><strong>Step 3. Compare</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Project</td>
+<td data-l="Before">31 weeks</td>
+<td data-l="After"><strong>34 weeks</strong></td>
+<td data-l="Why">5 + 7 + <strong>7</strong> + 4 + 6 + 5 = 34</td>
+</tr>
+<tr>
+<td data-l="">Critical path</td>
+<td data-l="Before">A–B–E–G–I–K</td>
+<td data-l="After"><strong>the same</strong></td>
+<td data-l="Why">it only became longer</td>
+</tr>
+<tr>
+<td data-l="">Slack of C</td>
+<td data-l="Before">2</td>
+<td data-l="After"><strong>5</strong></td>
+<td data-l="Why">its path did not change, but the end moved by 3</td>
+</tr>
+<tr>
+<td data-l="">Slack of D and H</td>
+<td data-l="Before">1</td>
+<td data-l="After"><strong>4</strong></td>
+<td data-l="Why">the same reason</td>
+</tr>
+<tr>
+<td data-l="">Slack of F</td>
+<td data-l="Before">3</td>
+<td data-l="After"><strong>6</strong></td>
+<td data-l="Why">the same reason</td>
+</tr>
+<tr>
+<td data-l="">Slack of J</td>
+<td data-l="Before">3</td>
+<td data-l="After"><strong>3</strong></td>
+<td data-l="Why">J waits for E, so it moved 3 weeks too</td>
+</tr>
+</tbody></table>
+<p><strong>Step 4. Is it avoidable?</strong></p>
+<p><strong>No, not with slack.</strong> E has none. The only way is <strong>crashing</strong>: shorten critical activities after E (G, I or K) by 3 weeks together, for example with more people in I (6 weeks → 4) and K (5 weeks → 4). D and H now have 4 weeks of slack, so some of their people can help. This costs money, so the client who asked for the change should agree to the price or to the new date.</p>
+<div class="box"><p class="t">Answer</p>
+<p>The project takes <strong>34 weeks</strong> instead of 31. The critical path stays <strong>A–B–E–G–I–K</strong>. C, D, F and H each gain 3 weeks of slack, J keeps 3. The delay is <strong>not avoidable</strong> unless G, I or K is shortened.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Critical activity-তে সময় বাড়লে উত্তর সবসময় একই রকম: project ঠিক ততটাই লম্বা হবে, path একই থাকবে, অন্য path-এর কাজগুলোর slack ততটাই বাড়বে।</p>
+<p>ব্যতিক্রম শুধু সেই কাজগুলো যারা ঐ কাজের <strong>পরে</strong> আসে, যেমন J। ওরা নিজেরাও পিছিয়ে যায়, তাই slack বাড়ে না।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solved Final: Fall 25 · CSE225 · L2T3</title>
+<meta name="description" content="Constellations, best keying method, 16-QAM, FDM, TDM, WDM, Hamming codeword, checksum, poll and select, CSMA/CD">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/final/solved-fall-25/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/final/solved-fall-25/"><meta property="og:title" content="Solved Final: Fall 25 · CSE225 · L2T3"><meta property="og:description" content="Constellations, best keying method, 16-QAM, FDM, TDM, WDM, Hamming codeword, checksum, poll and select, CSMA/CD"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson solved" data-c="cse225" data-p="final" data-s="solved-fall-25">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap">
+<main>
+<div class="sheet"><p class="tag">CSE225 Data Communication</p><h1>Solved Final: Fall 25</h1><p class="meta">Batch 66 · 40 marks · 2 hours · <a href="https://ourdiu.com/questions/1073" target="_blank" rel="noopener">original paper</a></p><p class="meta">Model answers, not official. Write them in your own words.</p><div class="acts"><button class="chip" data-pin="cse225/final/solved-fall-25" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><nav class="jump" aria-label="Questions"><a href="#1a">Q1</a><a href="#2a">Q2</a><a href="#3a">Q3</a><a href="#4a">Q4</a></nav></div><section class="q" id="1a" data-sec="Q1(a)"><div class="sh"><h2>Question 1(a)<span>4 marks · CO3</span></h2><button class="bm" data-bm="1a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/digital-to-analog/#constellation">Constellation diagram</a></p>
+<div class="ask">
+<p>Illustrate the constellation diagram for the following cases. Find the peak amplitude value for each case and define the type of modulation technique. The numbers in parentheses define the values of I and Q respectively.<br><strong>A.</strong> Two points at (3, 0) and (2, 0)<br><strong>B.</strong> Two points at (2, 0) and (−2, 0)<br><strong>C.</strong> Four points at (4, 4), (−4, 4), (−4, −4) and (4, −4)<br><strong>D.</strong> Two points at (0, 4) and (0, −4)</p>
+</div>
+<p><strong>Plan:</strong> find the distance <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{I^2+Q^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.2822em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9578em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9178em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2822em;"><span></span></span></span></span></span></span></span></span> and the angle of every point. Then see which one changes.</p>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 230 248" style="--w:230px" role="img" aria-label="Constellation A: 2 points, 2 amplitudes, 1 phases"><text x="115" y="12" class="b">A</text><circle cx="115" cy="129" r="59.3" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="115" cy="129" r="89" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 129L224 129"/><path class="ah" d="M224 129L215 124.5L215 133.5Z"/><path class="ln" d="M115 242L115 22"/><path class="ah" d="M115 22L110.5 31L119.5 31Z"/><text x="222" y="145" class="b">I</text><text x="103" y="32" class="b">Q</text><circle cx="204" cy="129" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="204" y="119" class="sm">(3, 0)</text><circle cx="174.3" cy="129" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="174.3" y="151" class="sm">(2, 0)</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 230 248" style="--w:230px" role="img" aria-label="Constellation B: 2 points, 1 amplitudes, 2 phases"><text x="115" y="12" class="b">B</text><circle cx="115" cy="129" r="89" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 129L224 129"/><path class="ah" d="M224 129L215 124.5L215 133.5Z"/><path class="ln" d="M115 242L115 22"/><path class="ah" d="M115 22L110.5 31L119.5 31Z"/><text x="222" y="145" class="b">I</text><text x="103" y="32" class="b">Q</text><circle cx="204" cy="129" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="204" y="119" class="sm">(2, 0)</text><circle cx="26" cy="129" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="26" y="151" class="sm">(−2, 0)</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 230 248" style="--w:230px" role="img" aria-label="Constellation C: 4 points, 1 amplitudes, 4 phases"><text x="115" y="12" class="b">C</text><circle cx="115" cy="129" r="89" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 129L224 129"/><path class="ah" d="M224 129L215 124.5L215 133.5Z"/><path class="ln" d="M115 242L115 22"/><path class="ah" d="M115 22L110.5 31L119.5 31Z"/><text x="222" y="145" class="b">I</text><text x="103" y="32" class="b">Q</text><circle cx="177.9" cy="66.1" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="187.9" y="57.1" class="sm">(4, 4)</text><circle cx="52.1" cy="66.1" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="42.1" y="57.1" class="sm">(−4, 4)</text><circle cx="52.1" cy="191.9" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="42.1" y="210.9" class="sm">(−4, −4)</text><circle cx="177.9" cy="191.9" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="187.9" y="210.9" class="sm">(4, −4)</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 230 248" style="--w:230px" role="img" aria-label="Constellation D: 2 points, 1 amplitudes, 2 phases"><text x="115" y="12" class="b">D</text><circle cx="115" cy="129" r="89" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 129L224 129"/><path class="ah" d="M224 129L215 124.5L215 133.5Z"/><path class="ln" d="M115 242L115 22"/><path class="ah" d="M115 22L110.5 31L119.5 31Z"/><text x="222" y="145" class="b">I</text><text x="103" y="32" class="b">Q</text><circle cx="115" cy="40" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="126" y="44" class="sm" text-anchor="start">(0, 4)</text><circle cx="115" cy="218" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="126" y="222" class="sm" text-anchor="start">(0, −4)</text></svg></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>Amplitudes</th>
+<th>Phases</th>
+<th>What changes</th>
+<th>Type</th>
+<th>Peak amplitude</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>3 and 2</td>
+<td>both 0°</td>
+<td>amplitude</td>
+<td><strong>ASK</strong></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>2 and 2</td>
+<td>0° and 180°</td>
+<td>phase</td>
+<td><strong>BPSK</strong></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>16</mn><mo>+</mo><mn>16</mn></mrow></msqrt><mo>=</mo><mn>5.66</mn></mrow><annotation encoding="application/x-tex">\sqrt{16+16}=5.66</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1744em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8656em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">16</span></span></span><span style="top:-2.8256em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1744em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5.66</span></span></span></span></td>
+<td>45°, 135°, 225°, 315°</td>
+<td>phase</td>
+<td><strong>QPSK</strong> (= 4-QAM)</td>
+<td><strong>5.66</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td>4 and 4</td>
+<td>90° and 270°</td>
+<td>phase</td>
+<td><strong>BPSK</strong></td>
+<td><strong>4</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p>A: ASK, peak 3. B: BPSK, peak 2. C: QPSK (4-QAM), peak <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>5.66</mn></mrow><annotation encoding="application/x-tex">4\sqrt2\approx5.66</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">4</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">2</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5.66</span><span class="mord tx">.</span></span></span></span> D: BPSK on the quadrature axis, peak 4.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>এই প্রশ্নটা প্রায় হুবহু প্রতি semester-এ আসে, শুধু সংখ্যা বদলায়। C-এর peak amplitude 4 না, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>4</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5.66</mn></mrow><annotation encoding="application/x-tex">\sqrt{4^2+4^2}=5.66</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1266em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9134em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8734em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1266em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5.66</span></span></span></span>।</p>
+</div>
+</section>
+<section class="q" id="1b" data-sec="Q1(b)"><div class="sh"><h2>Question 1(b)<span>4 marks · CO3</span></h2><button class="bm" data-bm="1b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/digital-to-analog/#compare">Which one is best</a></p>
+<div class="ask">
+<p>Among ASK, FSK and PSK modulation techniques, which one provides the best overall performance? Analyze each technique with figures and discuss their advantages, disadvantages and typical applications to support your justification.</p>
+</div>
+<p><strong>Step 1. The same bits, three ways.</strong></p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d clk" viewBox="0 0 406 152" style="--w:406px" role="img" aria-label="ASK signal for the bits 10110"><path class="gr" d="M84 20V148" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M146 20V148" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M208 20V148" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M270 20V148" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M332 20V148" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M394 20V148" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><text x="115" y="14" class="b">1</text><text x="177" y="14" class="b">0</text><text x="239" y="14" class="b">1</text><text x="301" y="14" class="b">1</text><text x="363" y="14" class="b">0</text><text x="72" y="57" class="b" text-anchor="end">Data</text><path class="si" d="M84 31V31H146V73H208V31H270V31H332V73H394" style="fill:none;stroke:var(--fg);stroke-width:1.8"/><text x="72" y="119" class="b" text-anchor="end">ASK</text><path class="ln" d="M84 114H394" style="stroke:var(--line)"/><path class="sg" d="M84 114L84.8 109L85.6 104.2L86.4 100.1L87.2 96.7L88 94.4L88.8 93.2L89.6 93.2L90.4 94.4L91.2 96.7L91.9 100.1L92.7 104.2L93.5 109L94.3 114L95.1 119L95.9 123.8L96.7 127.9L97.5 131.3L98.3 133.6L99.1 134.8L99.9 134.8L100.7 133.6L101.5 131.3L102.3 127.9L103.1 123.8L103.9 119L104.7 114L105.5 109L106.3 104.2L107.1 100.1L107.8 96.7L108.6 94.4L109.4 93.2L110.2 93.2L111 94.4L111.8 96.7L112.6 100.1L113.4 104.2L114.2 109L115 114L115.8 119L116.6 123.8L117.4 127.9L118.2 131.3L119 133.6L119.8 134.8L120.6 134.8L121.4 133.6L122.2 131.3L122.9 127.9L123.7 123.8L124.5 119L125.3 114L126.1 109L126.9 104.2L127.7 100.1L128.5 96.7L129.3 94.4L130.1 93.2L130.9 93.2L131.7 94.4L132.5 96.7L133.3 100.1L134.1 104.2L134.9 109L135.7 114L136.5 119L137.3 123.8L138.1 127.9L138.8 131.3L139.6 133.6L140.4 134.8L141.2 134.8L142 133.6L142.8 131.3L143.6 127.9L144.4 123.8L145.2 119L146 114L146 114L146.8 114L147.6 114L148.4 114L149.2 114L150 114L150.8 114L151.6 114L152.4 114L153.2 114L153.9 114L154.7 114L155.5 114L156.3 114L157.1 114L157.9 114L158.7 114L159.5 114L160.3 114L161.1 114L161.9 114L162.7 114L163.5 114L164.3 114L165.1 114L165.9 114L166.7 114L167.5 114L168.3 114L169.1 114L169.8 114L170.6 114L171.4 114L172.2 114L173 114L173.8 114L174.6 114L175.4 114L176.2 114L177 114L177.8 114L178.6 114L179.4 114L180.2 114L181 114L181.8 114L182.6 114L183.4 114L184.2 114L184.9 114L185.7 114L186.5 114L187.3 114L188.1 114L188.9 114L189.7 114L190.5 114L191.3 114L192.1 114L192.9 114L193.7 114L194.5 114L195.3 114L196.1 114L196.9 114L197.7 114L198.5 114L199.3 114L200.1 114L200.8 114L201.6 114L202.4 114L203.2 114L204 114L204.8 114L205.6 114L206.4 114L207.2 114L208 114L208 114L208.8 109L209.6 104.2L210.4 100.1L211.2 96.7L212 94.4L212.8 93.2L213.6 93.2L214.4 94.4L215.2 96.7L215.9 100.1L216.7 104.2L217.5 109L218.3 114L219.1 119L219.9 123.8L220.7 127.9L221.5 131.3L222.3 133.6L223.1 134.8L223.9 134.8L224.7 133.6L225.5 131.3L226.3 127.9L227.1 123.8L227.9 119L228.7 114L229.5 109L230.3 104.2L231.1 100.1L231.8 96.7L232.6 94.4L233.4 93.2L234.2 93.2L235 94.4L235.8 96.7L236.6 100.1L237.4 104.2L238.2 109L239 114L239.8 119L240.6 123.8L241.4 127.9L242.2 131.3L243 133.6L243.8 134.8L244.6 134.8L245.4 133.6L246.2 131.3L246.9 127.9L247.7 123.8L248.5 119L249.3 114L250.1 109L250.9 104.2L251.7 100.1L252.5 96.7L253.3 94.4L254.1 93.2L254.9 93.2L255.7 94.4L256.5 96.7L257.3 100.1L258.1 104.2L258.9 109L259.7 114L260.5 119L261.3 123.8L262.1 127.9L262.8 131.3L263.6 133.6L264.4 134.8L265.2 134.8L266 133.6L266.8 131.3L267.6 127.9L268.4 123.8L269.2 119L270 114L270 114L270.8 109L271.6 104.2L272.4 100.1L273.2 96.7L274 94.4L274.8 93.2L275.6 93.2L276.4 94.4L277.2 96.7L277.9 100.1L278.7 104.2L279.5 109L280.3 114L281.1 119L281.9 123.8L282.7 127.9L283.5 131.3L284.3 133.6L285.1 134.8L285.9 134.8L286.7 133.6L287.5 131.3L288.3 127.9L289.1 123.8L289.9 119L290.7 114L291.5 109L292.3 104.2L293.1 100.1L293.8 96.7L294.6 94.4L295.4 93.2L296.2 93.2L297 94.4L297.8 96.7L298.6 100.1L299.4 104.2L300.2 109L301 114L301.8 119L302.6 123.8L303.4 127.9L304.2 131.3L305 133.6L305.8 134.8L306.6 134.8L307.4 133.6L308.2 131.3L308.9 127.9L309.7 123.8L310.5 119L311.3 114L312.1 109L312.9 104.2L313.7 100.1L314.5 96.7L315.3 94.4L316.1 93.2L316.9 93.2L317.7 94.4L318.5 96.7L319.3 100.1L320.1 104.2L320.9 109L321.7 114L322.5 119L323.3 123.8L324.1 127.9L324.8 131.3L325.6 133.6L326.4 134.8L327.2 134.8L328 133.6L328.8 131.3L329.6 127.9L330.4 123.8L331.2 119L332 114L332 114L332.8 114L333.6 114L334.4 114L335.2 114L336 114L336.8 114L337.6 114L338.4 114L339.2 114L339.9 114L340.7 114L341.5 114L342.3 114L343.1 114L343.9 114L344.7 114L345.5 114L346.3 114L347.1 114L347.9 114L348.7 114L349.5 114L350.3 114L351.1 114L351.9 114L352.7 114L353.5 114L354.3 114L355.1 114L355.8 114L356.6 114L357.4 114L358.2 114L359 114L359.8 114L360.6 114L361.4 114L362.2 114L363 114L363.8 114L364.6 114L365.4 114L366.2 114L367 114L367.8 114L368.6 114L369.4 114L370.2 114L370.9 114L371.7 114L372.5 114L373.3 114L374.1 114L374.9 114L375.7 114L376.5 114L377.3 114L378.1 114L378.9 114L379.7 114L380.5 114L381.3 114L382.1 114L382.9 114L383.7 114L384.5 114L385.3 114L386.1 114L386.8 114L387.6 114L388.4 114L389.2 114L390 114L390.8 114L391.6 114L392.4 114L393.2 114L394 114" style="stroke-width:2"/></svg></div></figure>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d clk" viewBox="0 0 406 90" style="--w:406px" role="img" aria-label="FSK signal for the bits 10110"><path class="gr" d="M84 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M146 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M208 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M270 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M332 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M394 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><text x="115" y="14" class="b">1</text><text x="177" y="14" class="b">0</text><text x="239" y="14" class="b">1</text><text x="301" y="14" class="b">1</text><text x="363" y="14" class="b">0</text><text x="72" y="57" class="b" text-anchor="end">FSK</text><path class="ln" d="M84 52H394" style="stroke:var(--line)"/><path class="sg" d="M84 52L84.5 47L85 42.2L85.4 38.1L85.9 34.7L86.4 32.4L86.9 31.2L87.3 31.2L87.8 32.4L88.3 34.7L88.8 38.1L89.2 42.2L89.7 47L90.2 52L90.7 57L91.2 61.8L91.6 65.9L92.1 69.3L92.6 71.6L93.1 72.8L93.5 72.8L94 71.6L94.5 69.3L95 65.9L95.4 61.8L95.9 57L96.4 52L96.9 47L97.4 42.2L97.8 38.1L98.3 34.7L98.8 32.4L99.3 31.2L99.7 31.2L100.2 32.4L100.7 34.7L101.2 38.1L101.6 42.2L102.1 47L102.6 52L103.1 57L103.6 61.8L104 65.9L104.5 69.3L105 71.6L105.5 72.8L105.9 72.8L106.4 71.6L106.9 69.3L107.4 65.9L107.8 61.8L108.3 57L108.8 52L109.3 47L109.8 42.2L110.2 38.1L110.7 34.7L111.2 32.4L111.7 31.2L112.1 31.2L112.6 32.4L113.1 34.7L113.6 38.1L114 42.2L114.5 47L115 52L115.5 57L116 61.8L116.4 65.9L116.9 69.3L117.4 71.6L117.9 72.8L118.3 72.8L118.8 71.6L119.3 69.3L119.8 65.9L120.2 61.8L120.7 57L121.2 52L121.7 47L122.2 42.2L122.6 38.1L123.1 34.7L123.6 32.4L124.1 31.2L124.5 31.2L125 32.4L125.5 34.7L126 38.1L126.4 42.2L126.9 47L127.4 52L127.9 57L128.4 61.8L128.8 65.9L129.3 69.3L129.8 71.6L130.3 72.8L130.7 72.8L131.2 71.6L131.7 69.3L132.2 65.9L132.6 61.8L133.1 57L133.6 52L134.1 47L134.6 42.2L135 38.1L135.5 34.7L136 32.4L136.5 31.2L136.9 31.2L137.4 32.4L137.9 34.7L138.4 38.1L138.8 42.2L139.3 47L139.8 52L140.3 57L140.8 61.8L141.2 65.9L141.7 69.3L142.2 71.6L142.7 72.8L143.1 72.8L143.6 71.6L144.1 69.3L144.6 65.9L145 61.8L145.5 57L146 52L146 52L147.2 47L148.4 42.2L149.6 38.1L150.8 34.7L152 32.4L153.2 31.2L154.3 31.2L155.5 32.4L156.7 34.7L157.9 38.1L159.1 42.2L160.3 47L161.5 52L162.7 57L163.9 61.8L165.1 65.9L166.3 69.3L167.5 71.6L168.7 72.8L169.8 72.8L171 71.6L172.2 69.3L173.4 65.9L174.6 61.8L175.8 57L177 52L178.2 47L179.4 42.2L180.6 38.1L181.8 34.7L183 32.4L184.2 31.2L185.3 31.2L186.5 32.4L187.7 34.7L188.9 38.1L190.1 42.2L191.3 47L192.5 52L193.7 57L194.9 61.8L196.1 65.9L197.3 69.3L198.5 71.6L199.7 72.8L200.8 72.8L202 71.6L203.2 69.3L204.4 65.9L205.6 61.8L206.8 57L208 52L208 52L208.5 47L209 42.2L209.4 38.1L209.9 34.7L210.4 32.4L210.9 31.2L211.3 31.2L211.8 32.4L212.3 34.7L212.8 38.1L213.2 42.2L213.7 47L214.2 52L214.7 57L215.2 61.8L215.6 65.9L216.1 69.3L216.6 71.6L217.1 72.8L217.5 72.8L218 71.6L218.5 69.3L219 65.9L219.4 61.8L219.9 57L220.4 52L220.9 47L221.4 42.2L221.8 38.1L222.3 34.7L222.8 32.4L223.3 31.2L223.7 31.2L224.2 32.4L224.7 34.7L225.2 38.1L225.6 42.2L226.1 47L226.6 52L227.1 57L227.6 61.8L228 65.9L228.5 69.3L229 71.6L229.5 72.8L229.9 72.8L230.4 71.6L230.9 69.3L231.4 65.9L231.8 61.8L232.3 57L232.8 52L233.3 47L233.8 42.2L234.2 38.1L234.7 34.7L235.2 32.4L235.7 31.2L236.1 31.2L236.6 32.4L237.1 34.7L237.6 38.1L238 42.2L238.5 47L239 52L239.5 57L240 61.8L240.4 65.9L240.9 69.3L241.4 71.6L241.9 72.8L242.3 72.8L242.8 71.6L243.3 69.3L243.8 65.9L244.2 61.8L244.7 57L245.2 52L245.7 47L246.2 42.2L246.6 38.1L247.1 34.7L247.6 32.4L248.1 31.2L248.5 31.2L249 32.4L249.5 34.7L250 38.1L250.4 42.2L250.9 47L251.4 52L251.9 57L252.4 61.8L252.8 65.9L253.3 69.3L253.8 71.6L254.3 72.8L254.7 72.8L255.2 71.6L255.7 69.3L256.2 65.9L256.6 61.8L257.1 57L257.6 52L258.1 47L258.6 42.2L259 38.1L259.5 34.7L260 32.4L260.5 31.2L260.9 31.2L261.4 32.4L261.9 34.7L262.4 38.1L262.8 42.2L263.3 47L263.8 52L264.3 57L264.8 61.8L265.2 65.9L265.7 69.3L266.2 71.6L266.7 72.8L267.1 72.8L267.6 71.6L268.1 69.3L268.6 65.9L269 61.8L269.5 57L270 52L270 52L270.5 47L271 42.2L271.4 38.1L271.9 34.7L272.4 32.4L272.9 31.2L273.3 31.2L273.8 32.4L274.3 34.7L274.8 38.1L275.2 42.2L275.7 47L276.2 52L276.7 57L277.2 61.8L277.6 65.9L278.1 69.3L278.6 71.6L279.1 72.8L279.5 72.8L280 71.6L280.5 69.3L281 65.9L281.4 61.8L281.9 57L282.4 52L282.9 47L283.4 42.2L283.8 38.1L284.3 34.7L284.8 32.4L285.3 31.2L285.7 31.2L286.2 32.4L286.7 34.7L287.2 38.1L287.6 42.2L288.1 47L288.6 52L289.1 57L289.6 61.8L290 65.9L290.5 69.3L291 71.6L291.5 72.8L291.9 72.8L292.4 71.6L292.9 69.3L293.4 65.9L293.8 61.8L294.3 57L294.8 52L295.3 47L295.8 42.2L296.2 38.1L296.7 34.7L297.2 32.4L297.7 31.2L298.1 31.2L298.6 32.4L299.1 34.7L299.6 38.1L300 42.2L300.5 47L301 52L301.5 57L302 61.8L302.4 65.9L302.9 69.3L303.4 71.6L303.9 72.8L304.3 72.8L304.8 71.6L305.3 69.3L305.8 65.9L306.2 61.8L306.7 57L307.2 52L307.7 47L308.2 42.2L308.6 38.1L309.1 34.7L309.6 32.4L310.1 31.2L310.5 31.2L311 32.4L311.5 34.7L312 38.1L312.4 42.2L312.9 47L313.4 52L313.9 57L314.4 61.8L314.8 65.9L315.3 69.3L315.8 71.6L316.3 72.8L316.7 72.8L317.2 71.6L317.7 69.3L318.2 65.9L318.6 61.8L319.1 57L319.6 52L320.1 47L320.6 42.2L321 38.1L321.5 34.7L322 32.4L322.5 31.2L322.9 31.2L323.4 32.4L323.9 34.7L324.4 38.1L324.8 42.2L325.3 47L325.8 52L326.3 57L326.8 61.8L327.2 65.9L327.7 69.3L328.2 71.6L328.7 72.8L329.1 72.8L329.6 71.6L330.1 69.3L330.6 65.9L331 61.8L331.5 57L332 52L332 52L333.2 47L334.4 42.2L335.6 38.1L336.8 34.7L338 32.4L339.2 31.2L340.3 31.2L341.5 32.4L342.7 34.7L343.9 38.1L345.1 42.2L346.3 47L347.5 52L348.7 57L349.9 61.8L351.1 65.9L352.3 69.3L353.5 71.6L354.7 72.8L355.8 72.8L357 71.6L358.2 69.3L359.4 65.9L360.6 61.8L361.8 57L363 52L364.2 47L365.4 42.2L366.6 38.1L367.8 34.7L369 32.4L370.2 31.2L371.3 31.2L372.5 32.4L373.7 34.7L374.9 38.1L376.1 42.2L377.3 47L378.5 52L379.7 57L380.9 61.8L382.1 65.9L383.3 69.3L384.5 71.6L385.7 72.8L386.8 72.8L388 71.6L389.2 69.3L390.4 65.9L391.6 61.8L392.8 57L394 52" style="stroke-width:2"/></svg></div></figure>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d clk" viewBox="0 0 406 90" style="--w:406px" role="img" aria-label="PSK signal for the bits 10110"><path class="gr" d="M84 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M146 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M208 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M270 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M332 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><path class="gr" d="M394 20V86" style="stroke:var(--line);stroke-dasharray:4 3;fill:none"/><text x="115" y="14" class="b">1</text><text x="177" y="14" class="b">0</text><text x="239" y="14" class="b">1</text><text x="301" y="14" class="b">1</text><text x="363" y="14" class="b">0</text><text x="72" y="57" class="b" text-anchor="end">PSK</text><path class="ln" d="M84 52H394" style="stroke:var(--line)"/><path class="sg" d="M84 52L84.8 47L85.6 42.2L86.4 38.1L87.2 34.7L88 32.4L88.8 31.2L89.6 31.2L90.4 32.4L91.2 34.7L91.9 38.1L92.7 42.2L93.5 47L94.3 52L95.1 57L95.9 61.8L96.7 65.9L97.5 69.3L98.3 71.6L99.1 72.8L99.9 72.8L100.7 71.6L101.5 69.3L102.3 65.9L103.1 61.8L103.9 57L104.7 52L105.5 47L106.3 42.2L107.1 38.1L107.8 34.7L108.6 32.4L109.4 31.2L110.2 31.2L111 32.4L111.8 34.7L112.6 38.1L113.4 42.2L114.2 47L115 52L115.8 57L116.6 61.8L117.4 65.9L118.2 69.3L119 71.6L119.8 72.8L120.6 72.8L121.4 71.6L122.2 69.3L122.9 65.9L123.7 61.8L124.5 57L125.3 52L126.1 47L126.9 42.2L127.7 38.1L128.5 34.7L129.3 32.4L130.1 31.2L130.9 31.2L131.7 32.4L132.5 34.7L133.3 38.1L134.1 42.2L134.9 47L135.7 52L136.5 57L137.3 61.8L138.1 65.9L138.8 69.3L139.6 71.6L140.4 72.8L141.2 72.8L142 71.6L142.8 69.3L143.6 65.9L144.4 61.8L145.2 57L146 52L146 52L146.8 57L147.6 61.8L148.4 65.9L149.2 69.3L150 71.6L150.8 72.8L151.6 72.8L152.4 71.6L153.2 69.3L153.9 65.9L154.7 61.8L155.5 57L156.3 52L157.1 47L157.9 42.2L158.7 38.1L159.5 34.7L160.3 32.4L161.1 31.2L161.9 31.2L162.7 32.4L163.5 34.7L164.3 38.1L165.1 42.2L165.9 47L166.7 52L167.5 57L168.3 61.8L169.1 65.9L169.8 69.3L170.6 71.6L171.4 72.8L172.2 72.8L173 71.6L173.8 69.3L174.6 65.9L175.4 61.8L176.2 57L177 52L177.8 47L178.6 42.2L179.4 38.1L180.2 34.7L181 32.4L181.8 31.2L182.6 31.2L183.4 32.4L184.2 34.7L184.9 38.1L185.7 42.2L186.5 47L187.3 52L188.1 57L188.9 61.8L189.7 65.9L190.5 69.3L191.3 71.6L192.1 72.8L192.9 72.8L193.7 71.6L194.5 69.3L195.3 65.9L196.1 61.8L196.9 57L197.7 52L198.5 47L199.3 42.2L200.1 38.1L200.8 34.7L201.6 32.4L202.4 31.2L203.2 31.2L204 32.4L204.8 34.7L205.6 38.1L206.4 42.2L207.2 47L208 52L208 52L208.8 47L209.6 42.2L210.4 38.1L211.2 34.7L212 32.4L212.8 31.2L213.6 31.2L214.4 32.4L215.2 34.7L215.9 38.1L216.7 42.2L217.5 47L218.3 52L219.1 57L219.9 61.8L220.7 65.9L221.5 69.3L222.3 71.6L223.1 72.8L223.9 72.8L224.7 71.6L225.5 69.3L226.3 65.9L227.1 61.8L227.9 57L228.7 52L229.5 47L230.3 42.2L231.1 38.1L231.8 34.7L232.6 32.4L233.4 31.2L234.2 31.2L235 32.4L235.8 34.7L236.6 38.1L237.4 42.2L238.2 47L239 52L239.8 57L240.6 61.8L241.4 65.9L242.2 69.3L243 71.6L243.8 72.8L244.6 72.8L245.4 71.6L246.2 69.3L246.9 65.9L247.7 61.8L248.5 57L249.3 52L250.1 47L250.9 42.2L251.7 38.1L252.5 34.7L253.3 32.4L254.1 31.2L254.9 31.2L255.7 32.4L256.5 34.7L257.3 38.1L258.1 42.2L258.9 47L259.7 52L260.5 57L261.3 61.8L262.1 65.9L262.8 69.3L263.6 71.6L264.4 72.8L265.2 72.8L266 71.6L266.8 69.3L267.6 65.9L268.4 61.8L269.2 57L270 52L270 52L270.8 47L271.6 42.2L272.4 38.1L273.2 34.7L274 32.4L274.8 31.2L275.6 31.2L276.4 32.4L277.2 34.7L277.9 38.1L278.7 42.2L279.5 47L280.3 52L281.1 57L281.9 61.8L282.7 65.9L283.5 69.3L284.3 71.6L285.1 72.8L285.9 72.8L286.7 71.6L287.5 69.3L288.3 65.9L289.1 61.8L289.9 57L290.7 52L291.5 47L292.3 42.2L293.1 38.1L293.8 34.7L294.6 32.4L295.4 31.2L296.2 31.2L297 32.4L297.8 34.7L298.6 38.1L299.4 42.2L300.2 47L301 52L301.8 57L302.6 61.8L303.4 65.9L304.2 69.3L305 71.6L305.8 72.8L306.6 72.8L307.4 71.6L308.2 69.3L308.9 65.9L309.7 61.8L310.5 57L311.3 52L312.1 47L312.9 42.2L313.7 38.1L314.5 34.7L315.3 32.4L316.1 31.2L316.9 31.2L317.7 32.4L318.5 34.7L319.3 38.1L320.1 42.2L320.9 47L321.7 52L322.5 57L323.3 61.8L324.1 65.9L324.8 69.3L325.6 71.6L326.4 72.8L327.2 72.8L328 71.6L328.8 69.3L329.6 65.9L330.4 61.8L331.2 57L332 52L332 52L332.8 57L333.6 61.8L334.4 65.9L335.2 69.3L336 71.6L336.8 72.8L337.6 72.8L338.4 71.6L339.2 69.3L339.9 65.9L340.7 61.8L341.5 57L342.3 52L343.1 47L343.9 42.2L344.7 38.1L345.5 34.7L346.3 32.4L347.1 31.2L347.9 31.2L348.7 32.4L349.5 34.7L350.3 38.1L351.1 42.2L351.9 47L352.7 52L353.5 57L354.3 61.8L355.1 65.9L355.8 69.3L356.6 71.6L357.4 72.8L358.2 72.8L359 71.6L359.8 69.3L360.6 65.9L361.4 61.8L362.2 57L363 52L363.8 47L364.6 42.2L365.4 38.1L366.2 34.7L367 32.4L367.8 31.2L368.6 31.2L369.4 32.4L370.2 34.7L370.9 38.1L371.7 42.2L372.5 47L373.3 52L374.1 57L374.9 61.8L375.7 65.9L376.5 69.3L377.3 71.6L378.1 72.8L378.9 72.8L379.7 71.6L380.5 69.3L381.3 65.9L382.1 61.8L382.9 57L383.7 52L384.5 47L385.3 42.2L386.1 38.1L386.8 34.7L387.6 32.4L388.4 31.2L389.2 31.2L390 32.4L390.8 34.7L391.6 38.1L392.4 42.2L393.2 47L394 52" style="stroke-width:2"/></svg></div></figure>
+<p><strong>Step 2. Compare.</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>ASK</th>
+<th>FSK</th>
+<th>PSK</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Changes</td>
+<td data-l="ASK">amplitude</td>
+<td data-l="FSK">frequency</td>
+<td data-l="PSK">phase</td>
+</tr>
+<tr>
+<td data-l="">Bandwidth</td>
+<td data-l="ASK"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">(1+d)S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></td>
+<td data-l="FSK"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><mi>S</mi><mo>+</mo><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">(1+d)S+2\Delta f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2Δ</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></td>
+<td data-l="PSK"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">(1+d)S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></td>
+</tr>
+<tr>
+<td data-l="">Advantages</td>
+<td data-l="ASK">simplest, cheapest, saves power when sending 0</td>
+<td data-l="FSK">not disturbed by amplitude noise</td>
+<td data-l="PSK">not disturbed by amplitude noise <strong>and</strong> no extra bandwidth. Easily extended to QPSK for 2 bits in each element</td>
+</tr>
+<tr>
+<td data-l="">Disadvantages</td>
+<td data-l="ASK">noise and fading change the amplitude directly</td>
+<td data-l="FSK">needs the most bandwidth</td>
+<td data-l="PSK">complex receiver that must know the exact phase</td>
+</tr>
+<tr>
+<td data-l="">Applications</td>
+<td data-l="ASK">optical fibre, RFID, remote controls</td>
+<td data-l="FSK">caller ID, old modems, pagers, Bluetooth (GFSK)</td>
+<td data-l="PSK">Wi-Fi, satellite, GPS, contactless cards</td>
+</tr>
+</tbody></table>
+<p><strong>Step 3. Judge.</strong> Two things matter most: errors and bandwidth.</p>
+<ul>
+<li>ASK saves bandwidth but fails against noise.</li>
+<li>FSK survives noise but wastes bandwidth.</li>
+<li><strong>PSK is good at both.</strong> For the same peak amplitude <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> its two points are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">2A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal">A</span></span></span></span> apart, while the two points of on-off ASK are only <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> apart. The farther the points, the harder it is for noise to mix them up.</li>
+</ul>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 210 228" style="--w:210px" role="img" aria-label="Constellation ASK (OOK): 2 points, 2 amplitudes, 1 phases"><text x="105" y="12" class="b">ASK (OOK)</text><circle cx="105" cy="119" r="79" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 119L204 119"/><path class="ah" d="M204 119L195 114.5L195 123.5Z"/><path class="ln" d="M105 222L105 22"/><path class="ah" d="M105 22L100.5 31L109.5 31Z"/><text x="202" y="135" class="b">I</text><text x="93" y="32" class="b">Q</text><circle cx="105" cy="119" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="105" y="109" class="sm">0</text><circle cx="184" cy="119" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="184" y="141" class="sm">1</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 210 228" style="--w:210px" role="img" aria-label="Constellation BPSK: 2 points, 1 amplitudes, 2 phases"><text x="105" y="12" class="b">BPSK</text><circle cx="105" cy="119" r="79" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 119L204 119"/><path class="ah" d="M204 119L195 114.5L195 123.5Z"/><path class="ln" d="M105 222L105 22"/><path class="ah" d="M105 22L100.5 31L109.5 31Z"/><text x="202" y="135" class="b">I</text><text x="93" y="32" class="b">Q</text><circle cx="26" cy="119" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="26" y="109" class="sm">0</text><circle cx="184" cy="119" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><text x="184" y="141" class="sm">1</text></svg></div></figure>
+<div class="box"><p class="t">Answer</p>
+<p><strong>PSK</strong> gives the best overall performance: low error rate like FSK, small bandwidth like ASK, and it can carry more bits in each element. Its only real price is a more complex receiver.</p>
+</div>
+</section>
+<section class="q" id="1c" data-sec="Q1(c)"><div class="sh"><h2>Question 1(c)<span>2 marks · CO3</span></h2><button class="bm" data-bm="1c" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/digital-to-analog/#qam">QAM</a></p>
+<div class="ask">
+<p>Illustrate the constellation diagram for 16-QAM for the following cases:<br><strong>A.</strong> 2 amplitude levels and 8 phase angles, and<br><strong>B.</strong> 4 amplitude levels and 4 phase angles.</p>
+</div>
+<p>In both cases amplitudes × phases = 16, so <strong>every</strong> combination has a dot.</p>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 270 288" style="--w:270px" role="img" aria-label="Constellation 16-QAM: 2 amplitudes, 8 phases: 16 points, 2 amplitudes, 8 phases"><text x="135" y="12" class="b">16-QAM: 2 amplitudes, 8 phases</text><circle cx="135" cy="149" r="56.2" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="135" cy="149" r="109" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 149L264 149"/><path class="ah" d="M264 149L255 144.5L255 153.5Z"/><path class="ln" d="M135 282L135 22"/><path class="ah" d="M135 22L130.5 31L139.5 31Z"/><text x="262" y="165" class="b">I</text><text x="123" y="32" class="b">Q</text><circle cx="191.2" cy="149" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="174.7" cy="109.3" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="135" cy="92.8" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="95.3" cy="109.3" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="78.8" cy="149" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="95.3" cy="188.7" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="135" cy="205.2" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="174.7" cy="188.7" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="244" cy="149" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="212.1" cy="71.9" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="135" cy="40" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="57.9" cy="71.9" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="26" cy="149" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="57.9" cy="226.1" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="135" cy="258" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="212.1" cy="226.1" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/></svg><svg text-anchor="middle" class="d " viewBox="0 0 270 288" style="--w:270px" role="img" aria-label="Constellation 16-QAM: 4 amplitudes, 4 phases: 16 points, 4 amplitudes, 4 phases"><text x="135" y="12" class="b">16-QAM: 4 amplitudes, 4 phases</text><circle cx="135" cy="149" r="27.2" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="135" cy="149" r="54.5" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="135" cy="149" r="81.7" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="135" cy="149" r="109" style="fill:none;stroke:var(--line);stroke-width:1.3;stroke-dasharray:4 4"/><path class="ln" d="M12 149L264 149"/><path class="ah" d="M264 149L255 144.5L255 153.5Z"/><path class="ln" d="M135 282L135 22"/><path class="ah" d="M135 22L130.5 31L139.5 31Z"/><text x="262" y="165" class="b">I</text><text x="123" y="32" class="b">Q</text><circle cx="154.3" cy="129.7" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="115.7" cy="129.7" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="115.7" cy="168.3" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="154.3" cy="168.3" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="173.5" cy="110.5" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="96.5" cy="110.5" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="96.5" cy="187.5" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="173.5" cy="187.5" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="192.8" cy="91.2" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="77.2" cy="91.2" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="77.2" cy="206.8" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="192.8" cy="206.8" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="212.1" cy="71.9" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="57.9" cy="71.9" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="57.9" cy="226.1" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/><circle cx="212.1" cy="226.1" r="5.5" style="fill:var(--acc);stroke:none;stroke-width:2"/></svg></div></figure>
+<div class="box"><p class="t">Answer</p>
+<p><strong>A:</strong> 2 circles × 8 directions (every 45°) = 16 dots. <strong>B:</strong> 4 circles × 4 directions (every 90°) = 16 dots. Each dot carries <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>16</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\log_216=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> bits.</p>
+</div>
+</section>
+<section class="q" id="2a" data-sec="Q2(a)"><div class="sh"><h2>Question 2(a)<span>4 marks · CO3</span></h2><button class="bm" data-bm="2a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/fdm-wdm/#fdm">FDM</a>, <a href="../../../data-communication-cse225/final/fdm-wdm/#examples">Calculating the bandwidth</a></p>
+<div class="ask">
+<p>Analyze FDM (MUX and DEMUX) with a diagram, considering a system with three voice channels, each occupying 4 kHz of bandwidth and including a 1 kHz guard band.</p>
+</div>
+<p><strong>Step 1. The idea.</strong> In FDM all channels are sent at the same time, each in its own part of the frequency range. Guard bands keep them apart.</p>
+<p><strong>Step 2. Bandwidth.</strong> Three channels have two guard bands between them.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>14</mn><mtext> kHz</mtext></mrow><annotation encoding="application/x-tex">B=3\times4+2\times1=14\text{ kHz}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">14</span><span class="mord text"><span class="mord"> kHz</span></span></span></span></span></span>
+<p>If the link starts at 20 kHz (any free place will do):</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 600 134" style="--w:600px" role="img" aria-label="Frequency plan: Voice 1 20 to 24, guard band 24 to 25, Voice 2 25 to 29, guard band 29 to 30, Voice 3 30 to 34, 14 kHz 20 to 34"><text x="586" y="24" class="sm" text-anchor="end">kHz</text><path class="ln" d="M14 78H586"/><path d="M26 78V48Q26 34 38 34H170.6Q182.6 34 182.6 48V78Z" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="104.3" y="62" class="b">Voice 1</text><rect x="182.6" y="40" width="39.1" height="38" rx="0" style="fill:var(--fg);opacity:.75;stroke:var(--fg);stroke-width:1.5"/><path d="M221.7 78V48Q221.7 34 233.7 34H366.3Q378.3 34 378.3 48V78Z" style="fill:var(--ok-s);stroke:var(--fg);stroke-width:1.5"/><text x="300" y="62" class="b">Voice 2</text><rect x="378.3" y="40" width="39.1" height="38" rx="0" style="fill:var(--fg);opacity:.75;stroke:var(--fg);stroke-width:1.5"/><path d="M417.4 78V48Q417.4 34 429.4 34H562Q574 34 574 48V78Z" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="495.7" y="62" class="b">Voice 3</text><path class="ln" d="M300 108L26 108"/><path class="ah" d="M26 108L35 112.5L35 103.5Z"/><path class="ln" d="M300 108L574 108"/><path class="ah" d="M574 108L565 103.5L565 112.5Z"/><text x="300" y="126" class="sm">14 kHz</text><path class="ln" d="M26 78V84"/><text x="26" y="97" class="sm">20</text><path class="ln" d="M182.6 78V84"/><text x="182.6" y="97" class="sm">24</text><path class="ln" d="M221.7 78V84"/><text x="221.7" y="97" class="sm">25</text><path class="ln" d="M378.3 78V84"/><text x="378.3" y="97" class="sm">29</text><path class="ln" d="M417.4 78V84"/><text x="417.4" y="97" class="sm">30</text><path class="ln" d="M574 78V84"/><text x="574" y="97" class="sm">34</text></svg></div></figure>
+<p><strong>Step 3. MUX and DEMUX.</strong></p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 674 178" style="--w:674px" role="img" aria-label="FDM: three signals modulate three carriers, are added on one link, then separated by filters and demodulated"><path class="ln" d="M6 40L7 39.1L8 38.2L9 37.3L10 36.3L11 35.3L12 34.3L13 33.4L14 32.6L15 31.8L16 31.2L17 30.6L18 30.2L19 30L20 30L21 30.1L22 30.4L23 30.9L24 31.5L25 32.4L26 33.4L27 34.5L28 35.8L29 37.1L30 38.5L31 40L32 41.5L33 43L34 44.4L35 45.8L36 47.1L37 48.2L38 49.2L39 50.1L40 50.8L41 51.2L42 51.5L43 51.6L44 51.5L45 51.2L46 50.7L47 50.1L48 49.3L49 48.3L50 47.3L51 46.1L52 44.9L53 43.7L54 42.4L55 41.2L56 40L57 38.9L58 37.8L59 36.9L60 36L61 35.3L62 34.7L63 34.3L64 34L65 33.8L66 33.7" style="stroke:var(--acc);stroke-width:1.6"/><path class="ln" d="M70 40L92 40"/><path class="ah" d="M92 40L83 35.5L83 44.5Z"/><rect x="94" y="23" width="84" height="34" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="39" class="sm" style="fill:var(--fg)">Modulator</text><text x="136" y="52" class="sm">carrier f₁</text><path class="ln" d="M186 40L187 37L188 34.2L189 32.3L190 31.7L191 32.5L192 34.7L193 38.1L194 42L195 45.8L196 48.7L197 50.3L198 50.1L199 48L200 44.5L201 40L202 35.3L203 31.3L204 28.7L205 28L206 29.4L207 32.7L208 37.4L209 42.6L210 47.5L211 51.1L212 52.8L213 52.3L214 49.6L215 45.3L216 40L217 34.7L218 30.4L219 27.7L220 27.2L221 28.9L222 32.5L223 37.4L224 42.6L225 47.3L226 50.6L227 52L228 51.3L229 48.7L230 44.7L231 40L232 35.5L233 32L234 29.9L235 29.7L236 31.3L237 34.2L238 38L239 41.9L240 45.3L241 47.5L242 48.3L243 47.7L244 45.8L245 43L246 40" style="stroke:var(--acc);stroke-width:1.6"/><path class="ln" d="M250 40L292 87.6"/><path class="ah" d="M292 87.6L289.4 77.8L282.7 83.8Z"/><path class="ln" d="M6 98L7 97.1L8 96.2L9 95.3L10 94.3L11 93.3L12 92.3L13 91.4L14 90.6L15 89.8L16 89.2L17 88.6L18 88.2L19 88L20 88L21 88.1L22 88.4L23 88.9L24 89.5L25 90.4L26 91.4L27 92.5L28 93.8L29 95.1L30 96.5L31 98L32 99.5L33 101L34 102.4L35 103.8L36 105.1L37 106.2L38 107.2L39 108.1L40 108.8L41 109.2L42 109.5L43 109.6L44 109.5L45 109.2L46 108.7L47 108.1L48 107.3L49 106.3L50 105.3L51 104.1L52 102.9L53 101.7L54 100.4L55 99.2L56 98L57 96.9L58 95.8L59 94.9L60 94L61 93.3L62 92.7L63 92.3L64 92L65 91.8L66 91.7" style="stroke:var(--ok);stroke-width:1.6"/><path class="ln" d="M70 98L92 98"/><path class="ah" d="M92 98L83 93.5L83 102.5Z"/><rect x="94" y="81" width="84" height="34" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="97" class="sm" style="fill:var(--fg)">Modulator</text><text x="136" y="110" class="sm">carrier f₂</text><path class="ln" d="M186 98L187 93L188 90.3L189 91.5L190 96.3L191 102.3L192 106.5L193 106.4L194 101.9L195 95L196 89.3L197 87.9L198 91.8L199 99.1L200 106.2L201 109.3L202 106.5L203 99.2L204 91L205 86.2L206 87.4L207 94.2L208 103.1L209 109.5L210 110.1L211 104.4L212 95.3L213 87.5L214 85.1L215 89.3L216 98L217 106.7L218 110.9L219 108.5L220 100.7L221 91.6L222 85.9L223 86.5L224 92.9L225 101.8L226 108.6L227 109.8L228 105L229 96.8L230 89.5L231 86.7L232 89.8L233 96.9L234 104.2L235 108.1L236 106.7L237 101L238 94.1L239 89.6L240 89.5L241 93.7L242 99.7L243 104.5L244 105.7L245 103L246 98" style="stroke:var(--ok);stroke-width:1.6"/><path class="ln" d="M250 98L292 98"/><path class="ah" d="M292 98L283 93.5L283 102.5Z"/><path class="ln" d="M6 156L7 155.1L8 154.2L9 153.3L10 152.3L11 151.3L12 150.3L13 149.4L14 148.6L15 147.8L16 147.2L17 146.6L18 146.2L19 146L20 146L21 146.1L22 146.4L23 146.9L24 147.5L25 148.4L26 149.4L27 150.5L28 151.8L29 153.1L30 154.5L31 156L32 157.5L33 159L34 160.4L35 161.8L36 163.1L37 164.2L38 165.2L39 166.1L40 166.8L41 167.2L42 167.5L43 167.6L44 167.5L45 167.2L46 166.7L47 166.1L48 165.3L49 164.3L50 163.3L51 162.1L52 160.9L53 159.7L54 158.4L55 157.2L56 156L57 154.9L58 153.8L59 152.9L60 152L61 151.3L62 150.7L63 150.3L64 150L65 149.8L66 149.7" style="stroke:var(--bad);stroke-width:1.6"/><path class="ln" d="M70 156L92 156"/><path class="ah" d="M92 156L83 151.5L83 160.5Z"/><rect x="94" y="139" width="84" height="34" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="155" class="sm" style="fill:var(--fg)">Modulator</text><text x="136" y="168" class="sm">carrier f₃</text><path class="ln" d="M186 156L187 149.5L188 149.3L189 156L190 163.2L191 163.5L192 156L193 148L194 147.7L195 156L196 164.7L197 165L198 156L199 146.6L200 146.4L201 156L202 166L203 166.1L204 156L205 145.6L206 145.4L207 156L208 166.8L209 166.9L210 156L211 144.9L212 144.9L213 156L214 167.2L215 167.3L216 156L217 144.7L218 144.8L219 156L220 167.1L221 167.1L222 156L223 145.1L224 145.2L225 156L226 166.6L227 166.4L228 156L229 145.9L230 146L231 156L232 165.6L233 165.4L234 156L235 147L236 147.3L237 156L238 164.3L239 164L240 156L241 148.5L242 148.8L243 156L244 162.7L245 162.5L246 156" style="stroke:var(--bad);stroke-width:1.6"/><path class="ln" d="M250 156L292 108.4"/><path class="ah" d="M292 108.4L282.7 112.2L289.4 118.2Z"/><circle cx="306" cy="98" r="13" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="306" y="104" class="b" style="font-size:18px">+</text><path class="ln" d="M320 98L392 98"/><path class="ah" d="M392 98L383 93.5L383 102.5Z"/><text x="356" y="88" class="sm">one link</text><path class="ln" d="M394 98L424 40"/><path class="ah" d="M424 40L415.9 45.9L423.9 50.1Z"/><rect x="426" y="25" width="58" height="30" rx="5" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="455" y="45" class="sm" style="fill:var(--fg)">Filter 1</text><path class="ln" d="M485 40L503 40"/><path class="ah" d="M503 40L494 35.5L494 44.5Z"/><rect x="505" y="25" width="92" height="30" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="551" y="45" class="sm" style="fill:var(--fg)">Demodulator</text><path class="ln" d="M606 40L607 39.1L608 38.2L609 37.3L610 36.3L611 35.3L612 34.3L613 33.4L614 32.6L615 31.8L616 31.2L617 30.6L618 30.2L619 30L620 30L621 30.1L622 30.4L623 30.9L624 31.5L625 32.4L626 33.4L627 34.5L628 35.8L629 37.1L630 38.5L631 40L632 41.5L633 43L634 44.4L635 45.8L636 47.1L637 48.2L638 49.2L639 50.1L640 50.8L641 51.2L642 51.5L643 51.6L644 51.5L645 51.2L646 50.7L647 50.1L648 49.3L649 48.3L650 47.3L651 46.1L652 44.9L653 43.7L654 42.4L655 41.2L656 40L657 38.9L658 37.8L659 36.9L660 36L661 35.3L662 34.7L663 34.3L664 34L665 33.8L666 33.7" style="stroke:var(--acc);stroke-width:1.6"/><path class="ln" d="M394 98L424 98"/><path class="ah" d="M424 98L415 93.5L415 102.5Z"/><rect x="426" y="83" width="58" height="30" rx="5" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="455" y="103" class="sm" style="fill:var(--fg)">Filter 2</text><path class="ln" d="M485 98L503 98"/><path class="ah" d="M503 98L494 93.5L494 102.5Z"/><rect x="505" y="83" width="92" height="30" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="551" y="103" class="sm" style="fill:var(--fg)">Demodulator</text><path class="ln" d="M606 98L607 97.1L608 96.2L609 95.3L610 94.3L611 93.3L612 92.3L613 91.4L614 90.6L615 89.8L616 89.2L617 88.6L618 88.2L619 88L620 88L621 88.1L622 88.4L623 88.9L624 89.5L625 90.4L626 91.4L627 92.5L628 93.8L629 95.1L630 96.5L631 98L632 99.5L633 101L634 102.4L635 103.8L636 105.1L637 106.2L638 107.2L639 108.1L640 108.8L641 109.2L642 109.5L643 109.6L644 109.5L645 109.2L646 108.7L647 108.1L648 107.3L649 106.3L650 105.3L651 104.1L652 102.9L653 101.7L654 100.4L655 99.2L656 98L657 96.9L658 95.8L659 94.9L660 94L661 93.3L662 92.7L663 92.3L664 92L665 91.8L666 91.7" style="stroke:var(--ok);stroke-width:1.6"/><path class="ln" d="M394 98L424 156"/><path class="ah" d="M424 156L423.9 145.9L415.9 150.1Z"/><rect x="426" y="141" width="58" height="30" rx="5" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="455" y="161" class="sm" style="fill:var(--fg)">Filter 3</text><path class="ln" d="M485 156L503 156"/><path class="ah" d="M503 156L494 151.5L494 160.5Z"/><rect x="505" y="141" width="92" height="30" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="551" y="161" class="sm" style="fill:var(--fg)">Demodulator</text><path class="ln" d="M606 156L607 155.1L608 154.2L609 153.3L610 152.3L611 151.3L612 150.3L613 149.4L614 148.6L615 147.8L616 147.2L617 146.6L618 146.2L619 146L620 146L621 146.1L622 146.4L623 146.9L624 147.5L625 148.4L626 149.4L627 150.5L628 151.8L629 153.1L630 154.5L631 156L632 157.5L633 159L634 160.4L635 161.8L636 163.1L637 164.2L638 165.2L639 166.1L640 166.8L641 167.2L642 167.5L643 167.6L644 167.5L645 167.2L646 166.7L647 166.1L648 165.3L649 164.3L650 163.3L651 162.1L652 160.9L653 159.7L654 158.4L655 157.2L656 156L657 154.9L658 153.8L659 152.9L660 152L661 151.3L662 150.7L663 150.3L664 150L665 149.8L666 149.7" style="stroke:var(--bad);stroke-width:1.6"/><text x="150" y="14" class="b">MUX: modulate, then add</text><text x="520" y="14" class="b">DEMUX: filter, then demodulate</text></svg></div></figure>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>MUX (sender)</th>
+<th>DEMUX (receiver)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Each 0–4 kHz voice modulates its own carrier, so voice 1 moves to 20–24, voice 2 to 25–29, voice 3 to 30–34 kHz</td>
+<td>Three bandpass filters separate the bands 20–24, 25–29 and 30–34 kHz</td>
+</tr>
+<tr>
+<td>The three modulated signals are added to one composite signal</td>
+<td>Demodulators remove the carriers and give back the 0–4 kHz voices</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p>The link needs <strong>14 kHz</strong>. The MUX modulates the three voices onto different carriers and adds them. The DEMUX uses filters to separate them and demodulators to recover the voices.</p>
+</div>
+</section>
+<section class="q" id="2b" data-sec="Q2(b)"><div class="sh"><h2>Question 2(b)<span>4 marks · CO3</span></h2><button class="bm" data-bm="2b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/tdm/#synchronous">The four questions</a></p>
+<div class="ask">
+<p>We need to use synchronous TDM and combine 20 digital sources, each of 100 kbps. Each output slot carries 2 bits from each digital source, but one extra bit is added to each frame for synchronization. Solve the following questions:<br><strong>A.</strong> What is the size of an output frame in bits?<br><strong>B.</strong> What is the output frame rate?<br><strong>C.</strong> What is the duration of an output frame?<br><strong>D.</strong> What is the output data rate?</p>
+</div>
+<p><strong>Given:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">n=20</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span><span class="mord tx">,</span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">R=100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span> kbps, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> bits, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> bit.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Question</th>
+<th>Calculation</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A. Frame size</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">20\times2+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td><strong>41 bits</strong></td>
+</tr>
+<tr>
+<td>B. Frame rate</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mtext> </mtext><mn>000</mn><mo>÷</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">100\,000\div2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></td>
+<td><strong>50,000 frames/s</strong></td>
+</tr>
+<tr>
+<td>C. Frame duration</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>÷</mo><mn>50</mn><mtext> </mtext><mn>000</mn></mrow><annotation encoding="application/x-tex">1\div50\,000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span> s</td>
+<td><strong>20 µs</strong></td>
+</tr>
+<tr>
+<td>D. Output data rate</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mtext> </mtext><mn>000</mn><mo>×</mo><mn>41</mn></mrow><annotation encoding="application/x-tex">50\,000\times41</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">41</span></span></span></span></td>
+<td><strong>2.05 Mbps</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p>A. 41 bits. B. 50,000 frames per second. C. 20 µs. D. 2.05 Mbps.</p>
+</div>
+<p><strong>Check:</strong> data 20 × 100 kbps = 2 Mbps, plus 50,000 sync bits per second = 0.05 Mbps. Total 2.05 Mbps ✓</p>
+</section>
+<section class="q" id="2c" data-sec="Q2(c)"><div class="sh"><h2>Question 2(c)<span>2 marks · CO3</span></h2><button class="bm" data-bm="2c" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/fdm-wdm/#wdm">Wavelength division multiplexing</a></p>
+<div class="ask">
+<p>Which modulation technique is used in optical fiber communication, and what is the reason for using it?</p>
+</div>
+<p><strong>WDM (wavelength division multiplexing).</strong> Several beams of light with different wavelengths travel in one fibre. Each beam is switched on and off by its own data (ASK/OOK).</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 560 172" style="--w:560px" role="img" aria-label="Wavelength division multiplexing: a prism joins three colours of light into one fibre and another prism separates them"><path class="ln" d="M50 40L150 90" style="stroke:#c53030;stroke-width:2.4"/><path class="ln" d="M410 90L510 40" style="stroke:#c53030;stroke-width:2.4"/><text x="40" y="45" class="b" text-anchor="end">λ₁</text><text x="520" y="45" class="b" text-anchor="start">λ₁</text><path class="ln" d="M50 90L150 90" style="stroke:#2f855a;stroke-width:2.4"/><path class="ln" d="M410 90L510 90" style="stroke:#2f855a;stroke-width:2.4"/><text x="40" y="95" class="b" text-anchor="end">λ₂</text><text x="520" y="95" class="b" text-anchor="start">λ₂</text><path class="ln" d="M50 140L150 90" style="stroke:#2b6cb0;stroke-width:2.4"/><path class="ln" d="M410 90L510 140" style="stroke:#2b6cb0;stroke-width:2.4"/><text x="40" y="145" class="b" text-anchor="end">λ₃</text><text x="520" y="145" class="b" text-anchor="start">λ₃</text><path class="ln" d="M150 87H410" style="stroke:#c53030;stroke-width:3"/><path class="ln" d="M150 90H410" style="stroke:#2f855a;stroke-width:3"/><path class="ln" d="M150 93H410" style="stroke:#2b6cb0;stroke-width:3"/><path d="M106 142L150 38L194 142Z" style="fill:var(--acc-s);opacity:.75;stroke:var(--fg);stroke-width:1.5"/><path d="M366 142L410 38L454 142Z" style="fill:var(--acc-s);opacity:.75;stroke:var(--fg);stroke-width:1.5"/><text x="280" y="76" class="sm">one optical fibre: λ₁ + λ₂ + λ₃</text><text x="150" y="164" class="b">prism as MUX</text><text x="410" y="164" class="b">prism as DEMUX</text></svg></div></figure>
+<p><strong>Reason:</strong> a fibre can carry far more data than one signal needs. A separate fibre for each signal would be expensive. Beams of different wavelengths do not mix, so many of them can share one fibre, and a simple prism can combine and separate them <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\lambda=c/f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord tx">(</span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord tx">).</span></span></span></span></p>
+<div class="box"><p class="t">Answer</p>
+<p><strong>WDM</strong>, because it uses the very high bandwidth of the fibre fully and avoids laying more cable.</p>
+</div>
+</section>
+<section class="q" id="3a" data-sec="Q3(a)"><div class="sh"><h2>Question 3(a)<span>4 marks · CO4</span></h2><button class="bm" data-bm="3a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/error-detection/#hamming">Hamming code</a></p>
+<div class="ask">
+<p>Given an 8-bit Hamming codeword: <strong>10101011</strong><br><strong>A.</strong> Determine the original transmitted message (i.e. extract the data bits after identifying the parity bits).<br><strong>B.</strong> If the 5th bit of the transmitted message becomes corrupted during transmission, use the Hamming error-detection process to determine the error position detected by the code.</p>
+</div>
+<p><strong>Step 1. Find the parity bits.</strong> Number the bits from the <strong>left</strong>. Positions 1, 2, 4 and 8 (powers of 2) are parity. The others are data.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Position</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td><strong>0</strong></td>
+<td><strong>1</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>P1</td>
+<td>P2</td>
+<td>data</td>
+<td>P4</td>
+<td>data</td>
+<td>data</td>
+<td>data</td>
+<td>P8</td>
+</tr>
+</tbody></table></div>
+<p><strong>A.</strong> Data = positions 3, 5, 6, 7 = <strong>1101</strong>.</p>
+<p><strong>Step 2. Is the codeword correct?</strong></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Check</th>
+<th>Bits</th>
+<th>1s</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1: 1, 3, 5, 7</td>
+<td>1, 1, 1, 1</td>
+<td>4</td>
+<td>even ✓</td>
+</tr>
+<tr>
+<td>P2: 2, 3, 6, 7</td>
+<td>0, 1, 0, 1</td>
+<td>2</td>
+<td>even ✓</td>
+</tr>
+<tr>
+<td>P4: 4, 5, 6, 7</td>
+<td>0, 1, 0, 1</td>
+<td>2</td>
+<td>even ✓</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 3. Damage the 5th bit:</strong> 1010<strong>1</strong>011 becomes 1010<strong>0</strong>011.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Check</th>
+<th>Bits</th>
+<th>1s</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1: 1, 3, 5, 7</td>
+<td>1, 1, <strong>0</strong>, 1</td>
+<td>3</td>
+<td>odd → <strong>1</strong></td>
+</tr>
+<tr>
+<td>P2: 2, 3, 6, 7</td>
+<td>0, 1, 0, 1</td>
+<td>2</td>
+<td>even → <strong>0</strong></td>
+</tr>
+<tr>
+<td>P4: 4, 5, 6, 7</td>
+<td>0, <strong>0</strong>, 0, 1</td>
+<td>1</td>
+<td>odd → <strong>1</strong></td>
+</tr>
+</tbody></table></div>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mtext>P4 P2 P1</mtext><mo stretchy="false">)</mo><mo>=</mo><msub><mn>101</mn><mn>2</mn></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">(\text{P4 P2 P1})=101_2=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">P4 P2 P1</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">10</span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span>
+<div class="box"><p class="t">Answer</p>
+<p><strong>A.</strong> The data bits are <strong>1101</strong>.<br><strong>B.</strong> P1 and P4 fail, so the error is at position <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn mathvariant="bold">5</mn></mrow><annotation encoding="application/x-tex">1+4=\mathbf5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathbf">5</span><span class="mord tx">.</span></span></span></span> Flip that bit back.</p>
+</div>
+<div class="box"><p class="t">About the 8th bit</p>
+<p>Four data bits need only three parity bits (P1, P2, P4), a 7-bit code. P8 would check positions 8 and above, which is only itself, so it cannot help to find an error in positions 1 to 7. With even parity it should even be 0. The answer comes from P1, P2 and P4.</p>
+</div>
+<details class="more"><summary>What if I number from the right?</summary>
+<p>Then the given word fails checks P1 and P8 before anything is damaged, so it would not be a valid codeword. That is why this answer numbers from the left. If your class always numbers from the right, the bits at positions 7, 6, 5, 3 are 0, 1, 0, 0.</p>
+</details>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>যে bit নষ্ট হয়েছে সেটা যেসব দলে আছে শুধু সেই দলগুলোই অভিযোগ করবে। 5 = 4 + 1, তাই 5 নম্বর bit নষ্ট হলে P4 আর P1 মেলে না। উল্টো দিকে, P4 আর P1 না মিললে ভুল হলো 4 + 1 = 5 নম্বরে।</p>
+</div>
+</section>
+<section class="q" id="3b" data-sec="Q3(b)"><div class="sh"><h2>Question 3(b)<span>4 marks · CO4</span></h2><button class="bm" data-bm="3b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/crc-checksum/#checksum">Checksum</a></p>
+<div class="ask">
+<p>Suppose a sender transmits the following data words (in decimal): 5, 2, 8, 11 and 7. Apply the checksum at the sender side and verify it at the receiver side.</p>
+</div>
+<p>The largest number is 11, so 4-bit words are enough <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord tx">(</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord tx">).</span></span></span></span></p>
+<div class="cols c2">
+<div>
+<p><strong>Sender</strong></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Step</th>
+<th>Binary</th>
+<th>Decimal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="nb">5 + 2 + 8 + 11 + 7</td>
+<td>100001</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Wrap</td>
+<td class="nb">0001 + 10 = <strong>0011</strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td><strong>1100</strong></td>
+<td><strong>12</strong></td>
+</tr>
+</tbody></table></div>
+</div>
+<div>
+<p><strong>Receiver</strong></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Step</th>
+<th>Binary</th>
+<th>Decimal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="nb">33 + 12</td>
+<td>101101</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Wrap</td>
+<td class="nb">1101 + 10 = <strong>1111</strong></td>
+<td>15</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td><strong>0000</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="box"><p class="t">Answer</p>
+<p>Checksum = <strong>12</strong> (1100). The sender transmits 5, 2, 8, 11, 7, <strong>12</strong>. The receiver gets <strong>0</strong>, so the data is accepted.</p>
+</div>
+<p><strong>Quick check:</strong> the wrapped sum 3 plus the checksum 12 is 15 = 1111 ✓</p>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>4 bit-এর বেশি হলে বাম দিকের বাড়তি bit-গুলো কেটে নিচে এনে যোগ করতে হয়: 10 0001 → 0001 + 10 = 0011। তারপর সব bit উল্টে দিলেই checksum।</p>
+</div>
+</section>
+<section class="q" id="3c" data-sec="Q3(c)"><div class="sh"><h2>Question 3(c)<span>2 marks · CO4</span></h2><button class="bm" data-bm="3c" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/error-detection/#parity2">Two-dimensional parity</a></p>
+<div class="ask">
+<p>Apply the concept of even parity to the following message bits: 1110010, 1010101, 1010001. Determine your transmitted bits if you use 2-D (even) parity.</p>
+</div>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Data</th>
+<th>Number of 1s</th>
+<th>Row parity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="nb">1 1 1 0 0 1 0</td>
+<td>4 (even)</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td class="nb">1 0 1 0 1 0 1</td>
+<td>4 (even)</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td class="nb">1 0 1 0 0 0 1</td>
+<td>3 (odd)</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td class="nb"><strong>1 1 1 0 1 1 0</strong></td>
+<td>column parity</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody></table></div>
+<p>For example, the first column is 1, 1, 1: three 1s, odd, so its parity is 1.</p>
+<div class="box"><p class="t">Answer</p>
+<p>Transmitted: <strong>11100100 10101010 10100011 11101101</strong></p>
+</div>
+</section>
+<section class="q" id="4a" data-sec="Q4(a)"><div class="sh"><h2>Question 4(a)<span>4 marks · CO4</span></h2><button class="bm" data-bm="4a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/controlled-access/#polling">Polling</a></p>
+<div class="ask">
+<p>Compare Poll and Select with appropriate figures.</p>
+</div>
+<p>In <strong>polling</strong> one device is the <strong>primary</strong> and the others are <strong>secondary</strong>. All data passes through the primary, and it decides who may use the link. It has two functions.</p>
+<div class="cols c2">
+<div>
+<p><strong>Select:</strong> “I have something for you. Are you ready?”</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 380 230.8" style="--w:380px" role="img" aria-label="Message exchange between Primary, A, B: Primary -&gt; B : SEL; B -&gt; Primary : ACK; Primary -&gt; B : Data; B -&gt; Primary : ACK"><rect x="27.8" y="6" width="84.4" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="70" y="24" class="b">Primary</text><path class="ln" d="M70 32V222.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="164" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="190" y="24" class="b">A</text><path class="ln" d="M190 32V222.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="284" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="310" y="24" class="b">B</text><path class="ln" d="M310 32V222.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><path class="ln" d="M70 52L310 71.2"/><path class="ah" d="M310 71.2L301.4 66L300.7 75Z"/><text x="190" y="54.6" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">SEL</text><path class="ln" d="M310 95.2L70 114.4"/><path class="ah" d="M70 114.4L79.3 118.2L78.6 109.2Z"/><text x="190" y="97.8" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">ACK</text><path class="ln" d="M70 138.4L310 157.6"/><path class="ah" d="M310 157.6L301.4 152.4L300.7 161.4Z"/><text x="190" y="141" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Data</text><path class="ln" d="M310 181.6L70 200.8"/><path class="ah" d="M70 200.8L79.3 204.6L78.6 195.6Z"/><text x="190" y="184.2" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">ACK</text></svg></div></figure>
+</div>
+<div>
+<p><strong>Poll:</strong> “Do you have anything to send?”</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 380 254.8" style="--w:380px" role="img" aria-label="Message exchange between Primary, A, B: Primary -&gt; A : Poll; A -&gt; Primary : NAK; Primary -&gt; B : Poll; B -&gt; Primary : Data; Primary -&gt; B : ACK"><rect x="27.8" y="6" width="84.4" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="70" y="24" class="b">Primary</text><path class="ln" d="M70 32V246.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="164" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="190" y="24" class="b">A</text><path class="ln" d="M190 32V246.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="284" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="310" y="24" class="b">B</text><path class="ln" d="M310 32V246.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><path class="ln" d="M70 52L190 61.6"/><path class="ah" d="M190 61.6L181.4 56.4L180.7 65.4Z"/><text x="130" y="49.8" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Poll</text><path class="ln" d="M190 85.6L70 95.2"/><path class="ah" d="M70 95.2L79.3 99L78.6 90Z"/><text x="130" y="83.4" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">NAK</text><path class="ln" d="M70 119.2L310 138.4"/><path class="ah" d="M310 138.4L301.4 133.2L300.7 142.2Z"/><text x="190" y="121.8" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Poll</text><path class="ln" d="M310 162.4L70 181.6"/><path class="ah" d="M70 181.6L79.3 185.4L78.6 176.4Z"/><text x="190" y="165" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Data</text><path class="ln" d="M70 205.6L310 224.8"/><path class="ah" d="M310 224.8L301.4 219.6L300.7 228.6Z"/><text x="190" y="208.2" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">ACK</text></svg></div></figure>
+</div>
+</div>
+<p><strong>In the figures:</strong> in <em>Select</em> the primary first sends SEL to B, so that B can prepare. B answers ACK, then the data goes. In <em>Poll</em> the primary asks A first. A has nothing and answers NAK. Then the primary asks B, and B answers with its data.</p>
+<div class="box"><p class="t">Answer</p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Select</th>
+<th>Poll</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Used when</td>
+<td data-l="Select">the primary has data to send</td>
+<td data-l="Poll">the primary wants to receive data</td>
+</tr>
+<tr>
+<td data-l="">Direction of data</td>
+<td data-l="Select">primary → secondary</td>
+<td data-l="Poll">secondary → primary</td>
+</tr>
+<tr>
+<td data-l="">First frame</td>
+<td data-l="Select">SEL, with the address of the secondary</td>
+<td data-l="Poll">Poll, to each secondary in turn</td>
+</tr>
+<tr>
+<td data-l="">Positive answer</td>
+<td data-l="Select">ACK (ready to receive)</td>
+<td data-l="Poll">the data frame itself</td>
+</tr>
+<tr>
+<td data-l="">Negative answer</td>
+<td data-l="Select">not ready, no data is sent</td>
+<td data-l="Poll">NAK (nothing to send), then the next one is polled</td>
+</tr>
+<tr>
+<td data-l="">Final ACK from</td>
+<td data-l="Select">the secondary</td>
+<td data-l="Poll">the primary</td>
+</tr>
+<tr>
+<td data-l="">Both</td>
+<td data-l="Select">controlled by the primary, no collisions. If the primary fails, the system goes down</td>
+<td data-l="Poll">the same</td>
+</tr>
+</tbody></table>
+</div>
+</section>
+<section class="q" id="4b" data-sec="Q4(b)"><div class="sh"><h2>Question 4(b)<span>4 marks · CO4</span></h2><button class="bm" data-bm="4b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/random-access/#cd">CSMA/CD</a></p>
+<div class="ask">
+<p>Which of the CSMA (CSMA/CD or CSMA/CA) is used in traditional Ethernet? Analyze that with proper figures.</p>
+</div>
+<p><strong>CSMA/CD.</strong> The same question came again in <a href="../../../data-communication-cse225/final/solved-fall-26/#4b">Fall 26 Q4(b)</a>.</p>
+<p><strong>Why:</strong> Ethernet uses a cable. A station can hear the line while it sends. If the energy on the line is higher than its own signal, there is a collision. It does not need to wait for an ACK to know.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 480 248" style="--w:480px" role="img" aria-label="CSMA collision: C starts before the signal of B has reached it"><path d="M50 88L150 66L430 127.6V217.6L150 156L50 178Z" style="fill:var(--acc);opacity:.28"/><path d="M50 153.6L330 92L430 114V204L330 182L50 243.6Z" style="fill:var(--bad);opacity:.28"/><rect x="37" y="24" width="26" height="20" rx="3" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="50" y="39" class="b">A</text><path class="ln" d="M50 46V236" style="stroke:var(--mute)"/><rect x="137" y="24" width="26" height="20" rx="3" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="150" y="39" class="b">B</text><path class="ln" d="M150 46V50" style="stroke:var(--mute)"/><rect x="317" y="24" width="26" height="20" rx="3" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="330" y="39" class="b">C</text><path class="ln" d="M330 46V50" style="stroke:var(--mute)"/><rect x="417" y="24" width="26" height="20" rx="3" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="430" y="39" class="b">D</text><path class="ln" d="M430 46V236" style="stroke:var(--mute)"/><text x="150" y="16" class="sm">B starts at t₁</text><text x="330" y="16" class="sm">C starts at t₂</text><path class="ln" d="M50 226L50 240"/><path class="ah" d="M50 240L54.5 231L45.5 231Z"/><path class="ln" d="M430 226L430 240"/><path class="ah" d="M430 240L434.5 231L425.5 231Z"/><text x="40" y="240" class="sm" text-anchor="end">time</text><text x="96" y="88" class="sm" style="fill:var(--acc);font-weight:600">B’s signal</text><text x="386" y="112" class="sm" style="fill:var(--bad);font-weight:600">C’s signal</text><text x="240" y="140" class="b">both signals: garbled</text></svg></div><figcaption>C started because the signal of B had not arrived yet. Both stations will soon notice the collision.</figcaption></figure>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 594 400" style="--w:594px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M470 36V66"/><path class="ah" d="M470 66L466 57L474 57Z"/><path class="ln" d="M470 106V142"/><path class="ah" d="M470 142L466 133L474 133Z"/><path class="ln" d="M470 192V240"/><path class="ah" d="M470 240L466 231L474 231Z"/><path class="ln" d="M470 306V352"/><path class="ah" d="M470 352L466 343L474 343Z"/><text class="sm hb" text-anchor="start" x="476" y="334">no</text><path class="ln" d="M370 273H310"/><path class="ah" d="M310 273L319 269L319 277Z"/><text class="sm hb" x="340" y="266">yes</text><path class="ln" d="M220 252V232"/><path class="ah" d="M220 232L224 241L216 241Z"/><path class="ln" d="M220 200V182"/><path class="ah" d="M220 182L224 191L216 191Z"/><path class="ln" d="M220 130V106"/><path class="ah" d="M220 106L224 115L216 115Z"/><text class="sm hb" text-anchor="start" x="226" y="123">yes</text><path class="ln" d="M320 86H370"/><path class="ah" d="M370 86L361 90L361 82Z"/><path class="ln" d="M130 156H110V371H90"/><path class="ah" d="M90 371L99 367L99 375Z"/><text class="sm hb" x="120" y="149">no</text><ellipse cx="470" cy="18" rx="100" ry="18" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="470" y="23" class="b">Frame ready, K = 0</text><rect x="370" y="66" width="200" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="470" y="91" class="b">Use a persistence method</text><rect x="370" y="142" width="200" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="470" y="163.5" class="b">Send and listen</text><text x="470" y="180.5" class="sm">at the same time</text><path d="M470 240L570 273L470 306L370 273Z" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="470" y="278" class="b">Collision?</text><ellipse cx="470" cy="371" rx="100" ry="19" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="470" y="376" class="b">Success</text><rect x="130" y="252" width="180" height="42" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="220" y="278" class="b">Send a jamming signal</text><rect x="130" y="200" width="180" height="32" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="220" y="221" class="b">K = K + 1</text><path d="M220 130L310 156L220 182L130 156Z" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="220" y="161" class="b">K &lt; 15?</text><rect x="110" y="66" width="210" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="215" y="91" class="b">Choose R, wait TB = R × Tfr</text><ellipse cx="45" cy="371" rx="45" ry="19" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="45" y="376" class="b">Abort</text></g></svg></div></figure>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Step</th>
+<th>What the station does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Carrier sense</td>
+<td>listens first and starts only when the line is idle</td>
+</tr>
+<tr>
+<td>Collision detection</td>
+<td>keeps listening while sending</td>
+</tr>
+<tr>
+<td>Jamming signal</td>
+<td>after a collision it stops and warns everybody</td>
+</tr>
+<tr>
+<td>Backoff</td>
+<td>waits <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>=</mo><mi>R</mi><mo>×</mo><msub><mi>T</mi><mrow><mi>f</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_B=R\times T_{fr}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> with a random <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> from 0 to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>K</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^K-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9247em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord tx">,</span></span></span></span> then tries again</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p><strong>CSMA/CD</strong> is used in traditional Ethernet, because on a wire a station can detect a collision while it sends, stop early, and save time.</p>
+</div>
+</section>
+<section class="q" id="4c" data-sec="Q4(c)"><div class="sh"><h2>Question 4(c)<span>2 marks · CO4</span></h2><button class="bm" data-bm="4c" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../data-communication-cse225/final/random-access/#persistence">Persistence methods</a></p>
+<div class="ask">
+<p>Compare persistent and non-persistent CSMA. Which technique is better, and what is the reason for its improved performance?</p>
+</div>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 330 118" style="--w:330px" role="img" aria-label="1 persistent CSMA"><rect x="30" y="74" width="200" height="18" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="130" y="88" class="sm">busy</text><path class="ln" d="M230 92L318 92"/><path class="ah" d="M318 92L309 87.5L309 96.5Z"/><path class="ln" d="M50 42L50 72"/><path class="ah" d="M50 72L54.5 63L45.5 63Z"/><path class="ln" d="M70 42L70 72"/><path class="ah" d="M70 72L74.5 63L65.5 63Z"/><path class="ln" d="M90 42L90 72"/><path class="ah" d="M90 72L94.5 63L85.5 63Z"/><path class="ln" d="M110 42L110 72"/><path class="ah" d="M110 72L114.5 63L105.5 63Z"/><path class="ln" d="M130 42L130 72"/><path class="ah" d="M130 72L134.5 63L125.5 63Z"/><path class="ln" d="M150 42L150 72"/><path class="ah" d="M150 72L154.5 63L145.5 63Z"/><path class="ln" d="M170 42L170 72"/><path class="ah" d="M170 72L174.5 63L165.5 63Z"/><path class="ln" d="M190 42L190 72"/><path class="ah" d="M190 72L194.5 63L185.5 63Z"/><path class="ln" d="M210 42L210 72"/><path class="ah" d="M210 72L214.5 63L205.5 63Z"/><text x="130" y="34" class="sm">keeps listening</text><path class="ln" d="M234 42L234 72" style="stroke:var(--ok);stroke-width:2.4"/><path class="ah" d="M234 72L238.5 63L229.5 63Z"/><text x="240" y="34" class="sm" text-anchor="start" style="fill:var(--ok)">sends at once</text><text x="165" y="14" class="b">1-persistent</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 330 118" style="--w:330px" role="img" aria-label="non persistent CSMA"><rect x="30" y="74" width="170" height="18" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="115" y="88" class="sm">busy</text><path class="ln" d="M200 92L318 92"/><path class="ah" d="M318 92L309 87.5L309 96.5Z"/><path class="ln" d="M60 42L60 72"/><path class="ah" d="M60 72L64.5 63L55.5 63Z"/><text x="60" y="34" class="sm">sense</text><path class="ln" d="M140 42L140 72"/><path class="ah" d="M140 72L144.5 63L135.5 63Z"/><text x="140" y="34" class="sm">sense</text><path class="ln" d="M100 58L62 58"/><path class="ah" d="M62 58L71 62.5L71 53.5Z"/><path class="ln" d="M100 58L138 58"/><path class="ah" d="M138 58L129 53.5L129 62.5Z"/><text x="100" y="52" class="sm">wait R</text><path class="ln" d="M202 58L142 58"/><path class="ah" d="M142 58L151 62.5L151 53.5Z"/><path class="ln" d="M202 58L262 58"/><path class="ah" d="M262 58L253 53.5L253 62.5Z"/><text x="202" y="52" class="sm">wait R</text><path class="ln" d="M264 42L264 72" style="stroke:var(--ok);stroke-width:2.4"/><path class="ah" d="M264 72L268.5 63L259.5 63Z"/><text x="264" y="34" class="sm" style="fill:var(--ok)">sends</text><text x="228" y="110" class="sm" style="fill:var(--bad)">idle time is wasted</text><text x="165" y="14" class="b">Non-persistent</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 330 118" style="--w:330px" role="img" aria-label="p persistent CSMA"><rect x="30" y="74" width="110" height="18" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="85" y="88" class="sm">busy</text><path class="ln" d="M140 92L318 92"/><path class="ah" d="M318 92L309 87.5L309 96.5Z"/><path class="ln" d="M50 42L50 72"/><path class="ah" d="M50 72L54.5 63L45.5 63Z"/><path class="ln" d="M76 42L76 72"/><path class="ah" d="M76 72L80.5 63L71.5 63Z"/><path class="ln" d="M102 42L102 72"/><path class="ah" d="M102 72L106.5 63L97.5 63Z"/><path class="ln" d="M128 42L128 72"/><path class="ah" d="M128 72L132.5 63L123.5 63Z"/><path class="ln" d="M140 70V98" style="stroke:var(--mute);stroke-dasharray:3 3"/><path class="ln" d="M185 70V98" style="stroke:var(--mute);stroke-dasharray:3 3"/><path class="ln" d="M230 70V98" style="stroke:var(--mute);stroke-dasharray:3 3"/><path class="ln" d="M275 70V98" style="stroke:var(--mute);stroke-dasharray:3 3"/><text x="162" y="62" class="sm" style="fill:var(--bad)">R &gt; p</text><text x="207" y="62" class="sm" style="fill:var(--bad)">R &gt; p</text><text x="252" y="62" class="sm" style="fill:var(--ok)">R ≤ p</text><text x="162" y="88" class="sm">wait</text><text x="207" y="88" class="sm">wait</text><text x="252" y="88" class="b" style="fill:var(--ok)">send</text><text x="210" y="114" class="sm">time slots</text><text x="165" y="14" class="b">p-persistent</text></svg></div></figure>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>(1-)persistent</th>
+<th>Non-persistent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Channel busy</td>
+<td data-l="(1-)persistent">keeps listening</td>
+<td data-l="Non-persistent">goes away and senses again after a random time</td>
+</tr>
+<tr>
+<td data-l="">Channel idle</td>
+<td data-l="(1-)persistent">sends at once</td>
+<td data-l="Non-persistent">sends at once</td>
+</tr>
+<tr>
+<td data-l="">Collisions</td>
+<td data-l="(1-)persistent">high: all waiting stations start together</td>
+<td data-l="Non-persistent">low: stations come back at different times</td>
+</tr>
+<tr>
+<td data-l="">Idle channel</td>
+<td data-l="(1-)persistent">almost no wasted time</td>
+<td data-l="Non-persistent">time is wasted</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Answer</p>
+<p><strong>Non-persistent is better when there is much traffic,</strong> because the random waiting time spreads the stations, so two of them rarely start together. With little traffic, persistent is quicker. <strong>p-persistent</strong> joins the advantages of both.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>“কোনটা ভালো” প্রশ্নে শুধু নাম লিখলে হবে না, <strong>কেন</strong> সেটা লেখো: random সময় অপেক্ষা করার কারণে দুই station একসাথে শুরু করার সম্ভাবনা কমে যায়, তাই collision কমে।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

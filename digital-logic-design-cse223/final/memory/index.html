@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memory: SRAM and ROM · CSE223 · L2T3</title>
+<meta name="description" content="From flip-flop to memory, SRAM against DRAM, the 6T cell with read and write steps, ROM types and the inside of a 32×8 ROM">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/digital-logic-design-cse223/final/memory/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/digital-logic-design-cse223/final/memory/"><meta property="og:title" content="Memory: SRAM and ROM · CSE223 · L2T3"><meta property="og:description" content="From flip-flop to memory, SRAM against DRAM, the 6T cell with read and write steps, ROM types and the inside of a 32×8 ROM"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse223" data-p="final" data-s="memory">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#from-ff">From flip-flop to memory</a><a href="#sram-dram">SRAM and DRAM</a><a href="#six-t">The 6T SRAM cell</a><a href="#read-write">Reading and writing</a><a href="#rom">ROM and its types</a><a href="#rom-inside">Inside a 32 × 8 ROM</a><a href="#ram-rom">RAM or ROM</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE223 · Lesson 8</p><h1>Memory: SRAM and ROM</h1><p class="lead">A flip-flop stores one bit. A register stores one word. A memory is many registers, plus a decoder that opens exactly one of them.</p><div class="acts"><button class="chip" data-pin="cse223/final/memory" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#from-ff">From flip-flop to memory</a></li><li><a href="#sram-dram">SRAM and DRAM</a></li><li><a href="#six-t">The 6T SRAM cell</a></li><li><a href="#read-write">Reading and writing</a></li><li><a href="#rom">ROM and its types</a></li><li><a href="#rom-inside">Inside a 32 × 8 ROM</a></li><li><a href="#ram-rom">RAM or ROM</a></li></ul></details></div><section class="sheet" id="from-ff" data-sec="From flip-flop to memory"><div class="sh"><h2>From flip-flop to memory</h2><span class="src">Slides 2–5</span><button class="bm" data-bm="from-ff" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ol class="flow"><li><strong>Flip-flop:</strong> 1 bit</li><li><strong>Register:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> flip-flops, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bits (one word)</li><li><strong>Memory unit:</strong> a collection of registers, with circuits that move data in and out</li></ol>
+<p><strong>RAM</strong> (random access memory) is the computer’s short-term memory. It holds the programs and data in use now. When you open a file, it is copied from the disk into RAM, because RAM is much faster.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>A</mtext><mspace></mspace><mtext> memory</mtext><mspace></mspace><mtext> of</mtext><mspace></mspace><mtext> </mtext><msup><mn>2</mn><mi>k</mi></msup><mtext> words</mtext><mspace></mspace><mtext> needs</mtext><mspace></mspace><mtext> </mtext><mi>k</mi><mtext> address</mtext><mspace></mspace><mtext> lines</mtext></mrow><annotation encoding="application/x-tex">\text{A}\allowbreak \text{ memory}\allowbreak \text{ of}\allowbreak \text{ } 2^k \text{ words}\allowbreak \text{ needs}\allowbreak \text{ } k \text{ address}\allowbreak \text{ lines}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">A</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord"> memory</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> of</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.8991em;"></span><span class="mord text"><span class="mord"> </span></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord"> words</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> needs</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord text"><span class="mord"> address</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> lines</span></span></span></span></span></span>
+</section>
+<section class="sheet" id="sram-dram" data-sec="SRAM and DRAM"><div class="sh"><h2>SRAM and DRAM</h2><span class="src">Slides 6, 23</span><button class="bm" data-bm="sram-dram" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>SRAM (static)</th>
+<th>DRAM (dynamic)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Stores the bit in</td>
+<td data-l="SRAM (static)">a loop of transistors (a latch)</td>
+<td data-l="DRAM (dynamic)">the charge of a capacitor</td>
+</tr>
+<tr>
+<td data-l="">Refresh</td>
+<td data-l="SRAM (static)">not needed</td>
+<td data-l="DRAM (dynamic)">needed every few milliseconds</td>
+</tr>
+<tr>
+<td data-l="">Transistors per bit</td>
+<td data-l="SRAM (static)">6 (or 4)</td>
+<td data-l="DRAM (dynamic)">1, plus a capacitor</td>
+</tr>
+<tr>
+<td data-l="">Speed</td>
+<td data-l="SRAM (static)">faster</td>
+<td data-l="DRAM (dynamic)">slower</td>
+</tr>
+<tr>
+<td data-l="">Capacity on a chip</td>
+<td data-l="SRAM (static)">smaller</td>
+<td data-l="DRAM (dynamic)">larger</td>
+</tr>
+<tr>
+<td data-l="">Cost per bit</td>
+<td data-l="SRAM (static)">higher</td>
+<td data-l="DRAM (dynamic)">lower</td>
+</tr>
+<tr>
+<td data-l="">Used for</td>
+<td data-l="SRAM (static)">cache</td>
+<td data-l="DRAM (dynamic)">main memory</td>
+</tr>
+</tbody></table>
+<p>Both are <strong>volatile</strong>: the data is lost when the power goes off.</p>
+<p><strong>Advantages of SRAM:</strong> low power, fast access, good for cache.<br><strong>Disadvantages of SRAM:</strong> less capacity, costs more, more complex design.</p>
+</section>
+<section class="sheet" id="six-t" data-sec="The 6T SRAM cell"><div class="sh"><h2>The 6T SRAM cell</h2><span class="src">Slides 7–12</span><button class="bm" data-bm="six-t" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Six transistors store one bit. <strong>Four</strong> of them (M1 to M4) make two inverters in a loop. The other <strong>two</strong> (M5, M6) are switches called <strong>pass transistors</strong>.</p>
+<figure class="fig " data-sram="1"><div class="scroll"><svg text-anchor="middle" class="d ckt sram" viewBox="0 0 480 298" style="--w:480px" role="img" aria-label="Six transistor SRAM cell: two inverters in a loop and two pass transistors M5 and M6 controlled by the word line"><g class="w"><path d="M42 34H438"/></g><g class="w"><path d="M118 34V116"/></g><g class="w"><path d="M362 34V116"/></g><text x="34" y="39" class="b" text-anchor="end">WL</text><g class="w"><path d="M60 58V252M60 132H104V124"/></g><g class="w"><path d="M420 58V252M420 132H376V124"/></g><text x="60" y="50" class="b">BL</text><text x="420" y="50" class="b">BL′</text><path class="ln" style="stroke-width:2.2" d="M103 117H133"/><path class="ln" style="stroke-width:2.2" d="M103 124H133"/><path class="ln" style="stroke-width:2.2" d="M347 117H377"/><path class="ln" style="stroke-width:2.2" d="M347 124H377"/><text x="118" y="152" class="sm">M5</text><text x="362" y="152" class="sm">M6</text><g class="w on"><path d="M132 124V132H178M178 92V172M178 92H214M264 172H178"/></g><g class="w"><path d="M348 124V132H302M302 92V172M302 172H266M252 92H302"/></g><path class="gb" d="M214 76V108L242 92Z"/><circle class="gb" cx="247" cy="92" r="5"/><path class="gb" d="M266 156V188L238 172Z"/><circle class="gb" cx="233" cy="172" r="5"/><text x="240" y="66" class="sm">inverter (M1, M2)</text><text x="240" y="208" class="sm">inverter (M3, M4)</text><circle class="jt" cx="178" cy="132" r="3.5"/><circle class="jt" cx="302" cy="132" r="3.5"/><text x="190" y="137" class="b" text-anchor="start">Q = 1</text><text x="290" y="137" class="b" text-anchor="end">Q′ = 0</text><g style="opacity:.35"><g class="w"><path d="M60 252H226V262"/></g><g class="w"><path d="M420 252H254V262"/></g><path class="gb" d="M216 262H264L240 290Z"/><text x="272" y="282" class="sm" text-anchor="start">sense amplifier</text></g></svg></div></figure>
+<ul>
+<li><strong>Word line (WL):</strong> turns both pass transistors on. It selects the row.</li>
+<li><strong>Bit lines (BL and BL′):</strong> carry the bit and its opposite. Two lines make reading and writing faster.</li>
+<li><strong>The loop:</strong> if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord tx">,</span></span></span></span> the upper inverter gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q&#x27;=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mord tx">,</span></span></span></span> and the lower inverter turns that 0 back into 1. The bit keeps going round, so no refresh is needed.</li>
+</ul>
+<p>Tap <strong>Read</strong> or <strong>Write</strong> and then <strong>Next step</strong>.</p>
+<p><strong>4T cell.</strong> The two p-MOS transistors are replaced by high-value resistors.</p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>6T</th>
+<th>4T</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Transistors for one bit</td>
+<td data-l="6T">6</td>
+<td data-l="4T">4 (smaller cell)</td>
+</tr>
+<tr>
+<td data-l="">Power</td>
+<td data-l="6T">low</td>
+<td data-l="4T">current always flows through the resistors</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Slide correction</p>
+<p>Slide 12 says the 4T cell reduces “the required number of <strong>bits</strong>” to store 1 bit. It means the number of <strong>transistors</strong>.</p>
+</div>
+</section>
+<section class="sheet" id="read-write" data-sec="Reading and writing"><div class="sh"><h2>Reading and writing</h2><span class="src">Slides 13–22</span><button class="bm" data-bm="read-write" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Read</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">1</td>
+<td data-l="Read">Precharge BL and BL′ to the same voltage (1 V)</td>
+<td data-l="Write">Put the new bit on BL and its opposite on BL′</td>
+</tr>
+<tr>
+<td data-l="">2</td>
+<td data-l="Read">WL = 1: pass transistors on</td>
+<td data-l="Write">WL = 1: pass transistors on</td>
+</tr>
+<tr>
+<td data-l="">3</td>
+<td data-l="Read">The cell pulls one line up (1.1 V) and the other down (0.9 V)</td>
+<td data-l="Write">The bit lines force the inverters to the new state</td>
+</tr>
+<tr>
+<td data-l="">4</td>
+<td data-l="Read">The <strong>sense amplifier</strong> compares the lines and gives 0 or 1</td>
+<td data-l="Write">WL = 0: the loop holds the new bit</td>
+</tr>
+</tbody></table>
+<p>The amplifier does not wait for a full 2 V or 0 V. A small difference is enough, so reading is fast.</p>
+</section>
+<section class="sheet" id="rom" data-sec="ROM and its types"><div class="sh"><h2>ROM and its types</h2><span class="src">Slides 24–26</span><button class="bm" data-bm="rom" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>ROM</strong> (read only memory) can be read but not written in normal use. It is <strong>non-volatile</strong>: the data stays when the power is off. It holds the start-up program (firmware).</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>Full name</th>
+<th>How it is written</th>
+<th>Can it be changed?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Type">MROM</td>
+<td data-l="Full name">masked ROM</td>
+<td data-l="How it is written">by the factory, with a mask</td>
+<td data-l="Can it be changed?">no</td>
+</tr>
+<tr>
+<td data-l="Type">PROM</td>
+<td data-l="Full name">programmable ROM</td>
+<td data-l="How it is written">by the user, once, by blowing fuses</td>
+<td data-l="Can it be changed?">no</td>
+</tr>
+<tr>
+<td data-l="Type">EPROM</td>
+<td data-l="Full name">erasable PROM</td>
+<td data-l="How it is written">electrically</td>
+<td data-l="Can it be changed?">yes, erased with ultraviolet light</td>
+</tr>
+<tr>
+<td data-l="Type">EEPROM</td>
+<td data-l="Full name">electrically erasable PROM</td>
+<td data-l="How it is written">electrically</td>
+<td data-l="Can it be changed?">yes, erased electrically</td>
+</tr>
+</tbody></table>
+<p><strong>Features:</strong> non-volatile, cheaper than RAM, read only, easy to test, reliable, needs no refresh.</p>
+</section>
+<section class="sheet" id="rom-inside" data-sec="Inside a 32 × 8 ROM"><div class="sh"><h2>Inside a 32 × 8 ROM</h2><span class="src">Slides 27–31</span><button class="bm" data-bm="rom-inside" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A ROM is a <strong>decoder followed by OR gates</strong>.</p>
+<ul>
+<li>32 words need <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>32</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\log_2 32=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> address lines, so a <strong>5-to-32 decoder</strong>.</li>
+<li>8 bits in each word need <strong>8 OR gates</strong>, each with 32 inputs.</li>
+<li>Every decoder line crosses every OR line: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn mathvariant="bold">256</mn></mrow><annotation encoding="application/x-tex">32\times8=\mathbf{256}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">256</span></span></span></span></span> crosspoints.</li>
+<li>A connection <strong>×</strong> at a crosspoint stores <strong>1</strong>. No connection stores <strong>0</strong>.</li>
+</ul>
+<figure class="fig " data-rom="1"><div class="scroll"><svg text-anchor="middle" class="d ckt rom" viewBox="0 0 540 370" style="--w:540px" role="img" aria-label="32 by 8 ROM. Address 4 is selected and the outputs read 00100011"><rect class="gb" x="96" y="14" width="106" height="272" rx="4" style="fill:var(--soft)"/><text x="149" y="142" class="b">5 to 32</text><text x="149" y="158" class="b">decoder</text><g class="w"><path d="M58 58H96"/></g><text x="50" y="63" class="sm" text-anchor="end">A₄ = 0</text><g class="w"><path d="M58 84H96"/></g><text x="50" y="89" class="sm" text-anchor="end">A₃ = 0</text><g class="w on"><path d="M58 110H96"/></g><text x="50" y="115" class="sm" text-anchor="end">A₂ = 1</text><g class="w"><path d="M58 136H96"/></g><text x="50" y="141" class="sm" text-anchor="end">A₁ = 0</text><g class="w"><path d="M58 162H96"/></g><text x="50" y="167" class="sm" text-anchor="end">A₀ = 0</text><g data-row="0" style="cursor:pointer"><g class="w"><path d="M202 34H526"/></g><rect x="202" y="21" width="324" height="26" style="fill:transparent"/><text x="196" y="39" class="sm" text-anchor="end">0</text></g><g data-row="1" style="cursor:pointer"><g class="w"><path d="M202 60H526"/></g><rect x="202" y="47" width="324" height="26" style="fill:transparent"/><text x="196" y="65" class="sm" text-anchor="end">1</text></g><g data-row="2" style="cursor:pointer"><g class="w"><path d="M202 86H526"/></g><rect x="202" y="73" width="324" height="26" style="fill:transparent"/><text x="196" y="91" class="sm" text-anchor="end">2</text></g><g data-row="3" style="cursor:pointer"><g class="w"><path d="M202 112H526"/></g><rect x="202" y="99" width="324" height="26" style="fill:transparent"/><text x="196" y="117" class="sm" text-anchor="end">3</text></g><g data-row="4" style="cursor:pointer"><g class="w on"><path d="M202 138H526"/></g><rect x="202" y="125" width="324" height="26" style="fill:transparent"/><text x="196" y="143" class="b" text-anchor="end">4</text></g><g data-row="28" style="cursor:pointer"><g class="w"><path d="M202 190H526"/></g><rect x="202" y="177" width="324" height="26" style="fill:transparent"/><text x="196" y="195" class="sm" text-anchor="end">28</text></g><g data-row="29" style="cursor:pointer"><g class="w"><path d="M202 216H526"/></g><rect x="202" y="203" width="324" height="26" style="fill:transparent"/><text x="196" y="221" class="sm" text-anchor="end">29</text></g><g data-row="30" style="cursor:pointer"><g class="w"><path d="M202 242H526"/></g><rect x="202" y="229" width="324" height="26" style="fill:transparent"/><text x="196" y="247" class="sm" text-anchor="end">30</text></g><g data-row="31" style="cursor:pointer"><g class="w"><path d="M202 268H526"/></g><rect x="202" y="255" width="324" height="26" style="fill:transparent"/><text x="196" y="273" class="sm" text-anchor="end">31</text></g><text x="212" y="168" class="b">⋮</text><g class="w"><path d="M252 18V290M252 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M247 29l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M247 107l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M247 211l10 10m0 -10l-10 10"/><path class="gb" d="M240 290Q252 297 264 290V299Q263 311 252 320Q241 311 240 299Z"/><g class="lamp"><circle cx="252" cy="335" r="9"/><text class="v" x="252" y="339">0</text></g><text x="252" y="362" class="b">D₇</text><g class="w"><path d="M288 18V290M288 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M283 55l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M283 81l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M283 185l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M283 237l10 10m0 -10l-10 10"/><path class="gb" d="M276 290Q288 297 300 290V299Q299 311 288 320Q277 311 276 299Z"/><g class="lamp"><circle cx="288" cy="335" r="9"/><text class="v" x="288" y="339">0</text></g><text x="288" y="362" class="b">D₆</text><g class="w on"><path d="M324 18V290M324 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M319 29l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M319 133l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M319 211l10 10m0 -10l-10 10"/><path class="gb" d="M312 290Q324 297 336 290V299Q335 311 324 320Q313 311 312 299Z"/><g class="lamp on"><circle cx="324" cy="335" r="9"/><text class="v" x="324" y="339">1</text></g><text x="324" y="362" class="b">D₅</text><g class="w"><path d="M360 18V290M360 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M355 29l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M355 263l10 10m0 -10l-10 10"/><path class="gb" d="M348 290Q360 297 372 290V299Q371 311 360 320Q349 311 348 299Z"/><g class="lamp"><circle cx="360" cy="335" r="9"/><text class="v" x="360" y="339">0</text></g><text x="360" y="362" class="b">D₄</text><g class="w"><path d="M396 18V290M396 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M391 81l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M391 237l10 10m0 -10l-10 10"/><path class="gb" d="M384 290Q396 297 408 290V299Q407 311 396 320Q385 311 384 299Z"/><g class="lamp"><circle cx="396" cy="335" r="9"/><text class="v" x="396" y="339">0</text></g><text x="396" y="362" class="b">D₃</text><g class="w"><path d="M432 18V290M432 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M427 55l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M427 107l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M427 185l10 10m0 -10l-10 10"/><path class="gb" d="M420 290Q432 297 444 290V299Q443 311 432 320Q421 311 420 299Z"/><g class="lamp"><circle cx="432" cy="335" r="9"/><text class="v" x="432" y="339">0</text></g><text x="432" y="362" class="b">D₂</text><g class="w on"><path d="M468 18V290M468 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M463 29l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M463 133l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M463 263l10 10m0 -10l-10 10"/><path class="gb" d="M456 290Q468 297 480 290V299Q479 311 468 320Q457 311 456 299Z"/><g class="lamp on"><circle cx="468" cy="335" r="9"/><text class="v" x="468" y="339">1</text></g><text x="468" y="362" class="b">D₁</text><g class="w on"><path d="M504 18V290M504 318V326"/></g><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M499 81l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M499 133l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M499 211l10 10m0 -10l-10 10"/><path class="px" style="stroke:var(--fg);stroke-width:2.2" d="M499 263l10 10m0 -10l-10 10"/><path class="gb" d="M492 290Q504 297 516 290V299Q515 311 504 320Q493 311 492 299Z"/><g class="lamp on"><circle cx="504" cy="335" r="9"/><text class="v" x="504" y="339">1</text></g><text x="504" y="362" class="b">D₀</text></svg></div><figcaption>Tap a row. The decoder switches on that one line, and every × on it sends a 1 down to its OR gate. Row 4 holds 00100011.</figcaption></figure>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>size</mtext><mspace></mspace><mtext> of</mtext><mspace></mspace><mtext> a</mtext><mspace></mspace><mtext> ROM</mtext><mo>=</mo><msup><mn>2</mn><mtext>inputs</mtext></msup><mo>×</mo><mtext>outputs</mtext></mrow><annotation encoding="application/x-tex">\text{size}\allowbreak \text{ of}\allowbreak \text{ a}\allowbreak \text{ ROM}=2^{\text{inputs}}\times\text{outputs}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord text"><span class="mord">size</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> of</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord text"><span class="mord"> a</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord"> ROM</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9638em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8805em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">inputs</span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">outputs</span></span></span></span></span></span>
+<p>A ROM also builds any truth table: the inputs are the address and the outputs are the stored word. That idea continues in <a href="../../../digital-logic-design-cse223/final/programmable-logic/#prom">PROM</a>.</p>
+</section>
+<section class="sheet" id="ram-rom" data-sec="RAM or ROM"><div class="sh"><h2>RAM or ROM</h2><span class="src">Slides 32–34</span><button class="bm" data-bm="ram-rom" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>RAM</th>
+<th>ROM</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Storage</td>
+<td data-l="RAM">temporary</td>
+<td data-l="ROM">permanent</td>
+</tr>
+<tr>
+<td data-l="">Power off</td>
+<td data-l="RAM">data is lost (volatile)</td>
+<td data-l="ROM">data stays (non-volatile)</td>
+</tr>
+<tr>
+<td data-l="">Access</td>
+<td data-l="RAM">read and write</td>
+<td data-l="ROM">read only</td>
+</tr>
+<tr>
+<td data-l="">Speed</td>
+<td data-l="RAM">high</td>
+<td data-l="ROM">lower than RAM</td>
+</tr>
+<tr>
+<td data-l="">Cost</td>
+<td data-l="RAM">more expensive</td>
+<td data-l="ROM">cheaper</td>
+</tr>
+<tr>
+<td data-l="">Holds</td>
+<td data-l="RAM">programs and data in use</td>
+<td data-l="ROM">start-up program, firmware</td>
+</tr>
+<tr>
+<td data-l="">Used as</td>
+<td data-l="RAM">main memory, cache</td>
+<td data-l="ROM">firmware in microcontrollers</td>
+</tr>
+<tr>
+<td data-l="">Types</td>
+<td data-l="RAM">SRAM, DRAM</td>
+<td data-l="ROM">MROM, PROM, EPROM, EEPROM</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Slide correction</p>
+<p>Slide 33 gives “RAM in MBs, ROM in GBs”. In real computers it is the other way round: RAM is measured in GB, while a ROM chip holds only a few MB. (Disks and SSDs hold hundreds of GB, but they are storage, not ROM.)</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>SRAM-এর একটা cell হলো আসলে একটা latch: দুইটা inverter একে অন্যকে ধরে রাখে। M5 আর M6 হলো দরজা, আর <strong>WL</strong> সেই দরজার চাবি।</p>
+<p><strong>Read</strong> করার সময় cell নিজে bit line দুটোকে সামান্য উপরে-নিচে টানে, sense amplifier সেই ছোট পার্থক্যটা ধরে ফেলে। <strong>Write</strong> করার সময় উল্টো: bit line জোর করে cell-এর মান বদলে দেয়।</p>
+<p>32 × 8 ROM মানে 32টা word, প্রতিটা 8 bit। তাই 5টা address line, 8টা OR gate, আর 256টা crosspoint। এই তিনটা সংখ্যা পরীক্ষায় প্রায়ই চায়।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/mem.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

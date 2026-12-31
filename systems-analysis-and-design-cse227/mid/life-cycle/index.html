@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>System life cycle and the analyst · CSE227 · L2T3</title>
+<meta name="description" content="The nine steps of analysis and design, and the roles, attributes and tools of a systems analyst">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/mid/life-cycle/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/mid/life-cycle/"><meta property="og:title" content="System life cycle and the analyst · CSE227 · L2T3"><meta property="og:description" content="The nine steps of analysis and design, and the roles, attributes and tools of a systems analyst"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="mid" data-s="life-cycle">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#steps">The nine steps</a><a href="#cycle">How the steps connect</a><a href="#roles">Roles of a systems analyst</a><a href="#attributes">Attributes of a systems analyst</a><a href="#tools">Tools</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 2</p><h1>System life cycle and the analyst</h1><p class="lead">Nine steps from an idea to a working system, and the person who guides it.</p><div class="acts"><button class="chip" data-pin="cse227/mid/life-cycle" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#steps">The nine steps</a></li><li><a href="#cycle">How the steps connect</a></li><li><a href="#roles">Roles of a systems analyst</a></li><li><a href="#attributes">Attributes of a systems analyst</a></li><li><a href="#tools">Tools</a></li></ul></details></div><section class="sheet" id="steps" data-sec="The nine steps"><div class="sh"><h2>The nine steps</h2><span class="src">Slides 3–12</span><button class="bm" data-bm="steps" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="sim" data-sim="cycle" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Step</th>
+<th>What is done</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Requirements determination</strong></td>
+<td>Managers agree on what is needed. Applications get priorities. High-priority ones are picked.</td>
+</tr>
+<tr>
+<td><strong>2. Requirements specification</strong></td>
+<td>Understand the existing system. List the applications. Discuss with users and write their requirements. The result is the <strong>SRS</strong> (system requirements specification).</td>
+</tr>
+<tr>
+<td><strong>3. Feasibility analysis</strong></td>
+<td>Set goals with numbers. Find alternatives. For each one, work out the people, time, money and equipment. Pick the best one within the limits.</td>
+</tr>
+<tr>
+<td><strong>4. Final specifications</strong></td>
+<td>State what the system would achieve. Improve the SRS, give it to the user and <strong>reach agreement</strong>.</td>
+</tr>
+<tr>
+<td><strong>5. Hardware study</strong></td>
+<td>Choose hardware and software from the response time, the volume of data and the frequency of reports.</td>
+</tr>
+<tr>
+<td><strong>6. System design</strong></td>
+<td>Logical design, objects, database, program specifications, implementation plan, test plan.</td>
+</tr>
+<tr>
+<td><strong>7. System implementation</strong></td>
+<td>Write programs, create the database, document, train users, trial run, test and accept.</td>
+</tr>
+<tr>
+<td><strong>8. System evaluation</strong></td>
+<td>Ask users if the system meets the requirements. List problems and suggest improvements.</td>
+</tr>
+<tr>
+<td><strong>9. System modification</strong></td>
+<td>Fix errors, add or delete features, tune, and keep monitoring.</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="cycle" data-sec="How the steps connect"><div class="sh"><h2>How the steps connect</h2><span class="src">Slide 13</span><button class="bm" data-bm="cycle" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>It is a <strong>cycle</strong>. Evaluation finds new requirements, and the work starts again from there.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 578 350" style="--w:578px" role="img" aria-label="Life cycle diagram with the output of each step"><g transform="translate(2 2)"><path class="ln" d="M134 23H220"/><path class="ah" d="M220 23L211 27L211 19Z"/><text class="sm hb" x="177" y="16">priorities</text><path class="ln" d="M354 23H440"/><path class="ah" d="M440 23L431 27L431 19Z"/><text class="sm hb" x="397" y="16">SRS</text><path class="ln" d="M507 46V100"/><path class="ah" d="M507 100L503 91L511 91Z"/><text class="sm hb" text-anchor="start" x="513" y="78">study</text><path class="ln" d="M507 146V200"/><path class="ah" d="M507 200L503 191L511 191Z"/><text class="sm hb" text-anchor="start" x="513" y="178">needs</text><path class="ln" d="M440 223H354"/><path class="ah" d="M354 223L363 219L363 227Z"/><text class="sm hb" x="397" y="216">config.</text><path class="ln" d="M220 223H134"/><path class="ah" d="M134 223L143 219L143 227Z"/><text class="sm hb" x="177" y="216">test plan</text><path class="ln" d="M67 246V300"/><path class="ah" d="M67 300L63 291L71 291Z"/><text class="sm hb" text-anchor="start" x="73" y="278">system</text><path class="ln" d="M134 323H220"/><path class="ah" d="M220 323L211 327L211 319Z"/><text class="sm hb" x="177" y="316">feedback</text><path class="ln" d="M287 300V246"/><path class="ah" d="M287 246L291 255L283 255Z"/><text class="sm hb" text-anchor="start" x="293" y="278">improve</text><rect x="0" y="0" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="67" y="19.5" class="b">Requirements</text><text x="67" y="36.5" class="sm">determination</text><rect x="220" y="0" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="287" y="19.5" class="b">Requirements</text><text x="287" y="36.5" class="sm">specification</text><rect x="440" y="0" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="507" y="19.5" class="b">Feasibility</text><text x="507" y="36.5" class="sm">analysis</text><rect x="440" y="100" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="507" y="119.5" class="b">Final</text><text x="507" y="136.5" class="sm">specifications</text><rect x="440" y="200" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="507" y="219.5" class="b">Hardware</text><text x="507" y="236.5" class="sm">study</text><rect x="220" y="200" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="287" y="219.5" class="b">System</text><text x="287" y="236.5" class="sm">design</text><rect x="0" y="200" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="67" y="219.5" class="b">System</text><text x="67" y="236.5" class="sm">implementation</text><rect x="0" y="300" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="67" y="319.5" class="b">System</text><text x="67" y="336.5" class="sm">evaluation</text><rect x="220" y="300" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="287" y="319.5" class="b">System</text><text x="287" y="336.5" class="sm">modification</text></g></svg></div><figcaption>What each step passes to the next</figcaption></figure>
+</section>
+<section class="sheet" id="roles" data-sec="Roles of a systems analyst"><div class="sh"><h2>Roles of a systems analyst</h2><span class="src">Slides 14–18</span><button class="bm" data-bm="roles" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Role</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Defining requirements</strong></td>
+<td>Interview users and find what they need</td>
+</tr>
+<tr>
+<td><strong>Prioritizing requirements</strong></td>
+<td>Get users to agree on what comes first</td>
+</tr>
+<tr>
+<td><strong>Fact gathering</strong></td>
+<td>Collect data, facts and opinions from managers <em>and</em> from lower-level users</td>
+</tr>
+<tr>
+<td><strong>Analysis and evaluation</strong></td>
+<td>Arrive at the right system</td>
+</tr>
+<tr>
+<td><strong>Solving problems</strong></td>
+<td>Turn vague needs into clear ones, suggest alternatives, put numbers on cost and benefit</td>
+</tr>
+<tr>
+<td><strong>Drawing up specifications</strong></td>
+<td>Write functional specifications that users and programmers understand, users accept, and that allow for change</td>
+</tr>
+<tr>
+<td><strong>System design</strong></td>
+<td>Objects, normalized database, test plan. The design must be <strong>modular</strong> so it can change.</td>
+</tr>
+<tr>
+<td><strong>Evaluating systems</strong></td>
+<td>Check the system after some time of use, plan regular checks, modify as needed</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="attributes" data-sec="Attributes of a systems analyst"><div class="sh"><h2>Attributes of a systems analyst</h2><span class="src">Slides 19–21</span><button class="bm" data-bm="attributes" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Knowledge of the organization</strong></td>
+<td>Understands the users’ words and practices, and how management works</td>
+</tr>
+<tr>
+<td><strong>Knowledge of computers and software</strong></td>
+<td>Knows design tools and keeps up with new ones</td>
+</tr>
+<tr>
+<td><strong>Good interpersonal relations</strong></td>
+<td>Works in a team, leads small teams, connects users and programmers, motivates</td>
+</tr>
+<tr>
+<td><strong>Ability to communicate</strong></td>
+<td>Presents, writes reports, answers questions</td>
+</tr>
+<tr>
+<td><strong>Analytical mind</strong></td>
+<td>Solves problems, weighs trade-offs, has common sense and curiosity</td>
+</tr>
+<tr>
+<td><strong>Breadth of knowledge</strong></td>
+<td>Works for very different organizations</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="tools" data-sec="Tools"><div class="sh"><h2>Tools</h2><span class="src">Slide 22</span><button class="bm" data-bm="tools" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li><a href="../../../systems-analysis-and-design-cse227/mid/data-flow-diagrams/">Data flow diagrams</a></li>
+<li><a href="../../../systems-analysis-and-design-cse227/mid/process-specification/#table">Decision tables</a></li>
+<li>A modelling language such as UML</li>
+<li>Normalization of databases</li>
+<li>Testing tools</li>
+<li>ISO and CMM procedure manuals</li>
+</ul>
+<div class="box"><p class="t">In the exam</p>
+<p>Roles were asked in <a href="../../../systems-analysis-and-design-cse227/mid/solved-fall-25/#1b">Fall 25 Q1(b)</a>, attributes in <a href="../../../systems-analysis-and-design-cse227/mid/solved-spring-26/#1b">Spring 26 Q1(b)</a>, and the feasibility and final specification steps in <a href="../../../systems-analysis-and-design-cse227/mid/solved-fall-26/#1b">Fall 26 Q1(b)</a>. Always connect each point to the system in the story.</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-sad.js?v=mybksvq3" defer></script>
+</body></html>

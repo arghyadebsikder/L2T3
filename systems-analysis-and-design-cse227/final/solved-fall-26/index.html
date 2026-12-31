@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solved Final: Fall 26 · CSE227 · L2T3</title>
+<meta name="description" content="Smart School portal: fee receipt, test cases, Gantt and PERT with a change request, phishing and DDoS, marketing plan, payback and NPV">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/solved-fall-26/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/solved-fall-26/"><meta property="og:title" content="Solved Final: Fall 26 · CSE227 · L2T3"><meta property="og:description" content="Smart School portal: fee receipt, test cases, Gantt and PERT with a change request, phishing and DDoS, marketing plan, payback and NPV"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson solved" data-c="cse227" data-p="final" data-s="solved-fall-26">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap">
+<main>
+<div class="sheet"><p class="tag">CSE227 Systems Analysis and Design</p><h1>Solved Final: Fall 26</h1><p class="meta">Batch 68 · 40 marks · 2 hours · <a href="https://ourdiu.com/questions/2616" target="_blank" rel="noopener">original paper</a></p><p class="meta">Model answers, not official. Write them in your own words.</p><div class="acts"><button class="chip" data-pin="cse227/final/solved-fall-26" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><nav class="jump" aria-label="Questions"><a href="#1a">Q1</a><a href="#2i">Q2</a><a href="#3a">Q3</a><a href="#4i">Q4</a></nav></div><section class="q" id="1a" data-sec="Q1(a)"><div class="sh"><h2>Question 1(a)<span>5 marks · CO2</span></h2><button class="bm" data-bm="1a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/input-output-design/#invoice">Invoice</a></p>
+<details class="more"><summary>The scenario (Smart School Management Portal)</summary>
+<p>A private school with about 2,500 students from Playgroup to Grade 12 plans to develop a Smart School Management Portal to provide academic and administrative services through a single online platform. Parents/guardians can create accounts using a valid email address and the mobile number registered with the school, view their child’s attendance, class routine, homework and report card, pay monthly tuition and other fees, apply for transport service or leave, and receive notifications. Teachers record daily attendance and enter marks, while administrative staff manage admissions, student records, fee structures, payments and reports.</p>
+<p>The portal supports online payments through cards and mobile financial services and automatically generates a fee receipt after a successful transaction. A <strong>sibling discount</strong> is applied when more than one child of the same family is enrolled, and a <strong>late fine</strong> is added if the fee is paid <strong>after the 10th</strong> of the month. For security, passwords must contain at least eight characters with an uppercase letter, a lowercase letter, a digit and a special character. Sensitive actions, such as changing the registered mobile number or resetting a password, require OTP verification.</p>
+<p>Because the system stores personal data of children, it must maintain confidentiality, prevent unauthorized access, and remain responsive during peak periods such as admission season, monthly fee due dates and result publication.</p>
+</details>
+<div class="ask">
+<p>Design a <strong>Monthly Fee Receipt/Invoice</strong> for the portal. It may include Receipt/Invoice Number, Student Details, Class and Section, Month/Session, Tuition Fee, Other Fees (e.g. transport, exam), Sibling Discount/Scholarship (if any), Late Fine (if any), Previous Due, Total Payable Amount, Payment Status, Payment Date, Payment Method and Transaction Reference ID.</p>
+</div>
+<p><strong>Plan:</strong> make a checklist from the question, then place everything from top to bottom: school, receipt data, student, fees, total, payment.</p>
+<div class="inv"><div class="ih"><div><b>SMART SCHOOL</b><small>Mirpur, Dhaka · 09600-000000</small></div><strong>MONTHLY FEE RECEIPT</strong></div><div class="im"><p><span>Receipt no.</span><b>SSM-2026-11-0457</b></p><p><span>Month / session</span><b>November 2026</b></p><p><span>Due date</span><b>10 Nov 2026</b></p><p><span>Payment date</span><b>12 Nov 2026</b></p></div><div class="ivc"><div><h5>Student</h5><p><span>Name</span><b>Rafi Rahman</b></p><p><span>Student ID</span><b>2026-07-118</b></p><p><span>Class and section</span><b>7, section B</b></p></div><div><h5>Guardian</h5><p><span>Name</span><b>Mahbub Rahman</b></p><p><span>Mobile</span><b>01712-000000</b></p><p><span>Sibling</span><b>Rima, class 3 A</b></p></div></div><div class="tw"><table class="itb"><thead><tr><th>Description</th><th>Amount (BDT)</th></tr></thead><tbody><tr><td>Tuition fee</td><td>4,500</td></tr><tr><td>Transport fee</td><td>1,200</td></tr><tr><td>Exam fee</td><td>600</td></tr></tbody></table></div><div class="is"><i class="stp">PAID</i><div><p><span>Subtotal</span><b>6,300</b></p><p><span>Sibling discount (10% of tuition)</span><b>−450</b></p><p><span>Late fine (paid after the 10th)</span><b>200</b></p><p><span>Previous due</span><b>300</b></p><p class="tot"><span>Total payable</span><b>6,350</b></p></div></div><div class="ift"><p>Payment method: bKash · Transaction reference ID: BKS9X41ZT7</p><p>This receipt was generated automatically and needs no signature. The school never asks for your PIN or OTP.</p></div></div>
+<p><strong>The rules of the story in this example</strong></p>
+<ul>
+<li>Rafi has a sister in the school, so the <strong>sibling discount</strong> applies.</li>
+<li>The fee was paid on the 12th, which is after the 10th, so the <strong>late fine</strong> is added.</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6300</mn><mo>−</mo><mn>450</mn><mo>+</mo><mn>200</mn><mo>+</mo><mn>300</mn><mo>=</mo><mn mathvariant="bold">6350</mn></mrow><annotation encoding="application/x-tex">6300-450+200+300=\mathbf{6350}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6300</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">450</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">200</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">300</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">6350</span></span></span></span></span> ✓</li>
+</ul>
+<div class="box"><p class="t">Answer</p>
+<p>The receipt above has all 14 items of the question. The rates (10% and 200 BDT) are assumed, because the scenario gives the rules but no numbers.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>প্রশ্নে যে যে জিনিসের নাম আছে সেগুলো একটা একটা করে টিক দাও: receipt number, student details, class, month, tuition, other fees, discount, fine, previous due, total, status, date, method, transaction ID। একটা বাদ গেলে নম্বর কাটে।</p>
+<p>নিজের ধরা সংখ্যা দিয়ে <strong>যোগফল মিলিয়ে</strong> দেবে, আর late fine থাকলে payment date অবশ্যই 10 তারিখের পরে রাখবে।</p>
+</div>
+</section>
+<section class="q" id="1b" data-sec="Q1(b)"><div class="sh"><h2>Question 1(b)<span>7 marks · CO2</span></h2><button class="bm" data-bm="1b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/system-testing/#cases">Test case design</a></p>
+<div class="ask">
+<p>Create test cases and test data for the <strong>fee payment module</strong>. Include valid, invalid and boundary cases. Present them in a table with Test ID, Description, Test Data, Expected Result, Actual Result, Status.</p>
+</div>
+<p><strong>Plan:</strong> three groups. <em>Valid:</em> normal payments. <em>Boundary:</em> around the 10th, because the fine starts there. <em>Invalid:</em> wrong card, wrong OTP, no money, paying twice.</p>
+<p><strong>Common test data:</strong> student 2026-07-118, fees 6,300 BDT, fine 200 BDT, month November 2026.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Description</th>
+<th>Test data</th>
+<th>Expected result</th>
+<th>Actual result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr class="grp"><td colspan="6"><strong>Valid</strong></td></tr>
+<tr>
+<td data-l="Test ID">TC‑01</td>
+<td data-l="Description">Pay by card</td>
+<td data-l="Test data">Card 4111 1111 1111 1111, expiry 12/28, right OTP, 08 Nov</td>
+<td data-l="Expected result">Paid 6,300, receipt created</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑02</td>
+<td data-l="Description">Pay by mobile</td>
+<td data-l="Test data">bKash 01712-000000, right PIN and OTP</td>
+<td data-l="Expected result">Paid, receipt shows the transaction ID</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑03</td>
+<td data-l="Description">Sibling discount</td>
+<td data-l="Test data">Two children enrolled, tuition 4,500</td>
+<td data-l="Expected result">450 discount, total 5,850</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr class="grp"><td colspan="6"><strong>Boundary</strong></td></tr>
+<tr>
+<td data-l="Test ID">TC‑04</td>
+<td data-l="Description">Last day without fine</td>
+<td data-l="Test data">10 Nov, 11:59 pm</td>
+<td data-l="Expected result">No fine, total 6,300</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑05</td>
+<td data-l="Description">First day with fine</td>
+<td data-l="Test data">11 Nov, 12:00 am</td>
+<td data-l="Expected result">Fine 200, total 6,500</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑06</td>
+<td data-l="Description">Smallest amount</td>
+<td data-l="Test data">Pay 0 and 1 BDT</td>
+<td data-l="Expected result">0 refused, 1 accepted as part payment</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr class="grp"><td colspan="6"><strong>Invalid</strong></td></tr>
+<tr>
+<td data-l="Test ID">TC‑07</td>
+<td data-l="Description">Wrong card number</td>
+<td data-l="Test data">4111 1111 1111 1112</td>
+<td data-l="Expected result">“Card number is not valid”, status Unpaid</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑08</td>
+<td data-l="Description">Expired card</td>
+<td data-l="Test data">Expiry 10/26</td>
+<td data-l="Expected result">“Card has expired”</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑09</td>
+<td data-l="Description">Wrong OTP</td>
+<td data-l="Test data">000000, three times</td>
+<td data-l="Expected result">Refused, blocked after the third try</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑10</td>
+<td data-l="Description">Not enough money</td>
+<td data-l="Test data">Balance 5,000, fee 6,300</td>
+<td data-l="Expected result">“Not enough balance”, status Unpaid</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑11</td>
+<td data-l="Description">Pay the same month twice</td>
+<td data-l="Test data">November is already paid</td>
+<td data-l="Expected result">“Already paid”, no second charge</td>
+<td data-l="Actual result">Charged twice</td>
+<td data-l="Status"><strong>Fail</strong></td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑12</td>
+<td data-l="Description">Connection lost after OTP</td>
+<td data-l="Test data">Network off for 30 seconds</td>
+<td data-l="Expected result">One charge only, receipt appears when online again</td>
+<td data-l="Actual result">As expected</td>
+<td data-l="Status">Pass</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Answer</p>
+<p>12 test cases: 3 valid, 3 boundary, 6 invalid or exceptional. <strong>TC‑11 failed</strong> in this example: it is reported as a defect, fixed, and tested again (retest). Then TC‑01 to TC‑12 run once more (regression test).</p>
+</div>
+<div class="box"><p class="t">Is this test data real?</p>
+<p>4111 1111 1111 1111 is a public test number that payment companies use. Never test with a real card. One row is a Fail on purpose, to show how it is written.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>এই প্রশ্নে 7 নম্বর, তাই অন্তত 8–10টা case দাও, আর তিনটা ভাগ (valid, boundary, invalid) আলাদা করে দেখাও।</p>
+<p>Boundary খুঁজতে গল্পে সংখ্যা খোঁজো: “after the <strong>10th</strong>” মানে 10 আর 11 তারিখ দুইটাই পরীক্ষা করতে হবে। 10 তারিখ রাত 11:59-এ fine নেই, 11 তারিখ 12:00-এ আছে।</p>
+</div>
+</section>
+<section class="q" id="2i" data-sec="Q2(i)"><div class="sh"><h2>Question 2(i)<span>4 marks · CO3</span></h2><button class="bm" data-bm="2i" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/project-management/#gantt">Gantt chart</a>, <a href="../../../systems-analysis-and-design-cse227/final/project-management/#et">Expected time</a></p>
+<div class="ask">
+<p>The following table shows the time and dependency of the activities required to complete the Smart Student Service Portal. [Hint: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>T</mi><mo>=</mo><mo stretchy="false">(</mo><mi>O</mi><mo>+</mo><mn>4</mn><mi>M</mi><mo>+</mo><mi>P</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">ET=(O+4M+P)/6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">)</span><span class="mord">/6</span><span class="mord tx">.</span></span></span></span> Use it for activities that have three time estimates.]</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Activity</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+<th>H</th>
+<th>I</th>
+<th>J</th>
+<th>K</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dependency</td>
+<td>–</td>
+<td>A</td>
+<td>–</td>
+<td>A, C</td>
+<td>B</td>
+<td>C</td>
+<td>D, E</td>
+<td>D, F</td>
+<td>G</td>
+<td>F, G</td>
+<td>I, J</td>
+</tr>
+<tr>
+<td>Weeks</td>
+<td>5</td>
+<td>6</td>
+<td>(2,4,6)</td>
+<td>5</td>
+<td>4</td>
+<td>6</td>
+<td>(1,3,5)</td>
+<td>(2,5,8)</td>
+<td>5</td>
+<td>6</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<p><strong>i.</strong> Draw the Gantt chart.</p>
+</div>
+
+<p><strong>Step 1. Expected times</strong></p>
+<div class="tw"><table class="keep cpm et"><thead><tr><th>Activity</th><th>O</th><th>M</th><th>P</th><th>ET = (O + 4M + P) ÷ 6</th></tr></thead><tbody><tr><td><strong>C</strong></td><td>2</td><td>4</td><td>6</td><td>(2 + 4 × 4 + 6) ÷ 6 = 24 ÷ 6 = <strong>4</strong></td></tr><tr><td><strong>G</strong></td><td>1</td><td>3</td><td>5</td><td>(1 + 4 × 3 + 5) ÷ 6 = 18 ÷ 6 = <strong>3</strong></td></tr><tr><td><strong>H</strong></td><td>2</td><td>5</td><td>8</td><td>(2 + 4 × 5 + 8) ÷ 6 = 30 ÷ 6 = <strong>5</strong></td></tr></tbody></table></div>
+<p><strong>Step 2. When does each one start?</strong> After the last activity it waits for.</p>
+<ul>
+<li>D waits for A (week 5) and C (week 4) → starts at <strong>5</strong>.</li>
+<li>G waits for D (10) and E (15) → starts at <strong>15</strong>.</li>
+<li>H waits for D (10) and F (10) → starts at <strong>10</strong>.</li>
+<li>J waits for F (10) and G (18) → starts at <strong>18</strong>.</li>
+<li>K waits for I (23) and J (24) → starts at <strong>24</strong>.</li>
+</ul>
+<p><strong>Step 3. Chart</strong></p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d gantt" viewBox="0 0 700 395" style="--w:700px" role="img" aria-label="Gantt chart, 28 weeks"><path class="gr" d="M40 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="40" y="374" class="sm">0</text><path class="gr" d="M62.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="62.9" y="374" class="sm">1</text><path class="gr" d="M85.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="85.9" y="374" class="sm">2</text><path class="gr" d="M108.8 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="108.8" y="374" class="sm">3</text><path class="gr" d="M131.7 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="131.7" y="374" class="sm">4</text><path class="gr" d="M154.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="154.6" y="374" class="sm">5</text><path class="gr" d="M177.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="177.6" y="374" class="sm">6</text><path class="gr" d="M200.5 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="200.5" y="374" class="sm">7</text><path class="gr" d="M223.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="223.4" y="374" class="sm">8</text><path class="gr" d="M246.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="246.4" y="374" class="sm">9</text><path class="gr" d="M269.3 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="269.3" y="374" class="sm">10</text><path class="gr" d="M292.2 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="292.2" y="374" class="sm">11</text><path class="gr" d="M315.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="315.1" y="374" class="sm">12</text><path class="gr" d="M338.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="338.1" y="374" class="sm">13</text><path class="gr" d="M361 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="361" y="374" class="sm">14</text><path class="gr" d="M383.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="383.9" y="374" class="sm">15</text><path class="gr" d="M406.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="406.9" y="374" class="sm">16</text><path class="gr" d="M429.8 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="429.8" y="374" class="sm">17</text><path class="gr" d="M452.7 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="452.7" y="374" class="sm">18</text><path class="gr" d="M475.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="475.6" y="374" class="sm">19</text><path class="gr" d="M498.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="498.6" y="374" class="sm">20</text><path class="gr" d="M521.5 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="521.5" y="374" class="sm">21</text><path class="gr" d="M544.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="544.4" y="374" class="sm">22</text><path class="gr" d="M567.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="567.4" y="374" class="sm">23</text><path class="gr" d="M590.3 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="590.3" y="374" class="sm">24</text><path class="gr" d="M613.2 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="613.2" y="374" class="sm">25</text><path class="gr" d="M636.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="636.1" y="374" class="sm">26</text><path class="gr" d="M659.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="659.1" y="374" class="sm">27</text><path class="gr" d="M682 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="682" y="374" class="sm">28</text><path class="ln" d="M40 6V357H692" style="fill:none"/><text x="690" y="390" class="sm" text-anchor="end">weeks</text><text x="28" y="26" class="b" text-anchor="end">A</text><rect x="40" y="10" width="114.6" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="97.3" y="26" class="b" style="fill:var(--bg)">A (5)</text><text x="28" y="57" class="b" text-anchor="end">B</text><rect x="154.6" y="41" width="137.6" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="223.4" y="57" class="b" style="fill:var(--bg)">B (6)</text><text x="28" y="88" class="b" text-anchor="end">C</text><rect x="40" y="72" width="91.7" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="85.9" y="88" class="b">C (4)</text><text x="28" y="119" class="b" text-anchor="end">D</text><rect x="154.6" y="103" width="114.6" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="212" y="119" class="b">D (5)</text><text x="28" y="150" class="b" text-anchor="end">E</text><rect x="292.2" y="134" width="91.7" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="338.1" y="150" class="b" style="fill:var(--bg)">E (4)</text><text x="28" y="181" class="b" text-anchor="end">F</text><rect x="131.7" y="165" width="137.6" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="200.5" y="181" class="b">F (6)</text><text x="28" y="212" class="b" text-anchor="end">G</text><rect x="383.9" y="196" width="68.8" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="418.3" y="212" class="b" style="fill:var(--bg)">G (3)</text><text x="28" y="243" class="b" text-anchor="end">H</text><rect x="269.3" y="227" width="114.6" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="326.6" y="243" class="b">H (5)</text><text x="28" y="274" class="b" text-anchor="end">I</text><rect x="452.7" y="258" width="114.6" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="510" y="274" class="b">I (5)</text><text x="28" y="305" class="b" text-anchor="end">J</text><rect x="452.7" y="289" width="137.6" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="521.5" y="305" class="b" style="fill:var(--bg)">J (6)</text><text x="28" y="336" class="b" text-anchor="end">K</text><rect x="590.3" y="320" width="91.7" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="636.1" y="336" class="b" style="fill:var(--bg)">K (4)</text></svg></div><figcaption>Blue bars are critical (found in part ii). The project ends at week 28.</figcaption></figure>
+<div class="box"><p class="t">Answer</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>T</mi><mi>C</mi></msub><mo>=</mo><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><msub><mi>T</mi><mi>G</mi></msub><mo>=</mo><mn>3</mn><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><msub><mi>T</mi><mi>H</mi></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">ET_C=4,\ ET_G=3,\ ET_H=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> weeks. The Gantt chart ends at <strong>week 28</strong>.</p>
+</div>
+</section>
+<section class="q" id="2ii" data-sec="Q2(ii)"><div class="sh"><h2>Question 2(ii)<span>6 marks · CO3</span></h2><button class="bm" data-bm="2ii" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#method">Five steps</a></p>
+<div class="ask">
+<p>Draw the complete PERT/network diagram showing all dependencies. Label all activities, perform forward and backward calculations for all activities and determine the critical path.</p>
+</div>
+<p><strong>Step 1. Network.</strong> Each activity is an arrow. Dashed arrows are dummies with 0 weeks. They are needed where an activity waits for two others.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d pert" viewBox="0 0 629.8 268" style="--w:630px" role="img" aria-label="Network diagram. Critical path A-B-E-G-J-K, 28 weeks"><path class="ln" d="M133.1 219.6L203.4 152.5" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M207 149.1L196.3 152.3L203.3 159.6Z"/><path class="ln" d="M135.8 98.5L199.7 128.9" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M204.2 131.1L197.3 122.3L193 131.3Z"/><path class="ln" d="M314.9 153L314.9 209" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M314.9 214L319.9 204L309.9 204Z"/><path class="ln" d="M325.7 127.6L396 60.5" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M399.6 57.1L388.9 60.3L395.9 67.6Z"/><path class="ln" d="M329.9 46L390.2 46" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M395.2 46L385.2 41L385.2 51Z"/><path class="ln" d="M325.7 56.4L396 123.5" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M399.6 126.9L395.9 116.4L388.9 123.7Z"/><path class="ln" d="M507.5 215L507.5 159" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M507.5 154L502.5 164L512.5 164Z"/><path class="ln" d="M603.8 61L603.8 117" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 5"/><path class="ah" d="M603.8 122L608.8 112L598.8 112Z"/><path class="ln" d="M411.2 215L411.2 159" style="stroke:var(--acc);stroke-width:2.8;stroke-dasharray:6 5"/><path class="ah" d="M411.2 154L406.2 164L416.2 164Z" style="fill:var(--acc)"/><path class="ln" d="M36.8 173.6L107.1 106.5" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M110.7 103.1L100 106.3L107 113.6Z"/><path class="ln" d="M233.6 138L293.9 138" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M298.9 138L288.9 133L288.9 143Z"/><path class="ln" d="M136.9 88.5L294.5 50.9" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M299.3 49.7L288.4 47.2L290.8 56.9Z"/><path class="ln" d="M426.2 46L582.8 46" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M587.8 46L577.8 41L577.8 51Z"/><path class="ln" d="M426.2 230L486.5 230" style="stroke:var(--fg);stroke-width:1.5"/><path class="ah" d="M491.5 230L481.5 225L481.5 235Z"/><path class="ln" d="M39.5 190.5L103.4 220.9" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M107.9 223.1L101 214.3L96.7 223.3Z" style="fill:var(--acc)"/><path class="ln" d="M137.3 230L197.6 230" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M202.6 230L192.6 225L192.6 235Z" style="fill:var(--acc)"/><path class="ln" d="M233.6 230L293.9 230" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M298.9 230L288.9 225L288.9 235Z" style="fill:var(--acc)"/><path class="ln" d="M329.9 230L390.2 230" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M395.2 230L385.2 225L385.2 235Z" style="fill:var(--acc)"/><path class="ln" d="M426.2 138L486.5 138" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M491.5 138L481.5 133L481.5 143Z" style="fill:var(--acc)"/><path class="ln" d="M522.5 138L582.8 138" style="stroke:var(--acc);stroke-width:2.8"/><path class="ah" d="M587.8 138L577.8 133L577.8 143Z" style="fill:var(--acc)"/><text x="162.2" y="179.3" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₂</text><text x="175.6" y="108.2" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₁</text><text x="323.9" y="188" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₅</text><text x="348" y="93.8" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₆</text><text x="363.1" y="38" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₃</text><text x="364.6" y="80.9" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₄</text><text x="516.5" y="188" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₈</text><text x="612.8" y="96" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₉</text><text x="420.2" y="188" class="sm" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--mute)">d₇</text><g transform="translate(78.8 133.5) rotate(-43.7)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">0–4–4</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">C (4)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">10–4–6</text></g><g transform="translate(266.8 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">5–5–10</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">D (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">15–5–10</text></g><g transform="translate(218.6 69) rotate(-13.4)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">4–6–10</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">F (6)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">18–6–12</text></g><g transform="translate(507.5 46) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">10–5–15</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">H (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">28–5–23</text></g><g transform="translate(459.4 230) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">18–5–23</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;">I (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">24–5–19</text></g><g transform="translate(82.7 211.1) rotate(25.5)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">0–5–5</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">A (5)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">5–5–0</text></g><g transform="translate(176 230) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">5–6–11</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">B (6)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">11–6–5</text></g><g transform="translate(266.8 230) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">11–4–15</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">E (4)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">15–4–11</text></g><g transform="translate(363.1 230) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">15–3–18</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">G (3)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">18–3–15</text></g><g transform="translate(459.4 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">18–6–24</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">J (6)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">24–6–18</text></g><g transform="translate(555.7 138) rotate(0)"><text x="0" y="-25" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ok)">24–4–28</text><text x="0" y="-9" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--acc)">K (4)</text><text x="0" y="18" class="sm" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--bad)">28–4–24</text></g><circle cx="26" cy="184" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="26" y="189" class="b">0</text><circle cx="122.3" cy="230" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="122.3" y="235" class="b">2</text><circle cx="218.6" cy="230" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="218.6" y="235" class="b">4</text><circle cx="122.3" cy="92" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="122.3" y="97" class="b">1</text><circle cx="218.6" cy="138" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="218.6" y="143" class="b">3</text><circle cx="314.9" cy="138" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="314.9" y="143" class="b">6</text><circle cx="314.9" cy="230" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="314.9" y="235" class="b">7</text><circle cx="314.9" cy="46" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="314.9" y="51" class="b">5</text><circle cx="411.2" cy="230" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="411.2" y="235" class="b">9</text><circle cx="411.2" cy="46" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="411.2" y="51" class="b">8</text><circle cx="603.8" cy="46" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="603.8" y="51" class="b">13</text><circle cx="507.5" cy="230" r="15" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="507.5" y="235" class="b">11</text><circle cx="411.2" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="411.2" y="143" class="b">10</text><circle cx="507.5" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="507.5" y="143" class="b">12</text><circle cx="603.8" cy="138" r="15" style="fill:var(--acc-s);stroke:var(--acc);stroke-width:2.2"/><text x="603.8" y="143" class="b">14</text></svg></div><figcaption>Above the arrow: ES–time–EF. Below: LF–time–LS. Critical events 0 → 2 → 4 → 7 → 9 → 10 → 12 → 14.</figcaption></figure>
+<p><strong>Step 2. Forward pass</strong> (take the largest)</p>
+<div class="tw"><table class="keep cpm fwd"><thead><tr><th>Activity</th><th>Time</th><th>Waits for</th><th>ES</th><th>EF = ES + time</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>5</td><td>–</td><td><strong>0</strong></td><td>0 + 5 = <strong>5</strong></td></tr><tr><td><strong>B</strong></td><td>6</td><td>A</td><td>EF of A = <strong>5</strong></td><td>5 + 6 = <strong>11</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>–</td><td><strong>0</strong></td><td>0 + 4 = <strong>4</strong></td></tr><tr><td><strong>D</strong></td><td>5</td><td>A, C</td><td>max(5, 4) = <strong>5</strong></td><td>5 + 5 = <strong>10</strong></td></tr><tr><td><strong>E</strong></td><td>4</td><td>B</td><td>EF of B = <strong>11</strong></td><td>11 + 4 = <strong>15</strong></td></tr><tr><td><strong>F</strong></td><td>6</td><td>C</td><td>EF of C = <strong>4</strong></td><td>4 + 6 = <strong>10</strong></td></tr><tr><td><strong>G</strong></td><td>3</td><td>D, E</td><td>max(10, 15) = <strong>15</strong></td><td>15 + 3 = <strong>18</strong></td></tr><tr><td><strong>H</strong></td><td>5</td><td>D, F</td><td>max(10, 10) = <strong>10</strong></td><td>10 + 5 = <strong>15</strong></td></tr><tr><td><strong>I</strong></td><td>5</td><td>G</td><td>EF of G = <strong>18</strong></td><td>18 + 5 = <strong>23</strong></td></tr><tr><td><strong>J</strong></td><td>6</td><td>F, G</td><td>max(10, 18) = <strong>18</strong></td><td>18 + 6 = <strong>24</strong></td></tr><tr><td><strong>K</strong></td><td>4</td><td>I, J</td><td>max(23, 24) = <strong>24</strong></td><td>24 + 4 = <strong>28</strong></td></tr></tbody></table></div>
+<p>The last activity to finish is K at week 28. (H finishes at week 15 and nothing waits for it.)</p>
+<p><strong>Step 3. Backward pass</strong> (take the smallest, from the last activity back)</p>
+<div class="tw"><table class="keep cpm bwd"><thead><tr><th>Activity</th><th>Time</th><th>Needed by</th><th>LF</th><th>LS = LF − time</th></tr></thead><tbody><tr><td><strong>K</strong></td><td>4</td><td>–</td><td>project end = <strong>28</strong></td><td>28 − 4 = <strong>24</strong></td></tr><tr><td><strong>J</strong></td><td>6</td><td>K</td><td>LS of K = <strong>24</strong></td><td>24 − 6 = <strong>18</strong></td></tr><tr><td><strong>I</strong></td><td>5</td><td>K</td><td>LS of K = <strong>24</strong></td><td>24 − 5 = <strong>19</strong></td></tr><tr><td><strong>H</strong></td><td>5</td><td>–</td><td>project end = <strong>28</strong></td><td>28 − 5 = <strong>23</strong></td></tr><tr><td><strong>G</strong></td><td>3</td><td>I, J</td><td>min(19, 18) = <strong>18</strong></td><td>18 − 3 = <strong>15</strong></td></tr><tr><td><strong>F</strong></td><td>6</td><td>H, J</td><td>min(23, 18) = <strong>18</strong></td><td>18 − 6 = <strong>12</strong></td></tr><tr><td><strong>E</strong></td><td>4</td><td>G</td><td>LS of G = <strong>15</strong></td><td>15 − 4 = <strong>11</strong></td></tr><tr><td><strong>D</strong></td><td>5</td><td>G, H</td><td>min(15, 23) = <strong>15</strong></td><td>15 − 5 = <strong>10</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>D, F</td><td>min(10, 12) = <strong>10</strong></td><td>10 − 4 = <strong>6</strong></td></tr><tr><td><strong>B</strong></td><td>6</td><td>E</td><td>LS of E = <strong>11</strong></td><td>11 − 6 = <strong>5</strong></td></tr><tr><td><strong>A</strong></td><td>5</td><td>B, D</td><td>min(5, 10) = <strong>5</strong></td><td>5 − 5 = <strong>0</strong></td></tr></tbody></table></div>
+<p><strong>Step 4. Slack = LS − ES</strong></p>
+<div class="tw"><table class="keep cpm all"><thead><tr><th>Activity</th><th>Time</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th><th>Critical?</th></tr></thead><tbody><tr class="cur"><td><strong>A</strong></td><td>5</td><td>0</td><td>5</td><td>0</td><td>5</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr class="cur"><td><strong>B</strong></td><td>6</td><td>5</td><td>11</td><td>5</td><td>11</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>0</td><td>4</td><td>6</td><td>10</td><td>6</td><td></td></tr><tr><td><strong>D</strong></td><td>5</td><td>5</td><td>10</td><td>10</td><td>15</td><td>5</td><td></td></tr><tr class="cur"><td><strong>E</strong></td><td>4</td><td>11</td><td>15</td><td>11</td><td>15</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>F</strong></td><td>6</td><td>4</td><td>10</td><td>12</td><td>18</td><td>8</td><td></td></tr><tr class="cur"><td><strong>G</strong></td><td>3</td><td>15</td><td>18</td><td>15</td><td>18</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>H</strong></td><td>5</td><td>10</td><td>15</td><td>23</td><td>28</td><td>13</td><td></td></tr><tr><td><strong>I</strong></td><td>5</td><td>18</td><td>23</td><td>19</td><td>24</td><td>1</td><td></td></tr><tr class="cur"><td><strong>J</strong></td><td>6</td><td>18</td><td>24</td><td>18</td><td>24</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr class="cur"><td><strong>K</strong></td><td>4</td><td>24</td><td>28</td><td>24</td><td>28</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr></tbody></table></div>
+<div class="box"><p class="t">Answer</p>
+<p>Critical path: <strong>A → B → E → G → J → K</strong> = 5 + 6 + 4 + 3 + 6 + 4 = <strong>28 weeks</strong></p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Network আঁকার সময় আগে ভাবো কোন কোন কাজ <strong>দুইজনের</strong> জন্য অপেক্ষা করে: D (A, C), G (D, E), H (D, F), J (F, G), K (I, J)। এই জায়গাগুলোতেই dummy লাগবে।</p>
+<p>H-এর পরে আর কোনো কাজ নেই, তাই H-এর LF = project-এর শেষ = 28। এটা অনেকে 15 লিখে ভুল করে।</p>
+</div>
+</section>
+<section class="q" id="2iii" data-sec="Q2(iii)"><div class="sh"><h2>Question 2(iii)<span>5 marks · CO3</span></h2><button class="bm" data-bm="2iii" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#change">When the client changes the plan</a></p>
+<div class="ask">
+<p>The client requests a change that adds <strong>3 extra weeks to Activity D and Activity H</strong>. Calculate the slack of D and H. Evaluate the impact on the critical path and the total project duration, and state whether the project delay is avoidable with reasoning. Determine how many weeks of delay can be avoided for each of Activity D and Activity H.</p>
+</div>
+<p><strong>Step 1. Slack before the change</strong></p>
+<div class="eqs"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>slack</mtext><mi>D</mi></msub><mo>=</mo><mi>L</mi><mi>S</mi><mo>−</mo><mi>E</mi><mi>S</mi><mo>=</mo><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn mathvariant="bold">5</mn></mrow><annotation encoding="application/x-tex">\text{slack}_D=LS-ES=10-5=\mathbf5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">slack</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathbf">5</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>slack</mtext><mi>H</mi></msub><mo>=</mo><mn>23</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn mathvariant="bold">13</mn></mrow><annotation encoding="application/x-tex">\text{slack}_H=23-10=\mathbf{13}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">slack</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">23</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">13</span></span></span></span></span></span></div>
+<p><strong>Step 2. New times.</strong> D takes 5 + 3 = 8 weeks, H takes 5 + 3 = 8 weeks.</p>
+<div class="tw"><table class="keep cpm all"><thead><tr><th>Activity</th><th>Time</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Slack</th><th>Critical?</th></tr></thead><tbody><tr class="cur"><td><strong>A</strong></td><td>5</td><td>0</td><td>5</td><td>0</td><td>5</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr class="cur"><td><strong>B</strong></td><td>6</td><td>5</td><td>11</td><td>5</td><td>11</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>C</strong></td><td>4</td><td>0</td><td>4</td><td>3</td><td>7</td><td>3</td><td></td></tr><tr><td><strong>D</strong></td><td>8</td><td>5</td><td>13</td><td>7</td><td>15</td><td>2</td><td></td></tr><tr class="cur"><td><strong>E</strong></td><td>4</td><td>11</td><td>15</td><td>11</td><td>15</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>F</strong></td><td>6</td><td>4</td><td>10</td><td>12</td><td>18</td><td>8</td><td></td></tr><tr class="cur"><td><strong>G</strong></td><td>3</td><td>15</td><td>18</td><td>15</td><td>18</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr><td><strong>H</strong></td><td>8</td><td>13</td><td>21</td><td>20</td><td>28</td><td>7</td><td></td></tr><tr><td><strong>I</strong></td><td>5</td><td>18</td><td>23</td><td>19</td><td>24</td><td>1</td><td></td></tr><tr class="cur"><td><strong>J</strong></td><td>6</td><td>18</td><td>24</td><td>18</td><td>24</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr><tr class="cur"><td><strong>K</strong></td><td>4</td><td>24</td><td>28</td><td>24</td><td>28</td><td><strong>0</strong></td><td><strong>yes</strong></td></tr></tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d gantt" viewBox="0 0 700 395" style="--w:700px" role="img" aria-label="Gantt chart, 28 weeks"><path class="gr" d="M40 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="40" y="374" class="sm">0</text><path class="gr" d="M62.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="62.9" y="374" class="sm">1</text><path class="gr" d="M85.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="85.9" y="374" class="sm">2</text><path class="gr" d="M108.8 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="108.8" y="374" class="sm">3</text><path class="gr" d="M131.7 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="131.7" y="374" class="sm">4</text><path class="gr" d="M154.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="154.6" y="374" class="sm">5</text><path class="gr" d="M177.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="177.6" y="374" class="sm">6</text><path class="gr" d="M200.5 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="200.5" y="374" class="sm">7</text><path class="gr" d="M223.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="223.4" y="374" class="sm">8</text><path class="gr" d="M246.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="246.4" y="374" class="sm">9</text><path class="gr" d="M269.3 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="269.3" y="374" class="sm">10</text><path class="gr" d="M292.2 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="292.2" y="374" class="sm">11</text><path class="gr" d="M315.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="315.1" y="374" class="sm">12</text><path class="gr" d="M338.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="338.1" y="374" class="sm">13</text><path class="gr" d="M361 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="361" y="374" class="sm">14</text><path class="gr" d="M383.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="383.9" y="374" class="sm">15</text><path class="gr" d="M406.9 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="406.9" y="374" class="sm">16</text><path class="gr" d="M429.8 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="429.8" y="374" class="sm">17</text><path class="gr" d="M452.7 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="452.7" y="374" class="sm">18</text><path class="gr" d="M475.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="475.6" y="374" class="sm">19</text><path class="gr" d="M498.6 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="498.6" y="374" class="sm">20</text><path class="gr" d="M521.5 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="521.5" y="374" class="sm">21</text><path class="gr" d="M544.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="544.4" y="374" class="sm">22</text><path class="gr" d="M567.4 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="567.4" y="374" class="sm">23</text><path class="gr" d="M590.3 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="590.3" y="374" class="sm">24</text><path class="gr" d="M613.2 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="613.2" y="374" class="sm">25</text><path class="gr" d="M636.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="636.1" y="374" class="sm">26</text><path class="gr" d="M659.1 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="659.1" y="374" class="sm">27</text><path class="gr" d="M682 8V357" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="682" y="374" class="sm">28</text><path class="ln" d="M40 6V357H692" style="fill:none"/><text x="690" y="390" class="sm" text-anchor="end">weeks</text><text x="28" y="26" class="b" text-anchor="end">A</text><rect x="40" y="33" width="114.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="40" y="10" width="114.6" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="97.3" y="25" class="b" style="fill:var(--bg)">A (5)</text><text x="28" y="57" class="b" text-anchor="end">B</text><rect x="154.6" y="64" width="137.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="154.6" y="41" width="137.6" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="223.4" y="56" class="b" style="fill:var(--bg)">B (6)</text><text x="28" y="88" class="b" text-anchor="end">C</text><rect x="40" y="95" width="91.7" height="4" style="fill:var(--mute);opacity:.55"/><rect x="40" y="72" width="91.7" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="85.9" y="87" class="b">C (4)</text><text x="28" y="119" class="b" text-anchor="end">D</text><rect x="154.6" y="126" width="114.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="154.6" y="103" width="183.4" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="246.4" y="118" class="b">D (8)</text><text x="28" y="150" class="b" text-anchor="end">E</text><rect x="292.2" y="157" width="91.7" height="4" style="fill:var(--mute);opacity:.55"/><rect x="292.2" y="134" width="91.7" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="338.1" y="149" class="b" style="fill:var(--bg)">E (4)</text><text x="28" y="181" class="b" text-anchor="end">F</text><rect x="131.7" y="188" width="137.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="131.7" y="165" width="137.6" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="200.5" y="180" class="b">F (6)</text><text x="28" y="212" class="b" text-anchor="end">G</text><rect x="383.9" y="219" width="68.8" height="4" style="fill:var(--mute);opacity:.55"/><rect x="383.9" y="196" width="68.8" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="418.3" y="211" class="b" style="fill:var(--bg)">G (3)</text><text x="28" y="243" class="b" text-anchor="end">H</text><rect x="269.3" y="250" width="114.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="338.1" y="227" width="183.4" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="429.8" y="242" class="b">H (8)</text><text x="28" y="274" class="b" text-anchor="end">I</text><rect x="452.7" y="281" width="114.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="452.7" y="258" width="114.6" height="20" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="510" y="273" class="b">I (5)</text><text x="28" y="305" class="b" text-anchor="end">J</text><rect x="452.7" y="312" width="137.6" height="4" style="fill:var(--mute);opacity:.55"/><rect x="452.7" y="289" width="137.6" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="521.5" y="304" class="b" style="fill:var(--bg)">J (6)</text><text x="28" y="336" class="b" text-anchor="end">K</text><rect x="590.3" y="343" width="91.7" height="4" style="fill:var(--mute);opacity:.55"/><rect x="590.3" y="320" width="91.7" height="20" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="636.1" y="335" class="b" style="fill:var(--bg)">K (4)</text></svg></div><figcaption>The thin grey line is the old plan. Only D and H move. G still starts at week 15.</figcaption></figure>
+<p><strong>Step 3. What changed?</strong></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D</td>
+<td>week 5 to 10, slack 5</td>
+<td>week 5 to <strong>13</strong>, slack <strong>2</strong></td>
+</tr>
+<tr>
+<td>H</td>
+<td>week 10 to 15, slack 13</td>
+<td>week <strong>13 to 21</strong>, slack <strong>7</strong></td>
+</tr>
+<tr>
+<td>Critical path</td>
+<td>A–B–E–G–J–K</td>
+<td><strong>the same</strong></td>
+</tr>
+<tr>
+<td>Project duration</td>
+<td>28 weeks</td>
+<td><strong>28 weeks</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 4. Why there is no delay</strong></p>
+<ul>
+<li><strong>D:</strong> the extra 3 weeks are less than its slack of 5. G waits for D and E. E ends at week 15, D now ends at week 13, so G does not notice.</li>
+<li><strong>H:</strong> it starts 3 weeks later (because of D) and takes 3 weeks longer. Together 6 weeks, less than its slack of 13. The new slack is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>−</mo><mn>3</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">13-3-3=7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">13</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span><span class="mord tx">.</span></span></span></span></li>
+</ul>
+<div class="box"><p class="t">Answer</p>
+<p>Slack of D = <strong>5 weeks</strong>, slack of H = <strong>13 weeks</strong>. The critical path and the duration (<strong>28 weeks</strong>) do not change. The delay is <strong>completely avoidable</strong>: all <strong>3 weeks of D</strong> and all <strong>3 weeks of H</strong> are absorbed by their slack.<br>Limit: D could be up to 5 weeks late, H up to 13 weeks (if D is on time).</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>নিয়ম: বাড়তি সময় <strong>≤ slack</strong> হলে project-এর কোনো ক্ষতি নেই। D-এর slack 5, বাড়লো 3, তাই ঠিক আছে।</p>
+<p>H-এর হিসাবে একটু খেয়াল করো: H শুধু নিজে 3 সপ্তাহ লম্বা হয়নি, D দেরিতে শেষ হওয়ায় <strong>শুরুও</strong> হয়েছে 3 সপ্তাহ পরে। তাই slack 13 থেকে কমে 10 না, <strong>7</strong> হয়েছে।</p>
+</div>
+</section>
+<section class="q" id="3a" data-sec="Q3(a)"><div class="sh"><h2>Question 3(a)<span>5 marks · CO2</span></h2><button class="bm" data-bm="3a" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/information-security/#answers">Attack and defence</a></p>
+<div class="ask">
+<p>During the fee-payment week, the IT team of the school recorded two incidents on the portal. In the first, parents received an email that looked like it came from the school, asking them to click a link and enter their card details to “avoid a late fine”. In the second, on the fee due date, thousands of requests flooded the portal from many different computers, and the portal stopped responding to genuine parents.</p>
+<p>For each incident, identify the type of attack, explain its impact on the school, its parents and the portal, considering confidentiality, integrity and availability. Propose suitable preventive measures and explain how each works.</p>
+</div>
+<p><strong>Step 1. Name the attacks</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Incident 1</th>
+<th>Incident 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Attack</td>
+<td data-l="Incident 1"><strong>Phishing</strong></td>
+<td data-l="Incident 2"><strong>DDoS</strong> (distributed denial of service)</td>
+</tr>
+<tr>
+<td data-l="">Sign in the story</td>
+<td data-l="Incident 1">fake email, link, asks for card details, creates fear (“avoid a late fine”)</td>
+<td data-l="Incident 2">thousands of requests, <strong>many different</strong> computers, the portal stops</td>
+</tr>
+</tbody></table>
+<p><strong>Step 2. Impact</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Phishing</th>
+<th>DDoS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l=""><strong>Confidentiality</strong></td>
+<td data-l="Phishing">Broken. Card numbers and passwords are stolen, and with a login also the child’s data</td>
+<td data-l="DDoS">Not directly. No data is stolen</td>
+</tr>
+<tr>
+<td data-l=""><strong>Integrity</strong></td>
+<td data-l="Phishing">At risk. With a stolen login someone can change data or pay with false details</td>
+<td data-l="DDoS">At risk. Payments may stop halfway, so a fee is paid but not recorded</td>
+</tr>
+<tr>
+<td data-l=""><strong>Availability</strong></td>
+<td data-l="Phishing">The portal still works</td>
+<td data-l="DDoS">Broken. Nobody can log in or pay</td>
+</tr>
+<tr>
+<td data-l=""><strong>Parents</strong></td>
+<td data-l="Phishing">lose money and trust</td>
+<td data-l="DDoS">cannot pay on the last day and get a fine</td>
+</tr>
+<tr>
+<td data-l=""><strong>School</strong></td>
+<td data-l="Phishing">complaints, bad name, legal trouble</td>
+<td data-l="DDoS">late income, full phone lines, bad name</td>
+</tr>
+</tbody></table>
+<p><strong>Step 3. Prevention</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Against</th>
+<th>Measure</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Against">Phishing</td>
+<td data-l="Measure"><strong>Email filter</strong> (SPF, DKIM, DMARC)</td>
+<td data-l="How it works">mail servers check whether an email really comes from the school’s domain and stop fakes</td>
+</tr>
+<tr>
+<td data-l="Against">Phishing</td>
+<td data-l="Measure"><strong>OTP / multi-factor login</strong></td>
+<td data-l="How it works">a stolen password alone does not open the account</td>
+</tr>
+<tr>
+<td data-l="Against">Phishing</td>
+<td data-l="Measure"><strong>Awareness</strong></td>
+<td data-l="How it works">tell parents: “We never ask for card details by email. Pay only inside the portal”</td>
+</tr>
+<tr>
+<td data-l="Against">Phishing</td>
+<td data-l="Measure"><strong>Digital certificate (HTTPS)</strong></td>
+<td data-l="How it works">the browser proves that the site belongs to the school</td>
+</tr>
+<tr>
+<td data-l="Against">DDoS</td>
+<td data-l="Measure"><strong>Cloud protection (CDN, scrubbing)</strong></td>
+<td data-l="How it works">the traffic first passes a large network that throws away false requests</td>
+</tr>
+<tr>
+<td data-l="Against">DDoS</td>
+<td data-l="Measure"><strong>Load balancing, automatic extra servers</strong></td>
+<td data-l="How it works">the work is shared between several servers</td>
+</tr>
+<tr>
+<td data-l="Against">DDoS</td>
+<td data-l="Measure"><strong>Rate limiting, firewall and IPS</strong></td>
+<td data-l="How it works">too many requests from one source are blocked</td>
+</tr>
+<tr>
+<td data-l="Against">DDoS</td>
+<td data-l="Measure"><strong>Plan for the due date</strong></td>
+<td data-l="How it works">no fine if the portal was down, pay at the bank instead</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Answer</p>
+<p>Incident 1 is <strong>phishing</strong>. It breaks mainly <strong>confidentiality</strong>. Incident 2 is a <strong>DDoS</strong> attack. It breaks <strong>availability</strong>. Filters, OTP, certificates and training stop the first. Cloud protection, load balancing and rate limiting stop the second.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>“Many different computers” লেখা দেখলেই <strong>DDoS</strong>, শুধু DoS না। একটা computer থেকে হলে DoS।</p>
+<p>Impact-এর জন্য CIA table বানালে উত্তর গোছানো হয় আর কোনো অংশ বাদ পড়ে না।</p>
+</div>
+</section>
+<section class="q" id="3b" data-sec="Q3(b)"><div class="sh"><h2>Question 3(b)<span>3 marks · CO2</span></h2><button class="bm" data-bm="3b" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/e-commerce/#channels">Channels</a></p>
+<div class="ask">
+<p>Analyze these problems and suggest some digital marketing plan to restore trust, retain current parents and attract new students. Select at least three techniques, and explain when and how each should be used for current parents and for prospective parents.</p>
+</div>
+<p><strong>The problem in one line:</strong> parents are afraid to pay online, and new parents read bad comments. So first <strong>honesty</strong>, then <strong>proof</strong>, then <strong>invitation</strong>.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Technique</th>
+<th>Current parents</th>
+<th>Prospective parents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Technique"><strong>1. Email and SMS</strong></td>
+<td data-l="Current parents"><em>Within 24 hours:</em> what happened, what is safe now, how to recognise a fake email. <em>Every month:</em> reminder on the 5th with the official address</td>
+<td data-l="Prospective parents"><em>After a school visit or an online question:</em> a welcome mail with fees, transport and admission dates</td>
+</tr>
+<tr>
+<td data-l="Technique"><strong>2. Social media</strong> (Facebook page)</td>
+<td data-l="Current parents"><em>Every week:</em> class activities, answers to questions within a day, a pinned post about safe payment</td>
+<td data-l="Prospective parents"><em>Two months before admission:</em> paid posts for parents who live within 5 km, with an invitation to an open day</td>
+</tr>
+<tr>
+<td data-l="Technique"><strong>3. Content and video</strong></td>
+<td data-l="Current parents">A 1-minute video “How to pay safely in the portal”</td>
+<td data-l="Prospective parents">A video tour of the school, stories of students, results of the last years</td>
+</tr>
+<tr>
+<td data-l="Technique"><strong>4. Website and SEO</strong></td>
+<td data-l="Current parents">A status page: “The portal is working”</td>
+<td data-l="Prospective parents"><em>All year:</em> the site appears when someone searches “good school in Mirpur”</td>
+</tr>
+</tbody></table>
+<p><strong>How to measure it:</strong> share of parents who pay online again, number of open-day visitors, number of admissions.</p>
+<div class="box"><p class="t">Answer</p>
+<p>Use <strong>email/SMS</strong> first for the parents we already have, <strong>social media</strong> and <strong>video</strong> to rebuild the good name, and <strong>SEO with paid posts</strong> before the admission season to reach new families.</p>
+</div>
+</section>
+<section class="q" id="4i" data-sec="Q4(I)"><div class="sh"><h2>Question 4(I)<span>2 marks · CO3</span></h2><button class="bm" data-bm="4i" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/cost-benefit/#payback">Payback period</a></p>
+<div class="ask">
+<p>The School Management Portal recently faced several security problems. They have no full-time security specialist, and the portal is hosted on a cloud server. The management is considering some security solutions.</p>
+<ul>
+<li>Firewall and intrusion detection/prevention: one-time BDT 600,000, annual BDT 80,000</li>
+<li>Email filtering with staff and parent awareness training: one-time BDT 100,000, annual BDT 40,000</li>
+<li>Role-based access control, multi-factor authentication and audit logging: one-time BDT 250,000, annual BDT 50,000</li>
+<li>Cloud protection and load balancing: one-time BDT 300,000, annual BDT 120,000</li>
+</ul>
+<p>The management expects total benefits of <strong>BDT 950,000 per year</strong> from avoided fraud losses, fewer outages and fee-collection delays, and better retention of parents. The project period is five years and the discount rate is 6.5%.</p>
+<p><strong>I.</strong> Calculate the payback period (PBP).</p>
+</div>
+<p><strong>Step 1. Add up the costs</strong></p>
+<div class="tw"><table class="mix">
+<thead>
+<tr>
+<th>Solution</th>
+<th>One-time</th>
+<th>Annual</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Firewall and IDS/IPS</td>
+<td class="nw">600,000</td>
+<td class="nw">80,000</td>
+</tr>
+<tr>
+<td>Email filter and training</td>
+<td class="nw">100,000</td>
+<td class="nw">40,000</td>
+</tr>
+<tr>
+<td>Access control, MFA, logging</td>
+<td class="nw">250,000</td>
+<td class="nw">50,000</td>
+</tr>
+<tr>
+<td>Cloud protection, load balancing</td>
+<td class="nw">300,000</td>
+<td class="nw">120,000</td>
+</tr>
+<tr>
+<td><strong>Total (BDT)</strong></td>
+<td class="nw"><strong>1,250,000</strong></td>
+<td class="nw"><strong>290,000</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 2. Net benefit</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>950</mn><mtext> </mtext><mn>000</mn><mo>−</mo><mn>290</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mrow><mn mathvariant="bold">660</mn><mtext> </mtext><mn mathvariant="bold">000</mn></mrow></mrow><annotation encoding="application/x-tex">=950\,000-290\,000=\mathbf{660\,000}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">950</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">290</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">660</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">000</span></span></span></span></span> BDT per year</p>
+<p><strong>Step 3.</strong><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>PBP</mtext><mo>=</mo><mfrac><mrow><mn>1</mn><mtext> </mtext><mn>250</mn><mtext> </mtext><mn>000</mn></mrow><mrow><mn>660</mn><mtext> </mtext><mn>000</mn></mrow></mfrac><mo>=</mo><mn mathvariant="bold">1.89</mn><mtext> years</mtext></mrow><annotation encoding="application/x-tex">\text{PBP}=\frac{1\,250\,000}{660\,000}=\mathbf{1.89}\text{ years}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">PBP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">660</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathbf">1.89</span></span><span class="mord text"><span class="mord"> years</span></span></span></span></span></span></p>
+<div class="box"><p class="t">Answer</p>
+<p>The money comes back in <strong>1.89 years</strong>, about 1 year and 11 months.</p>
+</div>
+</section>
+<section class="q" id="4ii" data-sec="Q4(II)"><div class="sh"><h2>Question 4(II)<span>3 marks · CO3</span></h2><button class="bm" data-bm="4ii" aria-label="Bookmark this question" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p class="learn">Lesson: <a href="../../../systems-analysis-and-design-cse227/final/cost-benefit/#npv">Present value and NPV</a></p>
+<div class="ask">
+<p>Calculate the Net Present Value (NPV) of the project over six years at a 6.5% discount rate. Based on your results, recommend whether the project is economically feasible and justify your decision.</p>
+</div>
+<div class="eqs"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>V</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mn>660</mn><mtext> </mtext><mn>000</mn></mrow><mrow><mo stretchy="false">(</mo><mn>1.065</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">PV_n=\frac{660\,000}{(1.065)^n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1.065</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">660</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>P</mi><mi>V</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><mi>P</mi><msub><mi>V</mi><mi>n</mi></msub><mo>−</mo><mn>1</mn><mtext> </mtext><mn>250</mn><mtext> </mtext><mn>000</mn></mrow><annotation encoding="application/x-tex">NPV=\sum_{n=1}^{6}PV_n-1\,250\,000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.0682em;vertical-align:-1.2671em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span></span></div>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Year</th>
+<th>Net benefit</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1.065</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">1/(1.065)^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1.065</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></th>
+<th>Present value</th>
+<th>Added up</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>660,000</td>
+<td>0.9390</td>
+<td>619,718</td>
+<td>619,718</td>
+</tr>
+<tr>
+<td>2</td>
+<td>660,000</td>
+<td>0.8817</td>
+<td>581,895</td>
+<td>1,201,613</td>
+</tr>
+<tr>
+<td>3</td>
+<td>660,000</td>
+<td>0.8278</td>
+<td>546,380</td>
+<td>1,747,994</td>
+</tr>
+<tr>
+<td>4</td>
+<td>660,000</td>
+<td>0.7773</td>
+<td>513,033</td>
+<td>2,261,027</td>
+</tr>
+<tr>
+<td>5</td>
+<td>660,000</td>
+<td>0.7299</td>
+<td>481,721</td>
+<td>2,742,748</td>
+</tr>
+<tr>
+<td>6</td>
+<td>660,000</td>
+<td>0.6853</td>
+<td>452,321</td>
+<td><strong>3,195,069</strong></td>
+</tr>
+</tbody></table></div>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mi>P</mi><mi>V</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mn>195</mn><mtext> </mtext><mn>069</mn><mo>−</mo><mn>1</mn><mtext> </mtext><mn>250</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mrow><mo>+</mo><mn mathvariant="bold">1</mn><mtext> </mtext><mn mathvariant="bold">945</mn><mtext> </mtext><mn mathvariant="bold">069</mn></mrow><mtext> BDT</mtext></mrow><annotation encoding="application/x-tex">NPV=3\,195\,069-1\,250\,000=\mathbf{+1\,945\,069}\text{ BDT}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">195</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">069</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">+</span><span class="mord mathbf">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">945</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">069</span></span><span class="mord text"><span class="mord"> BDT</span></span></span></span></span></span>
+<div class="box"><p class="t">Answer</p>
+<p>NPV = <strong>+1,945,069 BDT</strong>. It is positive and the payback time (1.89 years) is much shorter than the project, so the project is <strong>economically feasible</strong>. The school should buy the security package.</p>
+</div>
+<div class="box"><p class="t">Five or six years?</p>
+<p>The text says “the project period is five years”, but the question asks for six years, so six is used. For five years the NPV is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mtext> </mtext><mn>742</mn><mtext> </mtext><mn>748</mn><mo>−</mo><mn>1</mn><mtext> </mtext><mn>250</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mo>+</mo><mn>1</mn><mtext> </mtext><mn>492</mn><mtext> </mtext><mn>748</mn></mrow><annotation encoding="application/x-tex">2\,742\,748-1\,250\,000=+1\,492\,748</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">742</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">748</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">492</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">748</span></span></span></span> BDT. The recommendation is the same.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>আগে চারটা solution-এর one-time আর annual আলাদা দুই column-এ যোগ করো। তারপর benefit থেকে annual cost বাদ দাও। এই দুই ধাপ ঠিক হলে বাকিটা calculator-এর কাজ।</p>
+<p>প্রশ্নে 5 বছর আর 6 বছর দুইটাই লেখা আছে। এমন হলে প্রশ্নের <strong>আসল নির্দেশ</strong> (six years) মেনে করো আর এক লাইনে সেটা লিখে দাও।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

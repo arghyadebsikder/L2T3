@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number systems and conversions · CSE223 · L2T3</title>
+<meta name="description" content="Bases, binary arithmetic, conversions, complements, BCD and parity">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/digital-logic-design-cse223/mid/number-systems/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/digital-logic-design-cse223/mid/number-systems/"><meta property="og:title" content="Number systems and conversions · CSE223 · L2T3"><meta property="og:description" content="Bases, binary arithmetic, conversions, complements, BCD and parity"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse223" data-p="mid" data-s="number-systems">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#digital-systems">Digital systems</a><a href="#positional-number-systems">Positional number systems</a><a href="#to-decimal">Reading a number in any base</a><a href="#binary-arithmetic">Binary arithmetic</a><a href="#conversion">Converting between bases</a><a href="#shortcuts">Shortcuts between binary, octal and hex</a><a href="#complements">Complements</a><a href="#subtraction">Subtracting with complements</a><a href="#bcd">BCD and other codes</a><a href="#parity">Parity bit</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE223 · Lesson 1</p><h1>Number systems and conversions</h1><p class="lead">How computers write numbers, how to move a number from one base to another, and how to subtract by adding.</p><div class="acts"><button class="chip" data-pin="cse223/mid/number-systems" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#digital-systems">Digital systems</a></li><li><a href="#positional-number-systems">Positional number systems</a></li><li><a href="#to-decimal">Reading a number in any base</a></li><li><a href="#binary-arithmetic">Binary arithmetic</a></li><li><a href="#conversion">Converting between bases</a></li><li><a href="#shortcuts">Shortcuts between binary, octal and hex</a></li><li><a href="#complements">Complements</a></li><li><a href="#subtraction">Subtracting with complements</a></li><li><a href="#bcd">BCD and other codes</a></li><li><a href="#parity">Parity bit</a></li></ul></details></div><section class="sheet" id="digital-systems" data-sec="Digital systems"><div class="sh"><h2>Digital systems</h2><span class="src">Slides 3–6</span><button class="bm" data-bm="digital-systems" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A <strong>digital system</strong> handles information in separate steps (discrete elements) such as {1, 2, 3, …} or {A, B, C, …}. Computers, digital cameras, calculators, digital TV and telephone exchanges all work this way.</p>
+<p>An <strong>analog</strong> quantity changes smoothly and can take any value in a range. A <strong>digital</strong> signal can only take fixed values, which makes it easier to store and copy accurately.</p>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 266 184" style="--w:266px" role="img" aria-label="An analog signal is a smooth curve"><path class="ln" d="M20 150L20 14"/><path class="ah" d="M20 14L24 23L16 23Z"/><path class="ln" d="M20 85L256 85"/><path class="ah" d="M256 85L247 89L247 81Z"/><text x="250" y="102" class="sm">time</text><text x="138" y="176" class="b">Analog: any value in the range</text><path class="sg" d="M20 85L22.4 80.8L24.8 76.8L27.2 72.9L29.6 69.3L32 65.9L34.4 62.8L36.8 59.9L39.2 57.4L41.6 55.2L44 53.2L46.4 51.7L48.8 50.4L51.2 49.5L53.6 48.9L56 48.6L58.4 48.6L60.8 49L63.2 49.6L65.6 50.5L68 51.7L70.4 53.1L72.8 54.8L75.2 56.6L77.6 58.7L80 60.9L82.4 63.2L84.8 65.7L87.2 68.3L89.6 70.9L92 73.7L94.4 76.5L96.8 79.3L99.2 82.1L101.6 84.9L104 87.7L106.4 90.4L108.8 93.1L111.2 95.7L113.6 98.2L116 100.6L118.4 102.9L120.8 105.1L123.2 107.1L125.6 109L128 110.6L130.4 112.1L132.8 113.4L135.2 114.5L137.6 115.4L140 116L142.4 116.4L144.8 116.6L147.2 116.5L149.6 116.1L152 115.5L154.4 114.6L156.8 113.5L159.2 112.1L161.6 110.4L164 108.5L166.4 106.3L168.8 103.9L171.2 101.3L173.6 98.4L176 95.4L178.4 92.1L180.8 88.8L183.2 85.2L185.6 81.6L188 77.9L190.4 74.2L192.8 70.4L195.2 66.7L197.6 63L200 59.4L202.4 55.9L204.8 52.5L207.2 49.4L209.6 46.5L212 43.9L214.4 41.6L216.8 39.5L219.2 37.9L221.6 36.6L224 35.8L226.4 35.3L228.8 35.3L231.2 35.8L233.6 36.7L236 38"/></svg><svg text-anchor="middle" class="d " viewBox="0 0 266 184" style="--w:266px" role="img" aria-label="A digital signal jumps between fixed levels"><path class="ln" d="M20 150L20 14"/><path class="ah" d="M20 14L24 23L16 23Z"/><path class="ln" d="M20 85L256 85"/><path class="ah" d="M256 85L247 89L247 81Z"/><text x="250" y="102" class="sm">time</text><text x="138" y="176" class="b">Digital: only fixed values</text><path class="sg" d="M20 125H60V45H112V125H140V45H172V125H220V45H236"/></svg></div></figure>
+<p>Almost all digital hardware uses <strong>two</strong> values. A range of voltages counts as 1 and another range counts as 0. The gap between them is never used as a value, so a little noise cannot turn a 0 into a 1.</p>
+<div class="cols">
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 250 164" style="--w:250px" role="img" aria-label="Voltage bands for logic 0 and logic 1"><rect x="60" y="18" width="180" height="44" style="fill:var(--acc-s);stroke:none"/><text x="150" y="45" class="b">Logic 1 (HIGH)</text><rect x="60" y="62" width="180" height="44" style="fill:none;stroke:none"/><text x="150" y="89" class="b">undefined</text><rect x="60" y="106" width="180" height="44" style="fill:var(--soft);stroke:none"/><text x="150" y="133" class="b">Logic 0 (LOW)</text><path class="ax" d="M54 150H240"/><text x="46" y="155" class="sm" text-anchor="end" style="text-anchor:end">0 V</text><path class="ax" d="M54 106H240"/><text x="46" y="111" class="sm" text-anchor="end" style="text-anchor:end">1 V</text><path class="ax" d="M54 62H240"/><text x="46" y="67" class="sm" text-anchor="end" style="text-anchor:end">2 V</text><path class="ax" d="M54 18H240"/><text x="46" y="23" class="sm" text-anchor="end" style="text-anchor:end">3 V</text></svg></div></figure>
+<div>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>Binary 0</th>
+<th>Binary 1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Digit</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Logic</td>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>Low (L)</td>
+<td>High (H)</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>Off</td>
+<td>On</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+<p>A <strong>digital waveform</strong> is a train of pulses. The first edge of a pulse is its <em>leading</em> edge, the second is its <em>trailing</em> edge.</p>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 276 144" style="--w:276px" role="img" aria-label="Positive-going pulse"><path class="sg" d="M50 100H120V40H200V100H270"/><text x="42" y="45" class="sm" text-anchor="end" style="text-anchor:end">HIGH</text><text x="42" y="105" class="sm" text-anchor="end" style="text-anchor:end">LOW</text><text x="120" y="122" class="sm">leading</text><text x="120" y="136" class="sm">rises</text><text x="200" y="122" class="sm">trailing</text><text x="200" y="136" class="sm">falls</text><text x="160" y="18" class="b">Positive-going pulse</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 276 144" style="--w:276px" role="img" aria-label="Negative-going pulse"><path class="sg" d="M50 40H120V100H200V40H270"/><text x="42" y="45" class="sm" text-anchor="end" style="text-anchor:end">HIGH</text><text x="42" y="105" class="sm" text-anchor="end" style="text-anchor:end">LOW</text><text x="120" y="122" class="sm">leading</text><text x="120" y="136" class="sm">falls</text><text x="200" y="122" class="sm">trailing</text><text x="200" y="136" class="sm">rises</text><text x="160" y="18" class="b">Negative-going pulse</text></svg></div></figure>
+</section>
+<section class="sheet" id="positional-number-systems" data-sec="Positional number systems"><div class="sh"><h2>Positional number systems</h2><span class="src">Slides 7–8</span><button class="bm" data-bm="positional-number-systems" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>In every system we use, the value of a digit depends on its place.</p>
+<ul>
+<li>The <strong>base</strong> (radix) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> is how many different digits exist. The largest digit is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord tx">.</span></span></span></span></li>
+<li>The place just left of the point is position 0. Places to the right are −1, −2, …</li>
+<li><strong>Weight</strong> of a place = <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mtext>position</mtext></msup></mrow><annotation encoding="application/x-tex">B^{\text{position}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8305em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8305em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">position</span></span></span></span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span></li>
+</ul>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>2</mn></msub><msub><mi>d</mi><mn>1</mn></msub><msub><mi>d</mi><mn>0</mn></msub><mi mathvariant="normal">.</mi><msub><mi>d</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>d</mi><mrow><mo>−</mo><mn>2</mn></mrow></msub><msub><mo stretchy="false">)</mo><mi>B</mi></msub><mo>=</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><msup><mi>B</mi><mn>1</mn></msup><mo>+</mo><msub><mi>d</mi><mn>0</mn></msub><msup><mi>B</mi><mn>0</mn></msup><mo>+</mo><msub><mi>d</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>d</mi><mrow><mo>−</mo><mn>2</mn></mrow></msub><msup><mi>B</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(d_2d_1d_0.d_{-1}d_{-2})_B = d_2B^2+d_1B^1+d_0B^0+d_{-1}B^{-1}+d_{-2}B^{-2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0141em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0141em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0141em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0724em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0724em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span>
+<p>For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>512.74</mn><msub><mo stretchy="false">)</mo><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">(512.74)_{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">512.74</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">:</span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>100</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>7</mn><mo>×</mo><mn>0.1</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>0.01</mn><mo>=</mo><mn>512.74</mn></mrow><annotation encoding="application/x-tex">5\times100+1\times10+2\times1+7\times0.1+4\times0.01 = 512.74</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.01</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">512.74</span><span class="mord tx">.</span></span></span></span></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>System</th>
+<th>Base</th>
+<th>Digits</th>
+<th>Bits per digit</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Decimal</td>
+<td>10</td>
+<td>0–9</td>
+<td>–</td>
+<td>(512.74)₁₀</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>2</td>
+<td>0, 1</td>
+<td>1</td>
+<td>(101.01)₂</td>
+</tr>
+<tr>
+<td>Octal</td>
+<td>8</td>
+<td>0–7</td>
+<td>3</td>
+<td>(512.74)₈</td>
+</tr>
+<tr>
+<td>Hexadecimal</td>
+<td>16</td>
+<td>0–9, A–F</td>
+<td>4</td>
+<td>(1E5.7A)₁₆</td>
+</tr>
+</tbody></table></div>
+<p>In hex, A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Four bits make a <strong>nibble</strong>, eight bits make a <strong>byte</strong>.</p>
+</section>
+<section class="sheet" id="to-decimal" data-sec="Reading a number in any base"><div class="sh"><h2>Reading a number in any base</h2><span class="src">Slides 9–13, 18</span><button class="bm" data-bm="to-decimal" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>To get the decimal value, multiply each digit by its weight and add.</p>
+<div class="ex"><p class="t">Binary, octal and hex to decimal</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mn>10101</mn><mn>2</mn></msub><mo>=</mo><mn>16</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">10101_2 = 16+0+4+0+1 = 21</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">1010</span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">21</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mn>110.101</mn><mn>2</mn></msub><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0.5</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0.125</mn><mo>=</mo><mn>6.625</mn></mrow><annotation encoding="application/x-tex">110.101_2 = 4+2+0+0.5+0+0.125 = 6.625</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">110.10</span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.125</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6.625</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mn>2057</mn><mn>8</mn></msub><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>8</mn><mn>3</mn></msup><mo>+</mo><mn>0</mn><mo>×</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo>×</mo><msup><mn>8</mn><mn>1</mn></msup><mo>+</mo><mn>7</mn><mo>×</mo><msup><mn>8</mn><mn>0</mn></msup><mo>=</mo><mn>1024</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>1071</mn></mrow><annotation encoding="application/x-tex">2057_8 = 2\times8^3+0\times8^2+5\times8^1+7\times8^0 = 1024+40+7 = 1071</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">205</span><span class="mord"><span class="mord">7</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1071</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mn>127.54</mn><mn>8</mn></msub><mo>=</mo><mn>64</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>7</mn><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>5</mn><mn>8</mn></mfrac></mstyle><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>4</mn><mn>64</mn></mfrac></mstyle><mo>=</mo><mn>87.6875</mn></mrow><annotation encoding="application/x-tex">127.54_8 = 64+16+7+\tfrac58+\tfrac4{64} = 87.6875</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">127.5</span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">64</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">87.6875</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>1AF</mtext><mn>16</mn></msub><mo>=</mo><mn>1</mn><mo>×</mo><mn>256</mn><mo>+</mo><mn>10</mn><mo>×</mo><mn>16</mn><mo>+</mo><mn>15</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>431</mn></mrow><annotation encoding="application/x-tex">\text{1AF}_{16} = 1\times256+10\times16+15\times1 = 431</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">1AF</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">256</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">431</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>1E5.7A</mtext><mn>16</mn></msub><mo>=</mo><mn>256</mn><mo>+</mo><mn>224</mn><mo>+</mo><mn>5</mn><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>7</mn><mn>16</mn></mfrac></mstyle><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>10</mn><mn>256</mn></mfrac></mstyle><mo>=</mo><mn>485.4765625</mn></mrow><annotation encoding="application/x-tex">\text{1E5.7A}_{16} = 256+224+5+\tfrac7{16}+\tfrac{10}{256} = 485.4765625</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">1E5.7A</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">256</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">224</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">7</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">256</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">485.4765625</span></span></span></span></span>
+</div>
+<p>Keep the powers of two and the first sixteen numbers at your fingertips.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2ⁿ</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+<td>256</td>
+<td>512</td>
+<td>1024</td>
+<td>2048</td>
+<td>4096</td>
+</tr>
+</tbody></table></div>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">2^{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span> is a Kilo (1024), <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">2^{20}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span></span></span></span></span></span></span></span> a Mega, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup></mrow><annotation encoding="application/x-tex">2^{30}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span> a Giga and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>40</mn></msup></mrow><annotation encoding="application/x-tex">2^{40}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">40</span></span></span></span></span></span></span></span></span></span></span></span> a Tera.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Decimal</th>
+<th>Binary</th>
+<th>Octal</th>
+<th>Hex</th>
+<th>Decimal</th>
+<th>Binary</th>
+<th>Octal</th>
+<th>Hex</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0000</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>1000</td>
+<td>10</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0001</td>
+<td>1</td>
+<td>1</td>
+<td>9</td>
+<td>1001</td>
+<td>11</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0010</td>
+<td>2</td>
+<td>2</td>
+<td>10</td>
+<td>1010</td>
+<td>12</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0011</td>
+<td>3</td>
+<td>3</td>
+<td>11</td>
+<td>1011</td>
+<td>13</td>
+<td>B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0100</td>
+<td>4</td>
+<td>4</td>
+<td>12</td>
+<td>1100</td>
+<td>14</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0101</td>
+<td>5</td>
+<td>5</td>
+<td>13</td>
+<td>1101</td>
+<td>15</td>
+<td>D</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0110</td>
+<td>6</td>
+<td>6</td>
+<td>14</td>
+<td>1110</td>
+<td>16</td>
+<td>E</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0111</td>
+<td>7</td>
+<td>7</td>
+<td>15</td>
+<td>1111</td>
+<td>17</td>
+<td>F</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="binary-arithmetic" data-sec="Binary arithmetic"><div class="sh"><h2>Binary arithmetic</h2><span class="src">Slides 14–16</span><button class="bm" data-bm="binary-arithmetic" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Rule for any base:</strong> if a column adds up to the base or more, subtract the base, write what is left and carry 1.</p>
+<div class="cols">
+<div class="ex"><p class="t">Add</p>
+<p>0+0 = 0, 0+1 = 1, 1+1 = 0 carry 1</p>
+<pre><code class="language-text">carry 1 1 1 1 1 1
+        1 1 1 1 0 1   = 61
+      +   1 0 1 1 1   = 23
+      -------------
+      1 0 1 0 1 0 0   = 84
+</code></pre>
+</div>
+<div class="ex"><p class="t">Subtract</p>
+<p>0−1 = 1 borrow 1. A borrow adds the base (2).</p>
+<pre><code class="language-text">  1 0 0 1 1 0 1   = 77
+−     1 0 1 1 1   = 23
+  -------------
+  0 1 1 0 1 1 0   = 54
+</code></pre>
+</div>
+<div class="ex"><p class="t">Multiply</p>
+<p>Each multiplier bit gives 0 or a copy, shifted one place.</p>
+<pre><code class="language-text">        1 0 1 1 1   = 23
+      ×   1 0 1 0   = 10
+      -----------
+        0 0 0 0 0
+      1 0 1 1 1
+    0 0 0 0 0
+  1 0 1 1 1
+  ---------------
+  1 1 1 0 0 1 1 0   = 230
+</code></pre>
+</div>
+</div>
+</section>
+<section class="sheet" id="conversion" data-sec="Converting between bases"><div class="sh"><h2>Converting between bases</h2><span class="src">Slides 17–23</span><button class="bm" data-bm="conversion" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>You want</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Any base → decimal</td>
+<td>Add digit × weight</td>
+</tr>
+<tr>
+<td>Decimal whole part → base B</td>
+<td>Divide by B again and again, collect the <strong>remainders</strong>, read them bottom to top</td>
+</tr>
+<tr>
+<td>Decimal fraction → base B</td>
+<td>Multiply by B again and again, collect the <strong>whole parts</strong>, read them top to bottom</td>
+</tr>
+<tr>
+<td>Base A → base B</td>
+<td>Go through decimal: A → 10 → B</td>
+</tr>
+<tr>
+<td>Binary ↔ octal, binary ↔ hex</td>
+<td>Group bits in 3s or 4s</td>
+</tr>
+</tbody></table></div>
+<div class="cols">
+<div class="ex"><p class="t">13₁₀ to binary</p>
+<p>13 ÷ 2 = 6 remainder <strong>1</strong><br>6 ÷ 2 = 3 remainder <strong>0</strong><br>3 ÷ 2 = 1 remainder <strong>1</strong><br>1 ÷ 2 = 0 remainder <strong>1</strong></p>
+<p>Bottom to top: <strong>1101₂</strong></p>
+</div>
+<div class="ex"><p class="t">0.6875₁₀ to binary</p>
+<p>0.6875 × 2 = <strong>1</strong>.375<br>0.375 × 2 = <strong>0</strong>.75<br>0.75 × 2 = <strong>1</strong>.5<br>0.5 × 2 = <strong>1</strong>.0</p>
+<p>Top to bottom: <strong>0.1011₂</strong></p>
+</div>
+<div class="ex"><p class="t">545₆ to base 4</p>
+<p>5×36 + 4×6 + 5 = <strong>209</strong><br>209 ÷ 4 = 52 r <strong>1</strong><br>52 ÷ 4 = 13 r <strong>0</strong><br>13 ÷ 4 = 3 r <strong>1</strong><br>3 ÷ 4 = 0 r <strong>3</strong></p>
+<p>So 545₆ = <strong>3101₄</strong></p>
+</div>
+</div>
+<p>More from the slides: 175₁₀ = 257₈, 952₁₀ = 1670₈, 7562₁₀ = 1D8A₁₆, 35631₁₀ = 8B2F₁₆, 0.625₁₀ = 0.101₂ and 0.3125₁₀ = 0.24₈. Type any of them below to see every step.</p>
+<div class="sim" data-sim="num" data-o="{&quot;v&quot;:545,&quot;from&quot;:6,&quot;to&quot;:4}"><noscript>This part needs JavaScript.</noscript></div>
+<details class="more"><summary>Practice: convert 39₁₀ to binary</summary>
+<p>39 = 32 + 4 + 2 + 1, so 39₁₀ = <strong>100111₂</strong>.</p>
+</details>
+</section>
+<section class="sheet" id="shortcuts" data-sec="Shortcuts between binary, octal and hex"><div class="sh"><h2>Shortcuts between binary, octal and hex</h2><span class="src">Slides 24–25</span><button class="bm" data-bm="shortcuts" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Because <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">8=2^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">16=2^4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span><span class="mord tx">,</span></span></span></span> one octal digit is exactly 3 bits and one hex digit is exactly 4 bits. Start grouping <strong>at the binary point</strong> and move outwards. Fill the outer groups with zeros.</p>
+<div class="cols">
+<div class="ex"><p class="t">Binary → octal</p>
+<p><code>1101010₂</code><br>001 | 101 | 010<br>= <strong>152₈</strong></p>
+<p><code>10110.01₂</code><br>010 | 110 . 010<br>= <strong>26.2₈</strong></p>
+</div>
+<div class="ex"><p class="t">Binary → hex</p>
+<p><code>111101₂</code><br>0011 | 1101<br>= <strong>3D₁₆</strong></p>
+<p><code>10110.01₂</code><br>0001 | 0110 . 0100<br>= <strong>16.4₁₆</strong></p>
+</div>
+<div class="ex"><p class="t">Back to binary</p>
+<p>562₈ = 101 110 010<br>= <strong>101110010₂</strong></p>
+<p>2AB₁₆ = 0010 1010 1011<br>= <strong>1010101011₂</strong></p>
+</div>
+</div>
+<p>For octal ↔ hex, go through binary: 26.2₈ = 010 110 . 010₂ = 0001 0110 . 0100₂ = 16.4₁₆.</p>
+</section>
+<section class="sheet" id="complements" data-sec="Complements"><div class="sh"><h2>Complements</h2><span class="src">Slides 26–27</span><button class="bm" data-bm="complements" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A complement is another way to write a number so that subtraction becomes addition. For an <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>-digit number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> in base <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord tx">:</span></span></span></span></p>
+<div class="box"><p class="t">Two kinds</p>
+<p><strong>(r−1)’s complement</strong> (diminished radix): <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>r</mi><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">(r^n-1)-N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord tx">.</span></span></span></span> Subtract every digit from the largest digit.</p>
+<p><strong>r’s complement</strong> (radix): <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mi>n</mi></msup><mo>−</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">r^n-N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord tx">,</span></span></span></span> which is the (r−1)’s complement <strong>+ 1</strong>. For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> it is 0.</p>
+</div>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Number</th>
+<th>(r−1)’s complement</th>
+<th>r’s complement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>546700 in base 10</td>
+<td>9’s: 453299</td>
+<td>10’s: 453300</td>
+</tr>
+<tr>
+<td>1011000 in base 2</td>
+<td>1’s: 0100111</td>
+<td>2’s: 0101000</td>
+</tr>
+<tr>
+<td>2453 in base 6</td>
+<td>5’s: 3102</td>
+<td>6’s: 3103</td>
+</tr>
+<tr>
+<td>526 in base 8</td>
+<td>7’s: 251</td>
+<td>8’s: 252</td>
+</tr>
+</tbody></table></div>
+<p>In binary the 1’s complement simply flips every bit. There are two ways to get the 2’s complement of <code>10110000</code>:</p>
+<ul>
+<li><strong>Flip and add 1:</strong> 01001111 + 1 = 01010000.</li>
+<li><strong>Copy from the right:</strong> keep everything up to and including the first 1 from the right, then flip the rest: 1011<strong>0000</strong> → 0101<strong>0000</strong>.</li>
+</ul>
+<div class="box"><p class="t">Keep the number of digits</p>
+<p>Write the number with all its digits, including leading zeros, before you take a complement. A question about base 6 needs the 5’s complement (each digit from 5) and the 6’s complement.</p>
+</div>
+</section>
+<section class="sheet" id="subtraction" data-sec="Subtracting with complements"><div class="sh"><h2>Subtracting with complements</h2><span class="src">Slides 28–30</span><button class="bm" data-bm="subtraction" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>To find <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">M-N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> for two <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>-digit numbers, add <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> to the r’s complement of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord tx">.</span></span></span></span></p>
+<ol class="flow"><li>Write both numbers with the same number of digits</li><li>Add M and the r’s complement of N</li><li><strong>End carry?</strong> Throw it away. The result is positive.</li><li><strong>No end carry?</strong> The result is negative: take the r’s complement of the sum and put a minus sign in front.</li></ol>
+<div class="cols">
+<div class="ex"><p class="t">72532 − 3250</p>
+<p>10’s complement of 03250 is 96750.<br>72532 + 96750 = <strong>1</strong>69282<br>There is an end carry, so drop it.<br>Answer: <strong>69282</strong></p>
+</div>
+<div class="ex"><p class="t">3250 − 72532</p>
+<p>10’s complement of 72532 is 27468.<br>03250 + 27468 = 30718<br>No end carry. 10’s complement of 30718 is 69282.<br>Answer: <strong>−69282</strong></p>
+</div>
+<div class="ex"><p class="t">1010100 − 1000011</p>
+<p>2’s complement of 1000011 is 0111101.<br>1010100 + 0111101 = <strong>1</strong>0010001<br>Drop the carry: <strong>0010001</strong> (84 − 67 = 17)</p>
+</div>
+</div>
+<div class="sim" data-sim="comp" data-o="{&quot;m&quot;:72532,&quot;n&quot;:3250,&quot;base&quot;:10}"><noscript>This part needs JavaScript.</noscript></div>
+</section>
+<section class="sheet" id="bcd" data-sec="BCD and other codes"><div class="sh"><h2>BCD and other codes</h2><span class="src">Slides 31–34</span><button class="bm" data-bm="bcd" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>In <strong>BCD</strong> (binary-coded decimal) each decimal digit gets its own 4 bits. Only 0000 to 1001 are used. The six codes 1010 to 1111 mean nothing.</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>396</mn><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">396_{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">39</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 0011 1001 0110 in BCD. Note that 185₁₀ is 0001 1000 0101 in BCD but 10111001 in plain binary: they match only for 0–9.</p>
+<p><strong>BCD addition:</strong> add each digit as ordinary binary. If the result is above 1001 or there is a carry out, <strong>add 0110 (6)</strong> and pass the carry on.</p>
+<div class="ex"><p class="t">184 + 576 = 760</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>Hundreds</th>
+<th>Tens</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>184</td>
+<td>0001</td>
+<td>1000</td>
+<td>0100</td>
+</tr>
+<tr>
+<td>576</td>
+<td>0101</td>
+<td>0111</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>Sum with carry in</td>
+<td>0111</td>
+<td class="nb">1 0000</td>
+<td>1010</td>
+</tr>
+<tr>
+<td>Add 6?</td>
+<td>no</td>
+<td>+ 0110</td>
+<td>+ 0110</td>
+</tr>
+<tr>
+<td>Result</td>
+<td><strong>0111</strong></td>
+<td><strong>0110</strong></td>
+<td><strong>0000</strong></td>
+</tr>
+</tbody></table></div>
+</div>
+<p>Signed decimals use the 10’s complement in the same way: (+375) + (−240) becomes 0 375 + 9 760 = 0 135, so the answer is +135 (the final carry is dropped).</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Digit</th>
+<th>BCD 8421</th>
+<th>2421</th>
+<th class="nb">Excess-3</th>
+<th>8, 4, −2, −1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0000</td>
+<td>0000</td>
+<td>0011</td>
+<td>0000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0001</td>
+<td>0001</td>
+<td>0100</td>
+<td>0111</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0010</td>
+<td>0010</td>
+<td>0101</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0011</td>
+<td>0011</td>
+<td>0110</td>
+<td>0101</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0100</td>
+<td>0100</td>
+<td>0111</td>
+<td>0100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0101</td>
+<td>1011</td>
+<td>1000</td>
+<td>1011</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0110</td>
+<td>1100</td>
+<td>1001</td>
+<td>1010</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0111</td>
+<td>1101</td>
+<td>1010</td>
+<td>1001</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1000</td>
+<td>1110</td>
+<td>1011</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1001</td>
+<td>1111</td>
+<td>1100</td>
+<td>1111</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="parity" data-sec="Parity bit"><div class="sh"><h2>Parity bit</h2><span class="src">Slide 35</span><button class="bm" data-bm="parity" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A <strong>parity bit</strong> is one extra bit added to the data so the receiver can notice a single wrong bit.</p>
+<ul>
+<li><strong>Even parity:</strong> choose the bit so the total number of 1s is even. 1000001 has two 1s → parity 0.</li>
+<li><strong>Odd parity:</strong> choose the bit so the total number of 1s is odd. 10011101 has five 1s → parity 0.</li>
+</ul>
+<div class="sim" data-sim="parity" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="box"><p class="t">In the exam</p>
+<p>Conversion with full steps is asked every time: <a href="../../../digital-logic-design-cse223/mid/solved-fall-26/#1a">Fall 26 Q1(a)</a>, <a href="../../../digital-logic-design-cse223/mid/solved-spring-26/#1a">Spring 26 Q1(a)</a> and <a href="../../../digital-logic-design-cse223/mid/solved-fall-25/#1a">Fall 25 Q1(a)</a>.</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/logic.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dld.js?v=mybksvq3" defer></script>
+</body></html>

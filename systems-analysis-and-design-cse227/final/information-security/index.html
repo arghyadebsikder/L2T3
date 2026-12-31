@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Information security and cyber crime · CSE227 · L2T3</title>
+<meta name="description" content="Where systems are attacked, malware, phishing, DoS and other computer crimes, evidence, protection tools, encryption, certificates and property rights">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/information-security/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/information-security/"><meta property="og:title" content="Information security and cyber crime · CSE227 · L2T3"><meta property="og:description" content="Where systems are attacked, malware, phishing, DoS and other computer crimes, evidence, protection tools, encryption, certificates and property rights"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="final" data-s="information-security">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#where">Where systems are attacked</a><a href="#malware">Malware</a><a href="#crimes">Computer crimes</a><a href="#phishing">How phishing works</a><a href="#proof">Proof of computer crime</a><a href="#cyber">Cyber crime</a><a href="#security">Information security</a><a href="#tools">Tools</a><a href="#answers">Attack and defence</a><a href="#rights">Ethics and property rights</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 7</p><h1>Information security and cyber crime</h1><p class="lead">Know the attack, say what it damages, and name the defence. The exam asks for all three.</p><div class="acts"><button class="chip" data-pin="cse227/final/information-security" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#where">Where systems are attacked</a></li><li><a href="#malware">Malware</a></li><li><a href="#crimes">Computer crimes</a></li><li><a href="#phishing">How phishing works</a></li><li><a href="#proof">Proof of computer crime</a></li><li><a href="#cyber">Cyber crime</a></li><li><a href="#security">Information security</a></li><li><a href="#tools">Tools</a></li><li><a href="#answers">Attack and defence</a></li><li><a href="#rights">Ethics and property rights</a></li></ul></details></div><section class="sheet" id="where" data-sec="Where systems are attacked"><div class="sh"><h2>Where systems are attacked</h2><span class="src">Slides 3–5</span><button class="bm" data-bm="where" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Computers are used everywhere: education, government, science, publishing, industry, finance, health care, travel and private communication (email, social media, messengers). Every place between the user and the database has its own dangers:</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 640 182" style="--w:640px" role="img" aria-label="Threats: Client (user): unauthorized access, errors. Communication lines: tapping, sniffing, message alteration, theft and fraud, radiation. Corporate servers: hacking, viruses and worms, theft and fraud, vandalism, denial of service. Corporate systems: theft of data, copying data, alteration of data, hardware failure, software failure"><rect x="12" y="8" width="116" height="48" rx="6" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="70" y="29" class="b">Client</text><text x="70" y="45" class="sm">(user)</text><path class="ln" d="M153 32L130 32"/><path class="ah" d="M130 32L139 36.5L139 27.5Z"/><path class="ln" d="M153 32L176 32"/><path class="ah" d="M176 32L167 27.5L167 36.5Z"/><circle cx="14" cy="79" r="2.5" style="fill:var(--bad)"/><text x="22" y="84" class="sm" text-anchor="start" style="fill:var(--fg)">unauthorized access</text><circle cx="14" cy="100" r="2.5" style="fill:var(--bad)"/><text x="22" y="105" class="sm" text-anchor="start" style="fill:var(--fg)">errors</text><rect x="178" y="8" width="116" height="48" rx="6" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="236" y="29" class="b">Communication</text><text x="236" y="45" class="b">lines</text><path class="ln" d="M319 32L296 32"/><path class="ah" d="M296 32L305 36.5L305 27.5Z"/><path class="ln" d="M319 32L342 32"/><path class="ah" d="M342 32L333 27.5L333 36.5Z"/><circle cx="180" cy="79" r="2.5" style="fill:var(--bad)"/><text x="188" y="84" class="sm" text-anchor="start" style="fill:var(--fg)">tapping</text><circle cx="180" cy="100" r="2.5" style="fill:var(--bad)"/><text x="188" y="105" class="sm" text-anchor="start" style="fill:var(--fg)">sniffing</text><circle cx="180" cy="121" r="2.5" style="fill:var(--bad)"/><text x="188" y="126" class="sm" text-anchor="start" style="fill:var(--fg)">message alteration</text><circle cx="180" cy="142" r="2.5" style="fill:var(--bad)"/><text x="188" y="147" class="sm" text-anchor="start" style="fill:var(--fg)">theft and fraud</text><circle cx="180" cy="163" r="2.5" style="fill:var(--bad)"/><text x="188" y="168" class="sm" text-anchor="start" style="fill:var(--fg)">radiation</text><rect x="344" y="8" width="116" height="48" rx="6" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="402" y="29" class="b">Corporate</text><text x="402" y="45" class="b">servers</text><path class="ln" d="M485 32L462 32"/><path class="ah" d="M462 32L471 36.5L471 27.5Z"/><path class="ln" d="M485 32L508 32"/><path class="ah" d="M508 32L499 27.5L499 36.5Z"/><circle cx="346" cy="79" r="2.5" style="fill:var(--bad)"/><text x="354" y="84" class="sm" text-anchor="start" style="fill:var(--fg)">hacking</text><circle cx="346" cy="100" r="2.5" style="fill:var(--bad)"/><text x="354" y="105" class="sm" text-anchor="start" style="fill:var(--fg)">viruses and worms</text><circle cx="346" cy="121" r="2.5" style="fill:var(--bad)"/><text x="354" y="126" class="sm" text-anchor="start" style="fill:var(--fg)">theft and fraud</text><circle cx="346" cy="142" r="2.5" style="fill:var(--bad)"/><text x="354" y="147" class="sm" text-anchor="start" style="fill:var(--fg)">vandalism</text><circle cx="346" cy="163" r="2.5" style="fill:var(--bad)"/><text x="354" y="168" class="sm" text-anchor="start" style="fill:var(--fg)">denial of service</text><rect x="510" y="8" width="116" height="48" rx="6" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="568" y="29" class="b">Corporate</text><text x="568" y="45" class="b">systems</text><circle cx="512" cy="79" r="2.5" style="fill:var(--bad)"/><text x="520" y="84" class="sm" text-anchor="start" style="fill:var(--fg)">theft of data</text><circle cx="512" cy="100" r="2.5" style="fill:var(--bad)"/><text x="520" y="105" class="sm" text-anchor="start" style="fill:var(--fg)">copying data</text><circle cx="512" cy="121" r="2.5" style="fill:var(--bad)"/><text x="520" y="126" class="sm" text-anchor="start" style="fill:var(--fg)">alteration of data</text><circle cx="512" cy="142" r="2.5" style="fill:var(--bad)"/><text x="520" y="147" class="sm" text-anchor="start" style="fill:var(--fg)">hardware failure</text><circle cx="512" cy="163" r="2.5" style="fill:var(--bad)"/><text x="520" y="168" class="sm" text-anchor="start" style="fill:var(--fg)">software failure</text></svg></div></figure>
+<p><strong>What do we want to protect?</strong> Every impact question can be answered with three words (the <strong>CIA triad</strong>):</p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Means</th>
+<th>Broken when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l=""><strong>Confidentiality</strong></td>
+<td data-l="Means">only allowed people can see the data</td>
+<td data-l="Broken when">a password or card number is stolen</td>
+</tr>
+<tr>
+<td data-l=""><strong>Integrity</strong></td>
+<td data-l="Means">the data is correct and unchanged</td>
+<td data-l="Broken when">someone changes marks or amounts</td>
+</tr>
+<tr>
+<td data-l=""><strong>Availability</strong></td>
+<td data-l="Means">the system works when it is needed</td>
+<td data-l="Broken when">the server is down</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="malware" data-sec="Malware"><div class="sh"><h2>Malware</h2><span class="src">Slides 6–7</span><button class="bm" data-bm="malware" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Malware</strong> = malicious software.</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Virus</strong></td>
+<td>attaches itself to other programs or files and runs with them</td>
+</tr>
+<tr>
+<td><strong>Worm</strong></td>
+<td>independent program, copies itself from computer to computer over a network</td>
+</tr>
+<tr>
+<td><strong>Trojan horse</strong></td>
+<td>looks legitimate, but takes control, steals or damages</td>
+</tr>
+<tr>
+<td><strong>SQL injection</strong></td>
+<td>sends rogue database commands through an unprotected web form</td>
+</tr>
+<tr>
+<td><strong>Spyware</strong></td>
+<td>installs itself secretly, watches your surfing and shows advertising</td>
+</tr>
+<tr>
+<td><strong>Key logger</strong></td>
+<td>records every key you press to steal passwords and serial numbers</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Virus or worm?</p>
+<p>A <strong>virus</strong> needs a host file and someone who opens it. A <strong>worm</strong> spreads alone.</p>
+</div>
+</section>
+<section class="sheet" id="crimes" data-sec="Computer crimes"><div class="sh"><h2>Computer crimes</h2><span class="src">Slides 8–12</span><button class="bm" data-bm="crimes" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Crime</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Spoofing</strong></td>
+<td>pretends to be someone else with a fake email address, or redirects a link to a fake site</td>
+</tr>
+<tr>
+<td><strong>Sniffer</strong></td>
+<td>a program that watches information travelling over a network</td>
+</tr>
+<tr>
+<td><strong>DoS</strong> (denial of service)</td>
+<td>floods a server with thousands of false requests until it crashes</td>
+</tr>
+<tr>
+<td><strong>DDoS</strong> (distributed DoS)</td>
+<td>the same, launched from <strong>many</strong> computers</td>
+</tr>
+<tr>
+<td><strong>Identity theft</strong></td>
+<td>steals personal information (ID, licence, card number) to act as someone else</td>
+</tr>
+<tr>
+<td><strong>Phishing</strong></td>
+<td>fake websites or emails that look like real businesses and ask for confidential data</td>
+</tr>
+<tr>
+<td><strong>Evil twin</strong></td>
+<td>a fake Wi-Fi network that pretends to be trustworthy</td>
+</tr>
+<tr>
+<td><strong>Pharming</strong></td>
+<td>sends users to a fake page even when they type the <strong>correct</strong> address</td>
+</tr>
+<tr>
+<td><strong>Click fraud</strong></td>
+<td>clicks on an online ad without any interest in buying</td>
+</tr>
+</tbody></table></div>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 280 176" style="--w:280px" role="img" aria-label="A denial of service attack from one computer"><text x="140" y="14" class="b">DoS: one computer</text><rect x="16" y="68" width="46" height="30" rx="4" style="fill:var(--bad-s);stroke:var(--fg);stroke-width:1.5"/><path class="ln" d="M10 104H68" style="stroke-width:3"/><path class="ln" d="M76 84L196 84"/><path class="ah" d="M196 84L187 79.5L187 88.5Z"/><path class="ln" d="M76 76L196 78"/><path class="ah" d="M196 78L187.1 73.4L186.9 82.3Z"/><path class="ln" d="M76 92L196 90"/><path class="ah" d="M196 90L186.9 85.7L187.1 94.6Z"/><rect x="204" y="62" width="62" height="44" rx="5" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="235" y="89" class="b">Server</text></svg><svg text-anchor="middle" class="d " viewBox="0 0 280 176" style="--w:280px" role="img" aria-label="A distributed denial of service attack from many computers"><text x="140" y="14" class="b">DDoS: many computers</text><rect x="16" y="28" width="46" height="30" rx="4" style="fill:var(--bad-s);stroke:var(--fg);stroke-width:1.5"/><path class="ln" d="M10 64H68" style="stroke-width:3"/><path class="ln" d="M76 42L196 73"/><path class="ah" d="M196 73L188.4 66.4L186.2 75.1Z"/><rect x="16" y="78" width="46" height="30" rx="4" style="fill:var(--bad-s);stroke:var(--fg);stroke-width:1.5"/><path class="ln" d="M10 114H68" style="stroke-width:3"/><path class="ln" d="M76 92L196 82"/><path class="ah" d="M196 82L186.7 78.3L187.4 87.2Z"/><rect x="16" y="128" width="46" height="30" rx="4" style="fill:var(--bad-s);stroke:var(--fg);stroke-width:1.5"/><path class="ln" d="M10 164H68" style="stroke-width:3"/><path class="ln" d="M76 142L196 91"/><path class="ah" d="M196 91L186 90.4L189.5 98.7Z"/><rect x="204" y="62" width="62" height="44" rx="5" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="235" y="89" class="b">Server</text></svg></div><figcaption>A DoS uses one connection. A DDoS uses many sources, so blocking one address does not help.</figcaption></figure>
+<div class="sim" data-sim="dos" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="sim" data-sim="attack" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+</section>
+<section class="sheet" id="phishing" data-sec="How phishing works"><div class="sh"><h2>How phishing works</h2><span class="src long">Asked in Spring 26 and Fall 26</span><button class="bm" data-bm="phishing" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 624 60" style="--w:624px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M136 27H162"/><path class="ah" d="M162 27L153 31L153 23Z"/><path class="ln" d="M286 27H312"/><path class="ah" d="M312 27L303 31L303 23Z"/><path class="ln" d="M448 27H474"/><path class="ah" d="M474 27L465 31L465 23Z"/><rect x="0" y="2" width="136" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="68" y="23.5" class="b">1 Fake message</text><text x="68" y="40.5" class="sm">“avoid a late fine”</text><rect x="162" y="2" width="124" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="224" y="23.5" class="b">2 Click</text><text x="224" y="40.5" class="sm">on the link</text><rect x="312" y="2" width="136" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="380" y="23.5" class="b">3 Fake site</text><text x="380" y="40.5" class="sm">looks real</text><rect x="474" y="2" width="146" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="547" y="23.5" class="b">4 Data stolen</text><text x="547" y="40.5" class="sm">password, card</text></g></svg></div></figure>
+<p><strong>How to notice it:</strong> the sender’s address is slightly wrong, the text creates fear or hurry, the link does not match the real site, and it asks for a password or card number. A real company never does that.</p>
+</section>
+<section class="sheet" id="proof" data-sec="Proof of computer crime"><div class="sh"><h2>Proof of computer crime</h2><span class="src">Slide 13</span><button class="bm" data-bm="proof" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li><strong>Electronic evidence:</strong> data on computers, emails, instant messages, online transactions. Good control of data saves time and money when a court asks for it.</li>
+<li><strong>Computer forensics:</strong> the scientific collection, examination, authentication, preservation and analysis of data from storage media, so that a court can accept it. It also recovers <strong>hidden and ambient</strong> data (deleted files, traces).</li>
+</ul>
+</section>
+<section class="sheet" id="cyber" data-sec="Cyber crime"><div class="sh"><h2>Cyber crime</h2><span class="src">Slides 14–16</span><button class="bm" data-bm="cyber" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Cyber crime</strong> is a crime that involves a computer device and the Internet. It can be directed against a person, a group, a company or a government, and it can harm reputation, property, body or mind.</p>
+<p>Kinds named on the slide: offences against computer data and systems, misuse of devices, computer-related forgery and fraud, child abuse material, and copyright offences.</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>What hackers want</th>
+<th>What they do with it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Financial data</td>
+<td>theft, change or sale, blackmail</td>
+</tr>
+<tr>
+<td>Intellectual property</td>
+<td>theft, sale, personal gain</td>
+</tr>
+<tr>
+<td>Personal data</td>
+<td>change, sale</td>
+</tr>
+<tr>
+<td>Access to systems</td>
+<td>sabotage, back doors, exploitation</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="security" data-sec="Information security"><div class="sh"><h2>Information security</h2><span class="src">Slides 17–19</span><button class="bm" data-bm="security" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Security</strong> = the policies, procedures and technical measures used to prevent unauthorized access, alteration, theft or physical damage to information systems.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Physical security</th>
+<th>Network security</th>
+<th>Data security</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Physical security">locks, guards, cameras, fire protection</td>
+<td data-l="Network security">access control, antivirus, application security, data loss prevention, email security, mobile device security, security information and event management (SIEM)</td>
+<td data-l="Data security">protects data from accidental or intentional modification, destruction or disclosure, by physical, administrative and logical controls</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="tools" data-sec="Tools"><div class="sh"><h2>Tools</h2><span class="src">Slides 20–24</span><button class="bm" data-bm="tools" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Tool</th>
+<th>How it works</th>
+<th>Stops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Tool"><strong>Firewall</strong></td>
+<td data-l="How it works">hardware and software between the private network and the Internet. Uses packet filtering, NAT and application proxy filtering</td>
+<td data-l="Stops">unauthorized access, simple DoS</td>
+</tr>
+<tr>
+<td data-l="Tool"><strong>Intrusion detection system</strong></td>
+<td data-l="How it works">watches the hot spots of the network and examines events as they happen</td>
+<td data-l="Stops">attacks in progress</td>
+</tr>
+<tr>
+<td data-l="Tool"><strong>Antivirus, antispyware</strong></td>
+<td data-l="How it works">checks for malware and removes it. Must be updated all the time</td>
+<td data-l="Stops">viruses, worms, spyware, key loggers</td>
+</tr>
+<tr>
+<td data-l="Tool"><strong>Wireless security</strong></td>
+<td data-l="How it works">continually changing keys, authentication with a central server</td>
+<td data-l="Stops">evil twins, sniffers</td>
+</tr>
+<tr>
+<td data-l="Tool"><strong>Encryption</strong></td>
+<td data-l="How it works">turns text into cipher text that others cannot read</td>
+<td data-l="Stops">sniffers, stolen files</td>
+</tr>
+<tr>
+<td data-l="Tool"><strong>Digital certificate</strong></td>
+<td data-l="How it works">proves the identity of a website or user with a trusted third party</td>
+<td data-l="Stops">phishing, spoofing</td>
+</tr>
+</tbody></table>
+<p><strong>Encryption with a public key</strong></p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 624 60" style="--w:624px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M74 27H100"/><path class="ah" d="M100 27L91 31L91 23Z"/><path class="ln" d="M230 27H256"/><path class="ah" d="M256 27L247 31L247 23Z"/><path class="ln" d="M366 27H392"/><path class="ah" d="M392 27L383 31L383 23Z"/><path class="ln" d="M522 27H546"/><path class="ah" d="M546 27L537 31L537 23Z"/><rect x="0" y="6" width="74" height="42" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="37" y="32" class="b">Sender</text><rect x="100" y="2" width="130" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="165" y="23.5" class="b">Encrypt with the</text><text x="165" y="40.5" class="sm">public key</text><rect x="256" y="2" width="110" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="311" y="23.5" class="b">Scrambled</text><text x="311" y="40.5" class="sm">message</text><rect x="392" y="2" width="130" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="457" y="23.5" class="b">Decrypt with the</text><text x="457" y="40.5" class="sm">private key</text><rect x="546" y="6" width="74" height="42" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="583" y="32" class="b">Recipient</text></g></svg></div></figure>
+<p>Everybody may know the public key. Only the recipient has the private key.</p>
+<p><strong>Digital certificate:</strong> a <strong>certification authority (CA)</strong> checks the user’s identity, stores it on the CA server and creates an encrypted certificate with the owner’s ID and a copy of the owner’s public key. The lock sign in the browser means that the site has one.</p>
+</section>
+<section class="sheet" id="answers" data-sec="Attack and defence"><div class="sh"><h2>Attack and defence</h2><span class="src">For the exam</span><button class="bm" data-bm="answers" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Attack</th>
+<th>Damages</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Attack"><strong>Phishing</strong></td>
+<td data-l="Damages">confidentiality (passwords, cards), then integrity. Trust is lost</td>
+<td data-l="Prevention">user training, email filter, two-factor authentication, digital certificate, a report button, official warnings</td>
+</tr>
+<tr>
+<td data-l="Attack"><strong>DoS / DDoS</strong></td>
+<td data-l="Damages">availability: no login, no orders, lost income</td>
+<td data-l="Prevention">firewall and IPS, rate limiting, load balancer, cloud protection (CDN), extra servers, a plan for emergencies</td>
+</tr>
+<tr>
+<td data-l="Attack"><strong>Spyware, key logger</strong></td>
+<td data-l="Damages">confidentiality, slow devices</td>
+<td data-l="Prevention">antispyware, updates, only official apps, OTP, virtual keyboard</td>
+</tr>
+<tr>
+<td data-l="Attack"><strong>SQL injection</strong></td>
+<td data-l="Damages">all three: data can be read, changed or deleted</td>
+<td data-l="Prevention">check every input, prepared statements, few rights for the database user</td>
+</tr>
+<tr>
+<td data-l="Attack"><strong>Identity theft</strong></td>
+<td data-l="Damages">confidentiality, integrity</td>
+<td data-l="Prevention">OTP, strong passwords, alerts for new devices</td>
+</tr>
+<tr>
+<td data-l="Attack"><strong>Sniffer, evil twin</strong></td>
+<td data-l="Damages">confidentiality</td>
+<td data-l="Prevention">HTTPS everywhere, VPN, WPA3</td>
+</tr>
+</tbody></table>
+<p>Solved questions: <a href="../../../systems-analysis-and-design-cse227/final/solved-spring-26/#1a">phishing</a>, <a href="../../../systems-analysis-and-design-cse227/final/solved-spring-26/#1b">DoS and spyware</a>, <a href="../../../systems-analysis-and-design-cse227/final/solved-fall-26/#3a">two incidents at a school</a>, <a href="../../../systems-analysis-and-design-cse227/final/solved-fall-25/#2c">security strategy for a fitness club</a>.</p>
+<details class="more"><summary>Phishing at TechKart (Summer 25)</summary>
+<blockquote>
+<p>A new online shop is attacked: users type their login data on a fake website. How does phishing compromise user data? Recommend at least two preventive measures.</p>
+</blockquote>
+<p><strong>How the data is lost:</strong> customers get a link to a copy of TechKart. The page looks the same, so they type email and password. The attacker logs in to the real shop, sees address and order history, changes the phone number, and orders with the saved card. If the same password is used for email or a bank, these accounts are lost too.</p>
+<p><strong>Measures</strong></p>
+<ol>
+<li><strong>Two-factor authentication (OTP).</strong> A stolen password alone is not enough.</li>
+<li><strong>Digital certificate and one official address,</strong> shown clearly in every email: “We only use techkart.example”.</li>
+<li><strong>Email protection and take-down.</strong> Filter fake senders, watch for look-alike addresses and have fake sites removed.</li>
+<li><strong>Teach the customers</strong> with short warnings in the app and a “report phishing” button.</li>
+</ol>
+</details>
+</section>
+<section class="sheet" id="rights" data-sec="Ethics and property rights"><div class="sh"><h2>Ethics and property rights</h2><span class="src">Slides 25–26</span><button class="bm" data-bm="rights" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Ethics</strong> = the principles of right and wrong that people use to choose how to behave. Professional associations (for example ACM) publish <strong>codes of conduct</strong> for their members.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Right</th>
+<th>Protects</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Right"><strong>Trade secret</strong></td>
+<td data-l="Protects">work that belongs to a business and is not public</td>
+<td data-l="How long">as long as it stays secret</td>
+</tr>
+<tr>
+<td data-l="Right"><strong>Copyright</strong></td>
+<td data-l="Protects">a work against copying</td>
+<td data-l="How long">life of the author + 70 years</td>
+</tr>
+<tr>
+<td data-l="Right"><strong>Patent</strong></td>
+<td data-l="Protects">an exclusive right to the idea of an invention</td>
+<td data-l="How long">20 years</td>
+</tr>
+</tbody></table>
+<div class="box">
+<p>These periods are the ones on the slide (US law). In Bangladesh copyright lasts for the life of the author plus 60 years.</p>
+</div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Impact-এর প্রশ্নে CIA দিয়ে ভাবো: <strong>C</strong> তথ্য কি অন্যের হাতে গেল? <strong>I</strong> তথ্য কি বদলে গেল? <strong>A</strong> system কি চলছে?</p>
+<p>Phishing = <strong>C</strong> নষ্ট (password চুরি)। DDoS = <strong>A</strong> নষ্ট (server বন্ধ)। প্রথমটায় মানুষকে ধোঁকা দেওয়া হয়, দ্বিতীয়টায় server-কে চাপে ফেলা হয়।</p>
+<p>প্রতিটা ব্যবস্থার পাশে এক লাইনে লেখো <strong>কীভাবে</strong> কাজ করে। শুধু “firewall দিতে হবে” লিখলে পুরো নম্বর আসে না।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-sadf.js?v=mybksvq3" defer></script>
+</body></html>

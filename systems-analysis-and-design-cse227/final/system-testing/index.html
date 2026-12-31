@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>System testing · CSE227 · L2T3</title>
+<meta name="description" content="Error, fault and failure, testing levels and process, types of system tests, test case design, white, black and grey box, quality factors">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/system-testing/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/system-testing/"><meta property="og:title" content="System testing · CSE227 · L2T3"><meta property="og:description" content="Error, fault and failure, testing levels and process, types of system tests, test case design, white, black and grey box, quality factors"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="final" data-s="system-testing">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#words">Error, fault, failure</a><a href="#what">What is system testing?</a><a href="#process">The process</a><a href="#types">Types of system tests</a><a href="#rules">Rules</a><a href="#cases">Test case design</a><a href="#manual">Manual testing</a><a href="#boxes">White, black and grey box</a><a href="#sqa">Quality assurance</a><a href="#quiz">Quiz questions</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 6</p><h1>System testing</h1><p class="lead">Testing means trying to break your own system before the customer does.</p><div class="acts"><button class="chip" data-pin="cse227/final/system-testing" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#words">Error, fault, failure</a></li><li><a href="#what">What is system testing?</a></li><li><a href="#process">The process</a></li><li><a href="#types">Types of system tests</a></li><li><a href="#rules">Rules</a></li><li><a href="#cases">Test case design</a></li><li><a href="#manual">Manual testing</a></li><li><a href="#boxes">White, black and grey box</a></li><li><a href="#sqa">Quality assurance</a></li><li><a href="#quiz">Quiz questions</a></li></ul></details></div><section class="sheet" id="words" data-sec="Error, fault, failure"><div class="sh"><h2>Error, fault, failure</h2><span class="src">Slide 3</span><button class="bm" data-bm="words" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Word"><strong>Error</strong></td>
+<td data-l="Meaning">a mistake made by a person of the development team, in any phase</td>
+<td data-l="Example">the programmer writes <code>&gt;</code> instead of <code>&gt;=</code></td>
+</tr>
+<tr>
+<td data-l="Word"><strong>Fault / bug</strong></td>
+<td data-l="Meaning">the wrong condition inside the system that can cause a failure</td>
+<td data-l="Example">the wrong comparison in the program</td>
+</tr>
+<tr>
+<td data-l="Word"><strong>Failure</strong></td>
+<td data-l="Meaning">the system cannot do what its specification says</td>
+<td data-l="Example">a fee paid exactly on the 10th gets a late fine</td>
+</tr>
+</tbody></table>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 484 56" style="--w:484px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M124 26H178"/><path class="ah" d="M178 26L169 30L169 22Z"/><text class="sm hb" x="151" y="19">causes</text><path class="ln" d="M302 26H356"/><path class="ah" d="M356 26L347 30L347 22Z"/><text class="sm hb" x="329" y="19">causes</text><rect x="0" y="2" width="124" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="62" y="22.5" class="b">Error</text><text x="62" y="39.5" class="sm">by a person</text><rect x="178" y="2" width="124" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="240" y="22.5" class="b">Fault or bug</text><text x="240" y="39.5" class="sm">in the program</text><rect x="356" y="2" width="124" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="418" y="22.5" class="b">Failure</text><text x="418" y="39.5" class="sm">seen by the user</text></g></svg></div></figure>
+</section>
+<section class="sheet" id="what" data-sec="What is system testing?"><div class="sh"><h2>What is system testing?</h2><span class="src">Slides 4–5</span><button class="bm" data-bm="what" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Testing</strong> checks the functionality and correctness of software against the user’s requirements, to improve its quality and reliability. It is expensive, takes time and must be planned.</p>
+<p><strong>System testing</strong> is the level where the <strong>complete and integrated</strong> software is tested.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 624 64" style="--w:624px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M114 29H144"/><path class="ah" d="M144 29L135 33L135 25Z"/><path class="ln" d="M286 29H316"/><path class="ah" d="M316 29L307 33L307 25Z"/><path class="ln" d="M442 29H472"/><path class="ah" d="M472 29L463 33L463 25Z"/><rect x="0" y="4" width="114" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="57" y="25.5" class="b">Unit testing</text><text x="57" y="42.5" class="sm">one part</text><rect x="144" y="4" width="142" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="215" y="25.5" class="b">Integration testing</text><text x="215" y="42.5" class="sm">parts together</text><rect x="316" y="4" width="126" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="379" y="25.5" class="b">System testing</text><text x="379" y="42.5" class="sm">the whole system</text><rect x="472" y="4" width="148" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="546" y="25.5" class="b">Acceptance testing</text><text x="546" y="42.5" class="sm">by the customer</text></g></svg></div></figure>
+</section>
+<section class="sheet" id="process" data-sec="The process"><div class="sh"><h2>The process</h2><span class="src">Slides 6–7</span><button class="bm" data-bm="process" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 624 154" style="--w:624px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M134 25H162"/><path class="ah" d="M162 25L153 29L153 21Z"/><path class="ln" d="M296 25H324"/><path class="ah" d="M324 25L315 29L315 21Z"/><path class="ln" d="M458 25H486"/><path class="ah" d="M486 25L477 29L477 21Z"/><path class="ln" d="M553 50V96"/><path class="ah" d="M553 96L549 87L557 87Z"/><path class="ln" d="M486 121H458"/><path class="ah" d="M458 121L467 117L467 125Z"/><path class="ln" d="M324 121H296"/><path class="ah" d="M296 121L305 117L305 125Z"/><path class="ln" d="M162 121H134"/><path class="ah" d="M134 121L143 117L143 125Z"/><rect x="0" y="0" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="67" y="21.5" class="b">1 Set up the</text><text x="67" y="38.5" class="sm">test environment</text><rect x="162" y="0" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="229" y="21.5" class="b">2 Create</text><text x="229" y="38.5" class="sm">test cases</text><rect x="324" y="0" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="391" y="21.5" class="b">3 Create</text><text x="391" y="38.5" class="sm">test data</text><rect x="486" y="0" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="553" y="21.5" class="b">4 Execute</text><text x="553" y="38.5" class="sm">test cases</text><rect x="486" y="96" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="553" y="117.5" class="b">5 Report</text><text x="553" y="134.5" class="sm">defects</text><rect x="324" y="96" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="391" y="117.5" class="b">6 Regression</text><text x="391" y="134.5" class="sm">testing</text><rect x="162" y="96" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="229" y="117.5" class="b">7 Log and fix</text><text x="229" y="134.5" class="sm">defects</text><rect x="0" y="96" width="134" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="67" y="126" class="b">8 Retest</text></g></svg></div><figcaption>If the test is not successful, it is done again (retest)</figcaption></figure>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Test environment</td>
+<td>a safe copy of the system, close to the real one</td>
+</tr>
+<tr>
+<td>Test cases</td>
+<td>what to test and what should happen</td>
+</tr>
+<tr>
+<td>Test data</td>
+<td>the values to type</td>
+</tr>
+<tr>
+<td>Execute</td>
+<td>run the cases, write down the actual result</td>
+</tr>
+<tr>
+<td>Defect reporting</td>
+<td>every difference is a defect</td>
+</tr>
+<tr>
+<td>Regression testing</td>
+<td>check that nothing else was broken</td>
+</tr>
+<tr>
+<td>Log defects</td>
+<td>record and fix them</td>
+</tr>
+<tr>
+<td>Retest</td>
+<td>run the failed cases again</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="types" data-sec="Types of system tests"><div class="sh"><h2>Types of system tests</h2><span class="src">Slides 8–10</span><button class="bm" data-bm="types" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Test</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Basic</strong></td>
+<td>Can it be installed, configured and started?</td>
+</tr>
+<tr>
+<td><strong>Functionality</strong></td>
+<td>Does every required function work?</td>
+</tr>
+<tr>
+<td><strong>Robustness</strong></td>
+<td>Does it recover from wrong input and other failures?</td>
+</tr>
+<tr>
+<td><strong>Inter-operability</strong></td>
+<td>Does it work with products of other companies?</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>How fast is it? (response time, throughput)</td>
+</tr>
+<tr>
+<td><strong>Scalability</strong></td>
+<td>How far can users, places and resources grow?</td>
+</tr>
+<tr>
+<td><strong>Stress</strong></td>
+<td>Where is its limit, and how does it fail there?</td>
+</tr>
+<tr>
+<td><strong>Load and stability</strong></td>
+<td>Does it stay stable for a long time under <strong>full</strong> load?</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>How long does it work without a failure?</td>
+</tr>
+<tr>
+<td><strong>Regression</strong></td>
+<td>Do old functions still work after a change?</td>
+</tr>
+<tr>
+<td><strong>Documentation</strong></td>
+<td>Are the user guides correct and usable?</td>
+</tr>
+<tr>
+<td><strong>Regulatory</strong></td>
+<td>Does it follow laws and standards? (only named on the slide)</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Performance, load or stress?</p>
+<p><strong>Performance:</strong> how fast? <strong>Load:</strong> normal full traffic for a long time. <strong>Stress:</strong> more traffic than it was built for, until it breaks.</p>
+</div>
+<div class="sim" data-sim="testtype" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+</section>
+<section class="sheet" id="rules" data-sec="Rules"><div class="sh"><h2>Rules</h2><span class="src">Slide 11</span><button class="bm" data-bm="rules" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li>Test against the <strong>requirements of the user</strong>. Understand the business logic first.</li>
+<li>Write the test plan as early as possible.</li>
+<li>Let a <strong>third party</strong> test, not the programmer.</li>
+<li>Freeze the software while it is tested (the slide says “static software”).</li>
+<li>Test <strong>valid and invalid</strong> input.</li>
+<li>Review the tests to reduce the cost.</li>
+<li>Use both static testing (reading) and dynamic testing (running).</li>
+<li>Write down test cases and results.</li>
+</ul>
+</section>
+<section class="sheet" id="cases" data-sec="Test case design"><div class="sh"><h2>Test case design</h2><span class="src">Slides 12–14</span><button class="bm" data-bm="cases" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A test case says what to type, what should happen and what really happened.</p>
+<p><strong>Slide example:</strong> is an integer <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> in the range [1, 100] a prime number?</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Input <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></th>
+<th>Expected output</th>
+<th>Actual output</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>100</td>
+<td>not a prime number</td>
+<td>not a prime number</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>prime number</td>
+<td>prime number</td>
+<td>Pass</td>
+</tr>
+</tbody></table></div>
+<p>Better: also test 1 (not prime, lower edge), 97 (prime near the upper edge), <strong>0</strong> and <strong>101</strong> (outside the range) and “abc” (not a number).</p>
+<div class="box"><p class="t">Slide correction</p>
+<p>Slide 12 prints the range as “91,100]”. It is <strong>[1, 100]</strong>, because test 2 uses the input 2.</p>
+</div>
+<p><strong>Four kinds of cases</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Kind</th>
+<th>Idea</th>
+<th>Example: password of at least 8 characters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Kind"><strong>Valid</strong> (positive)</td>
+<td data-l="Idea">normal, correct data</td>
+<td data-l="Example: password of at least 8 characters">Rafi@2026</td>
+</tr>
+<tr>
+<td data-l="Kind"><strong>Invalid</strong> (negative)</td>
+<td data-l="Idea">wrong data, must be refused</td>
+<td data-l="Example: password of at least 8 characters">rafi2026 (no capital, no symbol)</td>
+</tr>
+<tr>
+<td data-l="Kind"><strong>Boundary</strong></td>
+<td data-l="Idea">values at the edge</td>
+<td data-l="Example: password of at least 8 characters">exactly 7, 8 and 9 characters</td>
+</tr>
+<tr>
+<td data-l="Kind"><strong>Exception</strong></td>
+<td data-l="Idea">something goes wrong outside</td>
+<td data-l="Example: password of at least 8 characters">the payment gateway does not answer</td>
+</tr>
+</tbody></table>
+<p>Most bugs sit at the edges. Try your own range:</p>
+<div class="sim" data-sim="bva" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<p><strong>Table for the exam</strong></p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Column</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Test ID</td>
+<td>TC‑01, TC‑02 …</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>what is tested, in a few words</td>
+</tr>
+<tr>
+<td>Test data</td>
+<td>the exact values</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>what the system should do</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>what it did</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Pass or Fail</td>
+</tr>
+</tbody></table></div>
+<p>The slide’s template also has priority, module name, tester, date, pre-condition (“user has a valid account”) and post-condition (“the login is saved”).</p>
+</section>
+<section class="sheet" id="manual" data-sec="Manual testing"><div class="sh"><h2>Manual testing</h2><span class="src">Slide 13</span><button class="bm" data-bm="manual" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 624 144" style="--w:624px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M150 23H235"/><path class="ah" d="M235 23L226 27L226 19Z"/><path class="ln" d="M385 23H470"/><path class="ah" d="M470 23L461 27L461 19Z"/><path class="ln" d="M545 46V90"/><path class="ah" d="M545 90L541 81L549 81Z"/><path class="ln" d="M470 113H385"/><path class="ah" d="M385 113L394 109L394 117Z"/><path class="ln" d="M235 113H150"/><path class="ah" d="M150 113L159 109L159 117Z"/><path class="ln" d="M75 90V46"/><path class="ah" d="M75 46L79 55L71 55Z"/><rect x="0" y="0" width="150" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="75" y="19.5" class="b">1 Requirement</text><text x="75" y="36.5" class="sm">analysis</text><rect x="235" y="0" width="150" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="310" y="19.5" class="b">2 Test plan</text><text x="310" y="36.5" class="sm">creation</text><rect x="470" y="0" width="150" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="545" y="19.5" class="b">3 Test case</text><text x="545" y="36.5" class="sm">creation</text><rect x="470" y="90" width="150" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="545" y="109.5" class="b">4 Test case</text><text x="545" y="126.5" class="sm">execution</text><rect x="235" y="90" width="150" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="310" y="109.5" class="b">5 Defect</text><text x="310" y="126.5" class="sm">logging</text><rect x="0" y="90" width="150" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="75" y="109.5" class="b">6 Defect fix and</text><text x="75" y="126.5" class="sm">re-verification</text></g></svg></div><figcaption>The six steps of manual testing</figcaption></figure>
+</section>
+<section class="sheet" id="boxes" data-sec="White, black and grey box"><div class="sh"><h2>White, black and grey box</h2><span class="src">Slides 15–18</span><button class="bm" data-bm="boxes" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>White box</th>
+<th>Black box</th>
+<th>Grey box</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Also called</td>
+<td data-l="White box">clear box, glass box, structural</td>
+<td data-l="Black box">behavioural</td>
+<td data-l="Grey box">–</td>
+</tr>
+<tr>
+<td data-l="">Looks at</td>
+<td data-l="White box">the inside: code and structure</td>
+<td data-l="Black box">only input and output</td>
+<td data-l="Grey box">input and output, with <strong>partial</strong> knowledge of the inside</td>
+</tr>
+<tr>
+<td data-l="">Who</td>
+<td data-l="White box">programmers</td>
+<td data-l="Black box">testers, users</td>
+<td data-l="Grey box">testers who know the design</td>
+</tr>
+<tr>
+<td data-l="">Example</td>
+<td data-l="White box">run every branch of an <code>if</code></td>
+<td data-l="Black box">log in with a wrong password</td>
+<td data-l="Grey box">check the page and also the row in the database</td>
+</tr>
+</tbody></table>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>black box</mtext><mo>+</mo><mtext>white box</mtext><mo>=</mo><mtext>grey box</mtext></mrow><annotation encoding="application/x-tex">\text{black box}+\text{white box}=\text{grey box}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">black box</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">white box</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">grey box</span></span></span></span></span></span>
+</section>
+<section class="sheet" id="sqa" data-sec="Quality assurance"><div class="sh"><h2>Quality assurance</h2><span class="src">Slides 19–20</span><button class="bm" data-bm="sqa" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Objectives of SQA</strong></p>
+<ol>
+<li>Watch the development process and the final software.</li>
+<li>Make sure the standards and procedures of the management are followed.</li>
+<li>Tell groups and people about SQA activities and results.</li>
+<li>Bring problems that the team cannot solve to the upper management.</li>
+<li>Find and fix deficiencies in the product, the process or the standards.</li>
+</ol>
+<p><strong>Seven factors of system quality</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Factor</th>
+<th>Means</th>
+<th>How it helps a banking app</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Factor"><strong>Correctness</strong></td>
+<td data-l="Means">does what was specified</td>
+<td data-l="How it helps a banking app">the balance is always right</td>
+</tr>
+<tr>
+<td data-l="Factor"><strong>Reliability</strong></td>
+<td data-l="Means">works for a long time without failure</td>
+<td data-l="How it helps a banking app">no transaction is lost</td>
+</tr>
+<tr>
+<td data-l="Factor"><strong>Efficiency</strong></td>
+<td data-l="Means">uses little time and memory</td>
+<td data-l="How it helps a banking app">fast even on payday</td>
+</tr>
+<tr>
+<td data-l="Factor"><strong>Usability</strong></td>
+<td data-l="Means">easy to learn and use</td>
+<td data-l="How it helps a banking app">fewer mistakes by customers</td>
+</tr>
+<tr>
+<td data-l="Factor"><strong>Maintainability</strong></td>
+<td data-l="Means">easy to repair and change</td>
+<td data-l="How it helps a banking app">security holes are closed quickly</td>
+</tr>
+<tr>
+<td data-l="Factor"><strong>Testability</strong></td>
+<td data-l="Means">easy to test</td>
+<td data-l="How it helps a banking app">login and payment can be checked again after every change</td>
+</tr>
+<tr>
+<td data-l="Factor"><strong>Portability</strong></td>
+<td data-l="Means">runs on other systems</td>
+<td data-l="How it helps a banking app">Android and iPhone</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="quiz" data-sec="Quiz questions"><div class="sh"><h2>Quiz questions</h2><span class="src">Quiz 2 and 3</span><button class="bm" data-bm="quiz" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<details class="more"><summary>Quiz 2(a): five test cases for a course registration system</summary>
+<table class="stk">
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Scenario and test data</th>
+<th>Expected output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Test ID">TC‑01</td>
+<td data-l="Scenario and test data">Log in with ID 261-15-101 and the correct password</td>
+<td data-l="Expected output">The dashboard opens</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑02</td>
+<td data-l="Scenario and test data">Log in with the correct ID and a wrong password</td>
+<td data-l="Expected output">“ID or password is wrong”, no login</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑03</td>
+<td data-l="Scenario and test data">Open “Available courses”</td>
+<td data-l="Expected output">List of courses with section, time and free seats</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑04</td>
+<td data-l="Scenario and test data">Register for CSE227, section A (3 seats free)</td>
+<td data-l="Expected output">“Registered”, free seats become 2</td>
+</tr>
+<tr>
+<td data-l="Test ID">TC‑05</td>
+<td data-l="Scenario and test data">Register for a section with 0 free seats</td>
+<td data-l="Expected output">“Section is full”, nothing is saved</td>
+</tr>
+</tbody></table>
+<p>Two more good ones: register for two courses at the same time of day (“time clash”), and check the status page after registration (“CSE227: registered”).</p>
+</details>
+<details class="more"><summary>Quiz 3 Question 2: five problems of an online exam system</summary>
+<p><strong>a) Which test finds which problem?</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Test type</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Problem">1. Crash with 5,000 logins at once</td>
+<td data-l="Test type"><strong>Stress test</strong> (and load)</td>
+<td data-l="Why">it pushes the system to its limit</td>
+</tr>
+<tr>
+<td data-l="Problem">2. Works on Chrome, fails on Firefox and Safari</td>
+<td data-l="Test type"><strong>Inter-operability test</strong></td>
+<td data-l="Why">it checks the work with other companies’ products</td>
+</tr>
+<tr>
+<td data-l="Problem">3. Unauthorized users can see results</td>
+<td data-l="Test type"><strong>Functionality test</strong> (security)</td>
+<td data-l="Why">access control is a required function and does not work</td>
+</tr>
+<tr>
+<td data-l="Problem">4. Results take over 15 seconds</td>
+<td data-l="Test type"><strong>Performance test</strong></td>
+<td data-l="Why">it measures the response time</td>
+</tr>
+<tr>
+<td data-l="Problem">5. Answers lost during submission</td>
+<td data-l="Test type"><strong>Reliability</strong> and <strong>robustness test</strong></td>
+<td data-l="Why">the system must not lose data when something fails</td>
+</tr>
+</tbody></table>
+<p><strong>b) Priority</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Problem</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Rank">1</td>
+<td data-l="Problem">5. Answers lost</td>
+<td data-l="Reason">the exam becomes worthless, cannot be repaired later</td>
+</tr>
+<tr>
+<td data-l="Rank">2</td>
+<td data-l="Problem">3. Unauthorized access</td>
+<td data-l="Reason">private data leaks, legal trouble</td>
+</tr>
+<tr>
+<td data-l="Rank">3</td>
+<td data-l="Problem">1. Crash at login</td>
+<td data-l="Reason">nobody can start the exam</td>
+</tr>
+<tr>
+<td data-l="Rank">4</td>
+<td data-l="Problem">4. Slow results</td>
+<td data-l="Reason">annoying, but the data is safe</td>
+</tr>
+<tr>
+<td data-l="Rank">5</td>
+<td data-l="Problem">2. Other browsers</td>
+<td data-l="Reason">students can use Chrome for now</td>
+</tr>
+</tbody></table>
+<p><strong>Process before release:</strong> set up a test environment → write test cases → prepare test data (5,000 test users) → execute → report defects → fix → regression test → retest. Release only when all cases with rank 1 to 3 pass.</p>
+</details>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Test case লেখার সহজ নিয়ম: প্রথমে একটা <strong>ঠিক</strong> data দাও, তারপর একটা একটা করে <strong>ভুল</strong> করো। একসাথে দুইটা ভুল দিও না, তাহলে বোঝা যাবে না কোনটার জন্য error এলো।</p>
+<p><strong>Boundary</strong> মানে ঠিক কিনারার মান। নিয়ম যদি হয় “10 তারিখের পরে late fine”, তাহলে পরীক্ষা করো 9, <strong>10</strong> আর <strong>11</strong> তারিখ। বেশিরভাগ bug এখানেই লুকিয়ে থাকে।</p>
+<p>পরীক্ষায় table-এর column গুলো প্রশ্নে যেভাবে চেয়েছে ঠিক সেভাবে দেবে।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-sadf.js?v=mybksvq3" defer></script>
+</body></html>

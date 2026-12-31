@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Input and output design · CSE227 · L2T3</title>
+<meta name="description" content="Good form design, the seven sections, captions, good and bad examples, output methods, reports, invoices and solved practice sheets">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/input-output-design/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/input-output-design/"><meta property="og:title" content="Input and output design · CSE227 · L2T3"><meta property="og:description" content="Good form design, the seven sections, captions, good and bad examples, output methods, reports, invoices and solved practice sheets"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="final" data-s="input-output-design">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#input">Input decides output</a><a href="#form">Good form design</a><a href="#captions">Captions</a><a href="#methods">Input methods</a><a href="#goodbad">Good and bad design</a><a href="#web">Web forms</a><a href="#output">Output design</a><a href="#invoice">Invoice</a><a href="#practice">Practice sheet</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 5</p><h1>Input and output design</h1><p class="lead">Rubbish in, rubbish out. The quality of what people type decides the quality of what the system prints.</p><div class="acts"><button class="chip" data-pin="cse227/final/input-output-design" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#input">Input decides output</a></li><li><a href="#form">Good form design</a></li><li><a href="#captions">Captions</a></li><li><a href="#methods">Input methods</a></li><li><a href="#goodbad">Good and bad design</a></li><li><a href="#web">Web forms</a></li><li><a href="#output">Output design</a></li><li><a href="#invoice">Invoice</a></li><li><a href="#practice">Practice sheet</a></li></ul></details></div><section class="sheet" id="input" data-sec="Input decides output"><div class="sh"><h2>Input decides output</h2><span class="src">Slides 3–4</span><button class="bm" data-bm="input" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The quality of the system <strong>input</strong> determines the quality of the system <strong>output</strong>. Well-designed forms and screens have six qualities:</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Quality</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Effectiveness</strong></td>
+<td>serves its purpose</td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>the right data goes in</td>
+</tr>
+<tr>
+<td><strong>Ease of use</strong></td>
+<td>no long explanation is needed</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>the same things look the same everywhere</td>
+</tr>
+<tr>
+<td><strong>Simplicity</strong></td>
+<td>nothing extra on the page</td>
+</tr>
+<tr>
+<td><strong>Attractiveness</strong></td>
+<td>people like to use it</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="form" data-sec="Good form design"><div class="sh"><h2>Good form design</h2><span class="src">Slides 5–8</span><button class="bm" data-bm="form" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Four guidelines:</p>
+<ol>
+<li>Make forms <strong>easy to fill in</strong>.</li>
+<li>Make sure they meet the <strong>purpose</strong> for which they are designed.</li>
+<li>Design them for <strong>accurate</strong> completion.</li>
+<li>Keep them <strong>attractive</strong>.</li>
+</ol>
+<p><strong>Form flow:</strong> left to right, top to bottom. A form that sends you to the bottom and then back to the top has poor flow.</p>
+<p><strong>Seven sections of a form.</strong> Grouping makes a form easy:</p>
+<div class="ui paper" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b><i class="bdg">1</i> MEGHNA TRADERS · EMPLOYEE EXPENSE VOUCHER</b></div><div class="ur"><div class="uf"><span><i class="bdg">2</i> Employee ID</span><div class="bx">E-1047</div></div><div class="uf"><span>Voucher no.</span><div class="bx">2026-118</div></div><div class="uf"><span>Department</span><div class="bx">Sales</div></div></div><p><i class="bdg">3</i> Fill one line for each day. Attach all receipts. Write the amounts in Taka.</p><div class="tw"><table class="itb"><thead><tr><th><i class="bdg">4</i> Date</th><th>Place</th><th>Transport</th><th>Food</th><th>Hotel</th><th>Total</th></tr></thead><tbody><tr><td>03 Nov</td><td>Cumilla</td><td>420</td><td>350</td><td>0</td><td>770</td></tr><tr><td>04 Nov</td><td>Cumilla</td><td>380</td><td>400</td><td>1,200</td><td>1,980</td></tr><tr><td><i class="bdg">6</i> <strong>Totals</strong></td><td></td><td>800</td><td>750</td><td>1,200</td><td><strong>2,750</strong></td></tr></tbody></table></div><div class="ur"><div class="uf"><span><i class="bdg">5</i> Signature of employee</span><div class="bx"> </div></div><div class="uf"><span>Approved by</span><div class="bx"> </div></div><div class="uf"><span>Date</span><div class="bx ca">&nbsp;</div></div></div><div class="ur"><div class="uf"><span><i class="bdg">7</i> Comments</span><div class="bx">Visited two new dealers</div></div></div></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Section</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">1</td>
+<td data-l="Section"><strong>Heading</strong></td>
+<td data-l="What it holds">name of the organization and title of the form</td>
+</tr>
+<tr>
+<td data-l="">2</td>
+<td data-l="Section"><strong>Identification and access</strong></td>
+<td data-l="What it holds">codes used to file the form and find it again</td>
+</tr>
+<tr>
+<td data-l="">3</td>
+<td data-l="Section"><strong>Instructions</strong></td>
+<td data-l="What it holds">how to fill it in</td>
+</tr>
+<tr>
+<td data-l="">4</td>
+<td data-l="Section"><strong>Body</strong></td>
+<td data-l="What it holds">the main data, about half of the form</td>
+</tr>
+<tr>
+<td data-l="">5</td>
+<td data-l="Section"><strong>Signature and verification</strong></td>
+<td data-l="What it holds">who filled it, who approved it, when</td>
+</tr>
+<tr>
+<td data-l="">6</td>
+<td data-l="Section"><strong>Totals</strong></td>
+<td data-l="What it holds">sums, in the last row or column</td>
+</tr>
+<tr>
+<td data-l="">7</td>
+<td data-l="Section"><strong>Comments</strong></td>
+<td data-l="What it holds">room for anything unusual</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="captions" data-sec="Captions"><div class="sh"><h2>Captions</h2><span class="src">Slide 9</span><button class="bm" data-bm="captions" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A caption tells the person what to write.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 600 238" style="--w:600px" role="img" aria-label="Caption styles on a form: line, below-line, boxed, table, vertical checklist and horizontal checklist"><text x="14" y="16" class="b" text-anchor="start" style="fill:var(--acc)">Line caption</text><text x="14" y="46" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">First name</text><path class="ln" d="M84 48H274" style="stroke-width:1.2"/><text x="324" y="16" class="b" text-anchor="start" style="fill:var(--acc)">Below-line caption</text><path class="ln" d="M324 38H574" style="stroke-width:1.2"/><text x="324" y="54" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">First name</text><text x="14" y="88" class="b" text-anchor="start" style="fill:var(--acc)">Boxed caption</text><rect x="14" y="98" width="260" height="38" rx="2" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="20" y="112" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">First name</text><text x="324" y="88" class="b" text-anchor="start" style="fill:var(--acc)">Table caption</text><rect x="324" y="98" width="250" height="19" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><rect x="324" y="117" width="250" height="19" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="331" y="112" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Quantity</text><text x="393" y="112" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Unit</text><path class="ln" d="M386 98V136" style="stroke-width:1.2"/><text x="455" y="112" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Item</text><path class="ln" d="M448 98V136" style="stroke-width:1.2"/><text x="517" y="112" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Cost</text><path class="ln" d="M510 98V136" style="stroke-width:1.2"/><text x="14" y="170" class="b" text-anchor="start" style="fill:var(--acc)">Vertical checklist</text><rect x="14" y="182" width="11" height="11" rx="1" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="32" y="192" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Bus</text><rect x="14" y="202" width="11" height="11" rx="1" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="32" y="212" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Train</text><rect x="14" y="222" width="11" height="11" rx="1" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="32" y="232" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Company car</text><text x="324" y="170" class="b" text-anchor="start" style="fill:var(--acc)">Horizontal checklist</text><rect x="324" y="182" width="11" height="11" rx="1" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="342" y="192" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Bus</text><rect x="386" y="182" width="11" height="11" rx="1" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="404" y="192" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Train</text><rect x="458" y="182" width="11" height="11" rx="1" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="476" y="192" class="sm" text-anchor="start" style="fill:var(--fg);font-size:13px">Company car</text></svg></div></figure>
+<p>Boxed captions are the clearest: the text and the space for the answer stay together.</p>
+</section>
+<section class="sheet" id="methods" data-sec="Input methods"><div class="sh"><h2>Input methods</h2><span class="src">Slide 10</span><button class="bm" data-bm="methods" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>On-line</th>
+<th>Off-line</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The user types the data directly, guided by prompts on the screen</td>
+<td>The user fills a paper form, for example for college admission</td>
+</tr>
+<tr>
+<td>Checked at once</td>
+<td>A data entry operator types it later</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="goodbad" data-sec="Good and bad design"><div class="sh"><h2>Good and bad design</h2><span class="src">Slides 11–13</span><button class="bm" data-bm="goodbad" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Dates and times.</strong> Say what goes where:</p>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d " viewBox="0 0 260 104" style="--w:260px" role="img" aria-label="Good: separate boxes for day, month and year"><text x="130" y="16" class="b" style="fill:var(--ok)">Good</text><text x="130" y="40" class="sm" style="fill:var(--fg);font-size:13.5px">Enter date</text><text x="58" y="62" class="sm">Day</text><rect x="38" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="58" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="110" y="62" class="sm">Month</text><rect x="90" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="110" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="182" y="62" class="sm">Year</text><rect x="142" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="162" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="182" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="202" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/></svg><svg text-anchor="middle" class="d " viewBox="0 0 260 104" style="--w:260px" role="img" aria-label="Bad: eight boxes without any hint"><text x="130" y="16" class="b" style="fill:var(--bad)">Bad</text><text x="130" y="40" class="sm" style="fill:var(--fg);font-size:13.5px">Enter date</text><rect x="50" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="70" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="90" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="110" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="130" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="150" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="170" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="190" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/></svg><svg text-anchor="middle" class="d " viewBox="0 0 260 104" style="--w:260px" role="img" aria-label="Good: separate boxes for hour, minute and second"><text x="130" y="16" class="b" style="fill:var(--ok)">Good</text><text x="130" y="40" class="sm" style="fill:var(--fg);font-size:13.5px">Enter time</text><text x="78" y="62" class="sm">Hour</text><rect x="58" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="78" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="130" y="62" class="sm">Min</text><rect x="110" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="130" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="182" y="62" class="sm">Sec</text><rect x="162" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="182" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/></svg><svg text-anchor="middle" class="d " viewBox="0 0 260 104" style="--w:260px" role="img" aria-label="Bad: six boxes without any hint"><text x="130" y="16" class="b" style="fill:var(--bad)">Bad</text><text x="130" y="40" class="sm" style="fill:var(--fg);font-size:13.5px">Enter time</text><rect x="70" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="90" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="110" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="130" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="150" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="170" y="68" width="20" height="26" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/></svg></div></figure>
+<p><strong>Choices need codes.</strong></p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Bad</th>
+<th>Good</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tick as applicable: Individual, Joint family, Parent or guardian of a minor</td>
+<td>Write the number in the box: 1 = Individual, 2 = Joint family, 3 = Parent or guardian of a minor</td>
+</tr>
+<tr>
+<td>The data entry operator does not know what to type</td>
+<td>One digit, no confusion</td>
+</tr>
+</tbody></table></div>
+<p><strong>Name and address.</strong> If the caption stands between two empty lines, people write on the wrong one. Put the caption clearly beside or above its own line, and give enough boxes for a long address.</p>
+<p><strong>Menus.</strong> Offer the choices with a number:</p>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>Student records</b></div><p>Select one</p><p><strong>1</strong> Enter a new student record</p><p><strong>2</strong> Delete a student record</p><p><strong>3</strong> Change a student record</p><div class="ur"><div class="uf"><span>Your choice</span><div class="bx">1</div></div></div></div>
+<p>A better modern version uses three buttons, so nothing can be typed wrongly.</p>
+</section>
+<section class="sheet" id="web" data-sec="Web forms"><div class="sh"><h2>Web forms</h2><span class="src">Slides 14–19</span><button class="bm" data-bm="web" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li>Put related fields together and use <strong>drop-down lists</strong>, radio buttons and tick boxes instead of free text.</li>
+<li>Mark the fields that must be filled with a star.</li>
+<li>Check the data at once and show a clear message beside the field.</li>
+<li>A <strong>dynamic</strong> page shows only the parts that are needed. It is faster than sending the user from page to page.</li>
+</ul>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>Create your account</b></div><div class="un"><span>Home</span><span>Shop</span><span class="on">Register</span><span>Help</span></div><div class="ur"><div class="uf"><span>Full name<em>*</em></span><div class="bx">Rafi Rahman</div></div><div class="uf"><span>Mobile number<em>*</em></span><div class="bx">01712-345678</div></div></div><div class="ur"><div class="uf"><span>Email<em>*</em></span><div class="bx">rafi@example.com</div></div><div class="uf"><span>Date of birth</span><div class="bx ca">14 / 03 / 2004</div></div></div><div class="ur"><div class="uf"><span>Password<em>*</em></span><div class="bx">••••••••</div><small>At least 8 characters: A–Z, a–z, 0–9 and a symbol</small></div><div class="uf"><span>Repeat password<em>*</em></span><div class="bx">••••••••</div></div></div><div class="ur"><div class="uf op"><span>I am interested in</span><div><label class="ck on">Clothing</label><label class="ck on">Shoes</label><label class="ck">Bags</label></div></div></div><div class="ur"><div class="uf op"><span>Contact me by</span><div><label class="ra on">Email</label><label class="ra">SMS</label></div></div></div><div class="ub"><span>Clear</span><span class="on">Create account</span></div></div>
+</section>
+<section class="sheet" id="output" data-sec="Output design"><div class="sh"><h2>Output design</h2><span class="src">Slides 20–23</span><button class="bm" data-bm="output" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Which output method?</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Method</th>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Method"><strong>Printer</strong></td>
+<td data-l="Advantages">cheap, handles large volumes, reliable</td>
+<td data-l="Disadvantages">needs paper and supplies, may be slow, bad for the environment</td>
+</tr>
+<tr>
+<td data-l="Method"><strong>Display screen</strong></td>
+<td data-l="Advantages">interactive, live, quiet</td>
+<td data-l="Disadvantages">needs cabling and space, sometimes a print is still needed</td>
+</tr>
+<tr>
+<td data-l="Method"><strong>Audio, podcasts</strong></td>
+<td data-l="Advantages">hands stay free, good for one person</td>
+<td data-l="Disadvantages">needs earphones, limited use</td>
+</tr>
+<tr>
+<td data-l="Method"><strong>DVD, CD-ROM</strong></td>
+<td data-l="Advantages">large capacity, multimedia</td>
+<td data-l="Disadvantages">needs a computer to read it</td>
+</tr>
+<tr>
+<td data-l="Method"><strong>Email, web, RSS</strong></td>
+<td data-l="Advantages">no paper, easy to update, reaches many people</td>
+<td data-l="Disadvantages">formatting is limited, websites need constant care</td>
+</tr>
+</tbody></table>
+<p><strong>Who gets it?</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Kind"><strong>Internal output</strong></td>
+<td data-l="Meaning">stays inside, supports users and managers</td>
+<td data-l="Example">monthly sales report</td>
+</tr>
+<tr>
+<td data-l="Kind"><strong>External output</strong></td>
+<td data-l="Meaning">leaves the system, starts or confirms an action of the receiver</td>
+<td data-l="Example">invoice, ticket, receipt</td>
+</tr>
+</tbody></table>
+<p><strong>What kind of report?</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th>Report</th>
+<th>Shows</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Report"><strong>Detailed</strong></td>
+<td data-l="Shows">everything, with little or no filtering. Serves as an audit trail</td>
+<td data-l="Example">all sales of today</td>
+</tr>
+<tr>
+<td data-l="Report"><strong>Exception</strong></td>
+<td data-l="Shows">only what breaks a rule or standard</td>
+<td data-l="Example">items below the reorder level</td>
+</tr>
+<tr>
+<td data-l="Report"><strong>Summary</strong> (top management)</td>
+<td data-l="Shows">important results as pie charts, bar charts and maps</td>
+<td data-l="Example">sales by district, for strategic decisions</td>
+</tr>
+</tbody></table>
+<p>A <strong>dashboard</strong> puts several such charts on one screen to help with decisions.</p>
+</section>
+<section class="sheet" id="invoice" data-sec="Invoice"><div class="sh"><h2>Invoice</h2><span class="src">Slides 27–28</span><button class="bm" data-bm="invoice" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>An invoice is the most common external output, and it has been in every recent Final. Check that yours has all these parts:</p>
+<div class="inv"><div class="ih"><div><b><i class="bdg">1</i> SOUNDSTAGE BOOKS</b><small>12 New Market, Dhaka · 01700-000000</small></div><strong><i class="bdg">2</i> INVOICE</strong></div><div class="im"><p><span>Invoice no.</span><b>301231</b></p><p><span>Date</span><b>21 Nov 2026</b></p><p><span>Order no.</span><b>346910</b></p><p><span>Payment due</span><b>30 Nov 2026</b></p></div><div class="ivc"><div><h5><i class="bdg">3</i> Bill to</h5><p><span>Name</span><b>Karim Uddin</b></p><p><span>Phone</span><b>01812-000000</b></p></div><div><h5>Ship to</h5><p><span>Address</span><b>House 9, Road 4, Khulna</b></p><p><span>Courier</span><b>Sundarban</b></p></div></div><div class="tw"><table class="itb"><thead><tr><th><i class="bdg">4</i> Description</th><th>Qty</th><th>Unit price</th><th>Amount (Tk)</th></tr></thead><tbody><tr><td>Digital Logic Design</td><td>2</td><td>450</td><td>900</td></tr><tr><td>Data Communications</td><td>1</td><td>620</td><td>620</td></tr><tr><td>Notebook, 200 pages</td><td>5</td><td>70</td><td>350</td></tr></tbody></table></div><div class="is"><i class="stp"><i class="bdg">7</i> PAID</i><div><p><span><i class="bdg">5</i> Subtotal</span><b>1,870</b></p><p><span>Discount (10%)</span><b>−187</b></p><p><span>Shipping</span><b>80</b></p><p class="tot"><span><i class="bdg">6</i> Total payable</span><b>1,763</b></p></div></div><div class="ift"><p>Payment: bKash, transaction 9KD72XQ1. Return within 7 days with this invoice. Thank you!</p></div></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Part</th>
+<th></th>
+<th>Part</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">1</td>
+<td data-l="Part">Seller: name, address, phone</td>
+<td data-l="">5</td>
+<td data-l="Part">Subtotal, discount, shipping, tax</td>
+</tr>
+<tr>
+<td data-l="">2</td>
+<td data-l="Part">Title, invoice number, dates</td>
+<td data-l="">6</td>
+<td data-l="Part"><strong>Total payable</strong> (make it bold)</td>
+</tr>
+<tr>
+<td data-l="">3</td>
+<td data-l="Part">Customer details</td>
+<td data-l="">7</td>
+<td data-l="Part">Payment status, method and reference</td>
+</tr>
+<tr>
+<td data-l="">4</td>
+<td data-l="Part">Items: quantity × unit price = amount</td>
+<td data-l=""></td>
+<td data-l="Part"></td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">In the exam</p>
+<p>Use <strong>your own numbers</strong> and make sure they add up. The rule of the story (discount, late fine, free service) must be visible in the calculation.</p>
+</div>
+</section>
+<section class="sheet" id="practice" data-sec="Practice sheet"><div class="sh"><h2>Practice sheet</h2><span class="src">From the Drive</span><button class="bm" data-bm="practice" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<details class="more"><summary>Example 1: Testy Food, order slip in 30 seconds</summary>
+<blockquote>
+<p>A fast-food restaurant sells all kinds of potatoes. The order slip must be so simple that a server fills it in and the kitchen reads it within 30 seconds. The data also goes to the stock system.</p>
+</blockquote>
+<p><strong>a) Input form.</strong> Only ticks and small numbers, no writing. The codes help the stock system.</p>
+<div class="ui paper" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>TESTY FOOD · ORDER SLIP</b></div><div class="ur"><div class="uf"><span>Slip no.</span><div class="bx">0457</div></div><div class="uf"><span>Time</span><div class="bx"> </div></div><div class="uf"><span>Server</span><div class="bx"> </div></div><div class="uf op"><span>Type</span><div><label class="ra on">Eat here</label><label class="ra">Take away</label></div></div></div><div class="tw"><table class="itb"><thead><tr><th>Code</th><th>Potato</th><th>Price</th><th>Qty</th><th>Toppings (tick)</th></tr></thead><tbody><tr><td>P1</td><td>Baked potato</td><td>120</td><td>[&nbsp;&nbsp;&nbsp;]</td><td>□ Cheese +30  □ Butter +15  □ Chili +10</td></tr><tr><td>P2</td><td>French fries, small</td><td>90</td><td>[&nbsp;&nbsp;&nbsp;]</td><td>□ Cheese +30  □ Mayo +20  □ Chili +10</td></tr><tr><td>P3</td><td>French fries, large</td><td>140</td><td>[&nbsp;&nbsp;&nbsp;]</td><td>□ Cheese +30  □ Mayo +20  □ Chili +10</td></tr><tr><td>P4</td><td>Potato wedges</td><td>130</td><td>[&nbsp;&nbsp;&nbsp;]</td><td>□ Cheese +30  □ Mayo +20  □ BBQ +20</td></tr></tbody></table></div><div class="ur"><div class="uf"><span>Total (Tk)</span><div class="bx"> </div></div><div class="uf op"><span>Paid by</span><div><label class="ra">Cash</label><label class="ra">Card</label><label class="ra">Mobile</label></div></div></div></div>
+<p><strong>b) Output screen</strong> for the clerk, in the same order as the slip:</p>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>Testy Food · Order 0457</b></div><div class="un"><span class="on">Orders</span><span>Stock</span><span>Reports</span></div><div class="ur"><div class="uf"><span>Slip no.</span><div class="bx">0457</div></div><div class="uf"><span>Date</span><div class="bx">24 Nov 2026</div></div><div class="uf"><span>Type</span><div class="bx dd">Eat here</div></div></div><div class="tw"><table class="itb"><thead><tr><th>Code</th><th>Item</th><th>Topping</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>P1</td><td>Baked potato</td><td>Cheese</td><td>2</td><td>150</td><td>300</td></tr><tr><td>P3</td><td>French fries, large</td><td>Mayo</td><td>1</td><td>160</td><td>160</td></tr><tr><td></td><td></td><td></td><td></td><td><strong>Total</strong></td><td><strong>460</strong></td></tr></tbody></table></div><div class="ub"><span>Cancel</span><span>Print</span><span class="on">Save order</span></div></div>
+</details>
+<details class="more"><summary>Example 2: Daffodil Library, computer sign-in</summary>
+<p><strong>a) Screen for students.</strong> A display has three sections: heading (1), body (2), comments and instructions (3).</p>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b><i class="bdg">1</i> Daffodil Library · Computer sign-in</b></div><div class="ur"><div class="uf"><span><i class="bdg">2</i> Student ID<em>*</em></span><div class="bx">261-15-000</div></div><div class="uf"><span>Password<em>*</em></span><div class="bx">••••••</div></div></div><div class="ur"><div class="uf"><span>Computer no.</span><div class="bx">PC-14</div></div><div class="uf"><span>Purpose</span><div class="bx dd">Assignment</div></div><div class="uf"><span>Time needed</span><div class="bx dd">1 hour</div></div></div><div class="ub"><span>Clear</span><span class="on">Sign in</span></div><p><i class="bdg">3</i> Sign out before you leave. After 60 minutes the computer locks itself. Help: desk 2.</p></div>
+<p><strong>b) Paper form for visitors,</strong> with all seven sections labelled:</p>
+<div class="ui paper" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b><i class="bdg">1</i> DAFFODIL LIBRARY · VISITOR COMPUTER LOG</b></div><div class="ur"><div class="uf"><span><i class="bdg">2</i> Form no.</span><div class="bx">L-2026-331</div></div><div class="uf"><span>Computer no.</span><div class="bx">PC-14</div></div><div class="uf"><span>Date</span><div class="bx ca">&nbsp;</div></div></div><p><i class="bdg">3</i> For visitors who are not students. Please write in block letters, one line for each visit.</p><div class="tw"><table class="itb"><thead><tr><th><i class="bdg">4</i> Name</th><th>Time in</th><th>Purpose (1 = study, 2 = email, 3 = other)</th><th>Time out</th><th>Minutes</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td><i class="bdg">6</i> <strong>Total minutes of the day</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="ur"><div class="uf"><span><i class="bdg">5</i> Signature of visitor</span><div class="bx"> </div></div><div class="uf"><span>Checked by librarian</span><div class="bx"> </div></div></div><div class="ur"><div class="uf"><span><i class="bdg">7</i> Comments</span><div class="bx"> </div></div></div></div>
+</details>
+<details class="more"><summary>Example 3: Maverick Transport, archival data</summary>
+<p><strong>a) Archival data to check</strong></p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Group</th>
+<th>Documents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Operations</td>
+<td>bills of lading, delivery schedules, driver log books, route plans</td>
+</tr>
+<tr>
+<td>Vehicles</td>
+<td>maintenance and fuel records of the 626 tractors, accident reports</td>
+</tr>
+<tr>
+<td>Warehouse</td>
+<td>stock lists, loading records, space plans</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>contracts with shippers and receivers, complaints</td>
+</tr>
+<tr>
+<td>Money</td>
+<td>invoices, payment records, yearly accounts</td>
+</tr>
+<tr>
+<td>People and rules</td>
+<td>personnel files, training records, policy manuals, insurance and licences</td>
+</tr>
+</tbody></table></div>
+<p><strong>b) Sampling plan.</strong> Nobody can read the papers of 15 years, so:</p>
+<ol>
+<li><strong>Sort</strong> the documents into the groups above (stratified sampling).</li>
+<li>Read <strong>all</strong> yearly reports and policy manuals. They are few and give the overview.</li>
+<li>For everyday papers take the <strong>last two years</strong>, and every 50th document (systematic sampling).</li>
+<li>Add papers from the busiest and the quietest month of each year.</li>
+<li>Look at <strong>exceptions</strong> separately: accidents, late deliveries, complaints.</li>
+<li>Stop when new documents show nothing new.</li>
+</ol>
+</details>
+<details class="more"><summary>Example 4: Z Fry, order form and invoice</summary>
+<blockquote>
+<p>Customers order on the website with food name, quantity, spice level, phone and email. Discount: regular customer 2%. Regular <strong>and</strong> order above 1000 BDT: 15%. Not regular but above 1000 BDT: 10%. Two platters that cost more than 500: 5%. Otherwise none.</p>
+</blockquote>
+<p><strong>a) Order form</strong></p>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>Z Fry · Place your order</b></div><div class="un"><span>Home</span><span>Menu</span><span class="on">Order</span><span>My orders</span></div><div class="ur"><div class="uf"><span>Food name<em>*</em></span><div class="bx dd">Chicken platter</div></div><div class="uf"><span>Quantity<em>*</em></span><div class="bx pm">2</div></div></div><div class="ur"><div class="uf op"><span>Spice level</span><div><label class="ra">Mild</label><label class="ra on">Medium</label><label class="ra">Hot</label></div></div></div><div class="ur"><div class="uf"><span>Phone number<em>*</em></span><div class="bx">01712-345678</div></div><div class="uf"><span>Email address<em>*</em></span><div class="bx">nabila@example.com</div></div></div><div class="ur"><div class="uf op"><span>Payment</span><div><label class="ra on">Online</label><label class="ra">Selected bank</label><label class="ra">Cash on delivery</label></div></div></div><p>✓ In stock. Delivery in about 40 minutes.</p><div class="ub"><span>Add another item</span><span class="on">Confirm order</span></div></div>
+<p><strong>b) Invoice</strong> for a regular customer who orders above 1000 BDT, so the discount is 15%:</p>
+<div class="inv"><div class="ih"><div><b>Z FRY</b><small>Dhanmondi, Dhaka · 09600-000000</small></div><strong>INVOICE</strong></div><div class="im"><p><span>Invoice no.</span><b>ZF-10428</b></p><p><span>Date</span><b>24 Nov 2026</b></p></div><div class="ivc"><div><h5>Customer</h5><p><span>Name</span><b>Nabila Haque</b></p><p><span>Type</span><b>Regular</b></p></div><div><h5>Delivery</h5><p><span>Phone</span><b>01712-345678</b></p><p><span>Copy to</span><b>Customer and accounts</b></p></div></div><div class="tw"><table class="itb"><thead><tr><th>Food</th><th>Qty</th><th>Unit price</th><th>Amount (BDT)</th></tr></thead><tbody><tr><td>Chicken platter, medium</td><td>2</td><td>420</td><td>840</td></tr><tr><td>Spicy wings, hot</td><td>1</td><td>260</td><td>260</td></tr><tr><td>Soft drink</td><td>2</td><td>40</td><td>80</td></tr></tbody></table></div><div class="is"><i class="stp no">UNPAID</i><div><p><span>Subtotal</span><b>1,180</b></p><p><span>Regular and above 1000: 15%</span><b>−177</b></p><p><span>Delivery</span><b>60</b></p><p class="tot"><span>Total payable</span><b>1,063</b></p></div></div><div class="ift"><p>Pay online or at a selected bank. Reports of all invoices go to the accounts section.</p></div></div>
+</details>
+<details class="more"><summary>Example 5: Smart Technologies, order form and invoice</summary>
+<blockquote>
+<p>Discount. <strong>Distributors:</strong> 25% for 500 computers or more, otherwise 15%. <strong>Resellers:</strong> 6–19: 5%, 20–49: 10%, 50–99: 15%, 100 or more: 20%. <strong>Individuals:</strong> 3 or more: 5%, otherwise none.</p>
+</blockquote>
+<p><strong>a) Online order form</strong></p>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>Smart Technologies · New order</b></div><div class="un"><span>Products</span><span class="on">New order</span><span>My orders</span><span>Support</span></div><div class="ur"><div class="uf op"><span>Customer type</span><div><label class="ra">Distributor</label><label class="ra on">Reseller</label><label class="ra">Individual</label></div></div></div><div class="ur"><div class="uf"><span>Company or name<em>*</em></span><div class="bx">Tech Corner</div></div><div class="uf"><span>Phone<em>*</em></span><div class="bx">01911-000000</div></div><div class="uf"><span>Email<em>*</em></span><div class="bx">buy@techcorner.example</div></div></div><div class="ur"><div class="uf"><span>Product<em>*</em></span><div class="bx dd">Laptop, 14 inch</div></div><div class="uf"><span>Quantity<em>*</em></span><div class="bx pm">24</div></div><div class="uf"><span>Delivery date</span><div class="bx ca">05 Dec 2026</div></div></div><div class="ur"><div class="uf"><span>Delivery address<em>*</em></span><div class="bx">Agrabad, Chattogram</div></div></div><p>Your discount: <strong>10%</strong> (reseller, 20–49 computers). The clerk checks the order and adds the shipment cost.</p><div class="ub"><span>Save as draft</span><span class="on">Send order</span></div></div>
+<p><strong>b) Invoice</strong> (reseller, 24 computers → 10%)</p>
+<div class="inv"><div class="ih"><div><b>SMART TECHNOLOGIES</b><small>IDB Bhaban, Dhaka</small></div><strong>INVOICE</strong></div><div class="im"><p><span>Invoice no.</span><b>ST-2026-0912</b></p><p><span>Date</span><b>25 Nov 2026</b></p><p><span>Order no.</span><b>5518</b></p><p><span>Payment due</span><b>10 Dec 2026</b></p></div><div class="ivc"><div><h5>Customer</h5><p><span>Name</span><b>Tech Corner</b></p><p><span>Type</span><b>Reseller</b></p></div><div><h5>Delivery</h5><p><span>Address</span><b>Agrabad, Chattogram</b></p><p><span>Date</span><b>05 Dec 2026</b></p></div></div><div class="tw"><table class="itb"><thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Amount (Tk)</th></tr></thead><tbody><tr><td>Laptop, 14 inch</td><td>24</td><td>62,000</td><td>1,488,000</td></tr></tbody></table></div><div class="is"><i class="stp no">DUE</i><div><p><span>Subtotal</span><b>1,488,000</b></p><p><span>Reseller discount (10%)</span><b>−148,800</b></p><p><span>Shipment</span><b>3,500</b></p><p class="tot"><span>Total payable</span><b>1,342,700</b></p></div></div><div class="ift"><p>Copy to the accounting department (accounts receivable).</p></div></div>
+</details>
+<details class="more"><summary>Quiz 2(b): hospital appointment page</summary>
+<blockquote>
+<p>Patients log in, search doctors by specialization, view free slots, book, and receive a confirmation. Describe three interface components and sketch the booking page.</p>
+</blockquote>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Component</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Search with a drop-down list</strong> of specializations</td>
+<td>The patient does not have to spell “cardiology”, and only existing departments can be chosen</td>
+</tr>
+<tr>
+<td><strong>Slot picker:</strong> a calendar and buttons for free times</td>
+<td>Only free slots can be clicked, so double booking is impossible</td>
+</tr>
+<tr>
+<td><strong>Confirmation box</strong> with the summary and a clear button</td>
+<td>The patient checks doctor, date and time once more before booking, and then gets an SMS</td>
+</tr>
+</tbody></table></div>
+<div class="ui" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>City Hospital · Book an appointment</b></div><div class="un"><span>Home</span><span>Find a doctor</span><span class="on">Appointments</span><span>My records</span><span>Log out</span></div><div class="ur"><div class="uf"><span>Specialization<em>*</em></span><div class="bx dd">Cardiology</div></div><div class="uf"><span>Doctor<em>*</em></span><div class="bx dd">Dr. Sultana Ahmed</div></div><div class="uf"><span>Date<em>*</em></span><div class="bx ca">02 Dec 2026</div></div></div><h5>Free time slots</h5><div class="ur"><div class="uf op"><span>Choose one</span><div><label class="ra">10:00</label><label class="ra">10:20</label><label class="ra on">10:40</label><label class="ra">11:20</label><label class="ra">11:40</label></div></div></div><h5>Patient</h5><div class="ur"><div class="uf"><span>Name</span><div class="bx">Arif Hossain</div></div><div class="uf"><span>Phone<em>*</em></span><div class="bx">01815-000000</div></div><div class="uf"><span>Reason</span><div class="bx">Chest pain</div></div></div><p><strong>Summary:</strong> Dr. Sultana Ahmed, 02 Dec 2026, 10:40 am, room 305, fee Tk. 1,000</p><div class="ub"><span>Back</span><span class="on">Confirm appointment</span></div></div>
+</details>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Form design-এর মূল কথা: মানুষকে যত <strong>কম লিখতে</strong> হয় তত ভালো। যেখানে সম্ভব drop-down, tick box বা radio button দাও, তাহলে ভুলও কম হবে।</p>
+<p>Invoice আঁকার সময় প্রশ্নে যেগুলো চেয়েছে (receipt number, discount, due, transaction ID ইত্যাদি) সেগুলোর একটা checklist বানিয়ে নাও, তারপর একটা একটা করে বসাও। শেষে যোগফল মিলিয়ে দেখো।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

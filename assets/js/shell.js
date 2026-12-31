@@ -1,0 +1,32 @@
+/* Draws the header right away (runs before the page paints). Lessons come from manifest.js. */
+(function () {
+  var S = window.L2T3, src = document.currentScript.src, B = S.base = src.replace(/assets\/js\/shell\.js.*$/, ''), d = document, b = d.body, D = b.dataset;
+  var file = location.protocol === 'file:'; S.url = function (p) { p = p || ''; var h = p.split('#'); return B + h[0] + (file && (h[0] === '' || /\/$/.test(h[0])) ? 'index.html' : '') + (h[1] ? '#' + h[1] : ''); };
+  try { S.store = window.localStorage; S.store.getItem('x'); } catch (e) { S.store = null; }
+  S.get = function (k, f) { try { var v = S.store.getItem('l2t3:' + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } };
+  S.set = function (k, v) { try { S.store.setItem('l2t3:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  var th = S.get('theme', null); if (th) d.documentElement.dataset.theme = th;
+  var I = S.icons = { find: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', pen: '<path d="M5 15.5 14.5 6l3.5 3.5L8.500 19H5zM12.500 8 16 11.500M4 21.500h16"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', bm: '<path d="M7 4h10v16l-5-4-5 4z"/>', pin: '<path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', l: '<path d="m14.500 5-7 7 7 7"/>', r: '<path d="m9.500 5 7 7-7 7"/>', dn: '<path d="m7 10 5 5 5-5"/>', bin: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', chk: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', full: '<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>' };
+  S.i = function (n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + '</svg>'; };
+  S.course = S.courses.filter(function (c) { return c.id === D.c; })[0]; var c = S.course, part = D.p || 'mid'; if (c) S.set('part', part);
+  S.items = function (c, p) { var P = c.parts[p]; return P.items.map(function (x) { return { c: c, p: p, x: x, id: c.id + '/' + p + '/' + x.s, path: c.slug + '/' + p + '/' + x.s + '/' }; }).concat(P.solved.map(function (x) { return { c: c, p: p, x: x, solved: 1, id: c.id + '/' + p + '/' + x.s, path: c.slug + '/' + p + '/' + x.s + '/' }; })); };
+  S.byId = {}; S.courses.forEach(function (c) { ['mid', 'final'].forEach(function (p) { S.items(c, p).forEach(function (i) { S.byId[i.id] = i; }); }); });
+  S.me = c && D.s ? S.byId[c.id + '/' + part + '/' + D.s] : null;
+  var tools = '<div class="tools"><button class="chip find" data-act="find" aria-label="Search">' + S.i('find') + '<span>Search</span><kbd>/</kbd></button><button class="chip ic" data-act="marks" aria-label="Your marks" title="Your marks">' + S.i('pen') + '</button><button class="chip ic" data-act="theme" aria-label="Light or dark" title="Light or dark">' + S.i('sun') + '</button></div>';
+  var h = '<div class="r1">' + (b.classList.contains('home') ? '' : '<a class="chip brand" href="' + S.url('') + '" title="Home">L2T3</a>');
+  function chip(i, sh) { var cur = S.me && S.me.id === i.id; return '<a class="chip" href="' + S.url(i.path) + '"' + (cur ? ' aria-current="page"' : '') + ' title="' + i.x.t + '" aria-label="' + (i.solved ? 'Solved ' : '') + i.x.t + '"><span class="n">' + (i.solved ? i.x.h : '<b>' + i.x.n + '</b> ' + i.x.h) + '</span><span class="s">' + (i.solved ? i.x.k : i.x.n) + '</span></a>'; }
+  var its = c ? S.items(c, part) : [], ls = its.filter(function (i) { return !i.solved; }), sv = its.filter(function (i) { return i.solved; });
+  if (c) {
+    h += '<nav class="courses" aria-label="Courses">' + S.courses.map(function (k) { return '<a class="chip" href="' + S.url(k.slug + '/' + part + '/') + '" title="' + k.code + ' ' + k.name + '"' + (k === c ? ' aria-current="true"' : '') + '>' + k.short + '</a>'; }).join('') + '</nav>';
+    h += '<button class="chip cp" data-act="course" aria-haspopup="true"><b>' + c.code + '</b> ' + (part === 'final' ? 'Final' : 'Mid') + S.i('dn') + '</button>';
+    h += '<nav class="seg" aria-label="Exam">' + ['mid', 'final'].map(function (p) { return '<a class="chip" href="' + S.url(c.slug + '/' + p + '/') + '"' + (p === part ? ' aria-current="true"' : '') + '>' + (p === 'mid' ? 'Mid' : 'Final') + '</a>'; }).join('') + '</nav>';
+    if (b.classList.contains('lesson') && sv.length) h += '<div class="svm" hidden></div>';
+  }
+  h += '<span class="sp"></span>' + tools + '</div>';
+  if (b.classList.contains('lesson')) h += '<nav class="r2" aria-label="Lessons"><div class="ls">' + ls.map(chip).join('') + '</div>' + (sv.length ? '<div class="sv"><span class="lb">Solved</span>' + sv.map(chip).join('') + '</div>' : '') + '</nav>';
+  var top = d.getElementById('top'); top.innerHTML = h;
+  /* on phones the solved papers sit in the first row, lessons in the second */
+  var mq = matchMedia('(max-width:760px)'), r2 = top.querySelector('.r2'), svm = top.querySelector('.svm');
+  function fit() { if (r2) { var phone = mq.matches; if (svm) { svm.hidden = !phone; if (phone && !svm.innerHTML) svm.innerHTML = r2.querySelector('.sv').innerHTML.replace(/<span class="lb">.*?<\/span>/, ''); if (phone) svm.querySelectorAll('.n').forEach(function (n) { n.style.display = 'none'; }); svm.querySelectorAll('.s').forEach(function (n) { n.style.display = phone ? 'inline' : ''; }); } r2.classList.remove('nums'); if (phone || r2.scrollWidth > r2.clientWidth + 1) r2.classList.add('nums'); } d.documentElement.style.setProperty('--hh', top.offsetHeight + 'px'); }
+  fit(); addEventListener('resize', fit); if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit); S.fit = fit;
+})();

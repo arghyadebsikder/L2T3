@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PCM and transmission modes · CSE225 · L2T3</title>
+<meta name="description" content="Sampling, quantization, encoding, delta modulation, and parallel and serial transmission">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/mid/pcm-and-transmission/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/mid/pcm-and-transmission/"><meta property="og:title" content="PCM and transmission modes · CSE225 · L2T3"><meta property="og:description" content="Sampling, quantization, encoding, delta modulation, and parallel and serial transmission"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse225" data-p="mid" data-s="pcm-and-transmission">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#adc">Analog to digital</a><a href="#pcm">Pulse code modulation</a><a href="#sampling">Sampling</a><a href="#quantization">Quantization and encoding</a><a href="#bit-rate">PCM bit rate</a><a href="#decoder">PCM decoder</a><a href="#delta">Delta modulation</a><a href="#modes">Transmission modes</a><a href="#serial">Serial: three kinds</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE225 · Lesson 8</p><h1>PCM and transmission modes</h1><p class="lead">How a smooth voice becomes a stream of bits, and how those bits leave the computer.</p><div class="acts"><button class="chip" data-pin="cse225/mid/pcm-and-transmission" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#adc">Analog to digital</a></li><li><a href="#pcm">Pulse code modulation</a></li><li><a href="#sampling">Sampling</a></li><li><a href="#quantization">Quantization and encoding</a></li><li><a href="#bit-rate">PCM bit rate</a></li><li><a href="#decoder">PCM decoder</a></li><li><a href="#delta">Delta modulation</a></li><li><a href="#modes">Transmission modes</a></li><li><a href="#serial">Serial: three kinds</a></li></ul></details></div><section class="sheet" id="adc" data-sec="Analog to digital"><div class="sh"><h2>Analog to digital</h2><span class="src">Slide 2</span><button class="bm" data-bm="adc" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Line coding needs bits. If the data is analog, such as sound, it has to be <strong>digitized</strong> first. There are two techniques: <strong>pulse code modulation (PCM)</strong> and <strong>delta modulation (DM)</strong>.</p>
+</section>
+<section class="sheet" id="pcm" data-sec="Pulse code modulation"><div class="sh"><h2>Pulse code modulation</h2><span class="src">Slides 3–4</span><button class="bm" data-bm="pcm" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A PCM encoder has three steps.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 628 56" style="--w:628px" role="img" aria-label="PCM encoder: analog signal, sampling, quantizing, encoding, digital data"><g transform="translate(2 2)"><path class="ln" d="M82 29H116"/><path class="ah" d="M116 29L107 33L107 25Z"/><path class="ln" d="M208 29H250"/><path class="ah" d="M250 29L241 33L241 25Z"/><path class="ln" d="M350 29H392"/><path class="ah" d="M392 29L383 33L383 25Z"/><path class="ln" d="M484 29H518"/><path class="ah" d="M518 29L509 33L509 25Z"/><rect x="0" y="6" width="82" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="41" y="25.5" class="b">Analog</text><text x="41" y="42.5" class="sm">signal</text><rect x="116" y="6" width="92" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="162" y="34" class="b">Sampling</text><rect x="250" y="6" width="100" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="300" y="34" class="b">Quantizing</text><rect x="392" y="6" width="92" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="438" y="34" class="b">Encoding</text><rect x="518" y="6" width="106" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="571" y="25.5" class="b">11…1100</text><text x="571" y="42.5" class="sm">digital data</text><text x="229" y="78" class="b">PAM signal</text><text x="371" y="78" class="b">quantized signal</text></g></svg></div><figcaption>Sampling, then quantizing, then encoding</figcaption></figure>
+<ol>
+<li><strong>Sampling:</strong> measure the signal at regular intervals.</li>
+<li><strong>Quantizing:</strong> round each sample to the nearest allowed level.</li>
+<li><strong>Encoding:</strong> write each level as a group of bits.</li>
+</ol>
+<div class="box"><p class="t">Slide correction</p>
+<p>The picture on slide 4 puts <em>Encoding</em> before <em>Quantizing</em>. The order in the text is right: sample, <strong>quantize</strong>, then encode.</p>
+</div>
+<div class="sim" data-sim="pcm" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+</section>
+<section class="sheet" id="sampling" data-sec="Sampling"><div class="sh"><h2>Sampling</h2><span class="src">Slides 5–6</span><button class="bm" data-bm="sampling" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ideal</strong></td>
+<td>Takes an instant pulse of the signal. Easy to draw, hard to build.</td>
+</tr>
+<tr>
+<td><strong>Natural</strong></td>
+<td>A fast switch stays on for a short time. The samples keep the shape of the signal.</td>
+</tr>
+<tr>
+<td><strong>Flat-top</strong> (sample and hold)</td>
+<td>A circuit holds one value, so the top is flat. The most common method.</td>
+</tr>
+</tbody></table></div>
+<p>Sampling is also called <strong>pulse amplitude modulation (PAM)</strong>. Its result is <em>still analog</em>, because the sample values can be any number.</p>
+<p><strong>How often?</strong> At least twice the highest frequency: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>≥</mo><mn>2</mn><msub><mi>f</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_s\ge2f_{max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span> This is the Nyquist sampling rate used in the <a href="../../../data-communication-cse225/mid/data-and-signals/#bit-rate">voice example</a>.</p>
+</section>
+<section class="sheet" id="quantization" data-sec="Quantization and encoding"><div class="sh"><h2>Quantization and encoding</h2><span class="src">Slide 7</span><button class="bm" data-bm="quantization" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Take a signal between −20 V and +20 V and use <strong>8 levels</strong>. The height of one zone is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mi>L</mi></mfrac><mo>=</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>20</mn><mo stretchy="false">)</mo></mrow><mn>8</mn></mfrac><mo>=</mo><mn>5</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">\Delta=\frac{V_{max}-V_{min}}L=\frac{20-(-20)}8=5\text{ V}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">20</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">5</span><span class="mord text"><span class="mord"> V</span></span></span></span></span></span>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 540 242" style="--w:540px" role="img" aria-label="Nine samples between −20 V and +20 V placed in eight zones of height Δ = 5 V"><rect x="78" y="14" width="456" height="27" style="fill:var(--acc-s)"/><text x="20" y="32" class="b">7</text><rect x="78" y="41" width="456" height="27" style="fill:var(--soft)"/><text x="20" y="59" class="b">6</text><rect x="78" y="68" width="456" height="27" style="fill:var(--acc-s)"/><text x="20" y="86" class="b">5</text><rect x="78" y="95" width="456" height="27" style="fill:var(--soft)"/><text x="20" y="113" class="b">4</text><rect x="78" y="122" width="456" height="27" style="fill:var(--acc-s)"/><text x="20" y="140" class="b">3</text><rect x="78" y="149" width="456" height="27" style="fill:var(--soft)"/><text x="20" y="167" class="b">2</text><rect x="78" y="176" width="456" height="27" style="fill:var(--acc-s)"/><text x="20" y="194" class="b">1</text><rect x="78" y="203" width="456" height="27" style="fill:var(--soft)"/><text x="20" y="221" class="b">0</text><text x="71" y="234" class="sm" text-anchor="end" style="text-anchor:end">−4Δ</text><text x="71" y="207" class="sm" text-anchor="end" style="text-anchor:end">−3Δ</text><text x="71" y="180" class="sm" text-anchor="end" style="text-anchor:end">−2Δ</text><text x="71" y="153" class="sm" text-anchor="end" style="text-anchor:end">−Δ</text><text x="71" y="126" class="sm" text-anchor="end" style="text-anchor:end">0</text><text x="71" y="99" class="sm" text-anchor="end" style="text-anchor:end">Δ</text><text x="71" y="72" class="sm" text-anchor="end" style="text-anchor:end">2Δ</text><text x="71" y="45" class="sm" text-anchor="end" style="text-anchor:end">3Δ</text><text x="71" y="18" class="sm" text-anchor="end" style="text-anchor:end">4Δ</text><path class="ax" d="M78 8V234"/><path class="ax" d="M78 122H538"/><text x="20" y="8" class="sm">code</text><path class="sp" d="M104 122V154.9"/><circle cx="104" cy="154.9" r="4" style="fill:var(--acc)"/><text x="104" y="171.9" class="sm hb">−6.1</text><path class="sp" d="M154 122V81.5"/><circle cx="154" cy="81.5" r="4" style="fill:var(--acc)"/><text x="154" y="73.5" class="sm hb">7.5</text><path class="sp" d="M204 122V34.5"/><circle cx="204" cy="34.5" r="4" style="fill:var(--acc)"/><text x="204" y="26.5" class="sm hb">16.2</text><path class="sp" d="M254 122V15.6"/><circle cx="254" cy="15.6" r="4" style="fill:var(--acc)"/><text x="254" y="7.6" class="sm hb">19.7</text><path class="sp" d="M304 122V62.6"/><circle cx="304" cy="62.6" r="4" style="fill:var(--acc)"/><text x="304" y="54.6" class="sm hb">11.0</text><path class="sp" d="M354 122V151.7"/><circle cx="354" cy="151.7" r="4" style="fill:var(--acc)"/><text x="354" y="168.7" class="sm hb">−5.5</text><path class="sp" d="M404 122V183"/><circle cx="404" cy="183" r="4" style="fill:var(--acc)"/><text x="404" y="200" class="sm hb">−11.3</text><path class="sp" d="M454 122V172.8"/><circle cx="454" cy="172.8" r="4" style="fill:var(--acc)"/><text x="454" y="189.8" class="sm hb">−9.4</text><path class="sp" d="M504 122V154.4"/><circle cx="504" cy="154.4" r="4" style="fill:var(--acc)"/><text x="504" y="171.4" class="sm hb">−6.0</text></svg></div></figure>
+<ol class="flow"><li><strong>Normalize:</strong> divide each sample by Δ</li><li><strong>Quantize:</strong> take the middle of the zone (±0.5, ±1.5, ±2.5, ±3.5)</li><li><strong>Code:</strong> number the zones 0 to 7 from bottom to top</li><li><strong>Encode:</strong> write the code in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>8</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\log_28=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> bits</li></ol>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Sample (V)</th>
+<th>Normalized</th>
+<th>Quantized</th>
+<th>Error</th>
+<th>Code</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>−6.1</td>
+<td>−1.22</td>
+<td>−1.50</td>
+<td>−0.28</td>
+<td>2</td>
+<td>010</td>
+</tr>
+<tr>
+<td>7.5</td>
+<td>1.50</td>
+<td>1.50</td>
+<td>0</td>
+<td>5</td>
+<td>101</td>
+</tr>
+<tr>
+<td>16.2</td>
+<td>3.24</td>
+<td>3.50</td>
+<td>+0.26</td>
+<td>7</td>
+<td>111</td>
+</tr>
+<tr>
+<td>19.7</td>
+<td>3.94</td>
+<td>3.50</td>
+<td>−0.44</td>
+<td>7</td>
+<td>111</td>
+</tr>
+<tr>
+<td>11.0</td>
+<td>2.20</td>
+<td>2.50</td>
+<td>+0.30</td>
+<td>6</td>
+<td>110</td>
+</tr>
+<tr>
+<td>−5.5</td>
+<td>−1.10</td>
+<td>−1.50</td>
+<td>−0.40</td>
+<td>2</td>
+<td>010</td>
+</tr>
+<tr>
+<td>−11.3</td>
+<td>−2.26</td>
+<td>−2.50</td>
+<td>−0.24</td>
+<td>1</td>
+<td>001</td>
+</tr>
+<tr>
+<td>−9.4</td>
+<td>−1.88</td>
+<td>−1.50</td>
+<td>+0.38</td>
+<td>2</td>
+<td>010</td>
+</tr>
+<tr>
+<td>−6.0</td>
+<td>−1.20</td>
+<td>−1.50</td>
+<td>−0.30</td>
+<td>2</td>
+<td>010</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Slide correction</p>
+<p>The first error on the slide is −0.38. It should be <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.50</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1.22</mn><mo stretchy="false">)</mo><mo>=</mo><mrow><mo>−</mo><mn mathvariant="bold">0.28</mn></mrow></mrow><annotation encoding="application/x-tex">-1.50-(-1.22)=\mathbf{-0.28}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1.50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1.22</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">−</span><span class="mord mathbf">0.28</span></span><span class="mord tx">.</span></span></span></span></p>
+</div>
+<p>The <strong>quantization error</strong> is never more than half a zone. More levels make it smaller but need more bits.</p>
+</section>
+<section class="sheet" id="bit-rate" data-sec="PCM bit rate"><div class="sh"><h2>PCM bit rate</h2><span class="src">Slide 7</span><button class="bm" data-bm="bit-rate" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>bit rate</mtext><mo>=</mo><msub><mi>f</mi><mi>s</mi></msub><mo>×</mo><msub><mi>n</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\text{bit rate}=f_s\times n_b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">bit rate</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">f_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is the sampling rate and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>b</mi></msub><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>L</mi></mrow><annotation encoding="application/x-tex">n_b=\log_2L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span></span></span></span> is the number of bits per sample. Voice: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8000</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">8000\times8=64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span> kbps.</p>
+</section>
+<section class="sheet" id="decoder" data-sec="PCM decoder"><div class="sh"><h2>PCM decoder</h2><span class="src">Slide 8</span><button class="bm" data-bm="decoder" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 538 50" style="--w:538px" role="img" aria-label="PCM decoder: digital data, make and connect samples, low-pass filter, analog signal"><g transform="translate(2 2)"><path class="ln" d="M90 23H130"/><path class="ah" d="M130 23L121 27L121 19Z"/><path class="ln" d="M264 23H304"/><path class="ah" d="M304 23L295 27L295 19Z"/><path class="ln" d="M404 23H444"/><path class="ah" d="M444 23L435 27L435 19Z"/><rect x="0" y="0" width="90" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="45" y="19.5" class="b">Digital</text><text x="45" y="36.5" class="sm">data</text><rect x="130" y="0" width="134" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="197" y="19.5" class="b">Make and</text><text x="197" y="36.5" class="sm">connect samples</text><rect x="304" y="0" width="100" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="354" y="19.5" class="b">Low-pass</text><text x="354" y="36.5" class="sm">filter</text><rect x="444" y="0" width="90" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="489" y="19.5" class="b">Analog</text><text x="489" y="36.5" class="sm">signal</text></g></svg></div></figure>
+<p>The decoder turns the codes back into pulses, holds each one until the next (a <em>staircase</em>), and smooths the steps with a <strong>low-pass filter</strong>.</p>
+</section>
+<section class="sheet" id="delta" data-sec="Delta modulation"><div class="sh"><h2>Delta modulation</h2><span class="src">Slides 9–11</span><button class="bm" data-bm="delta" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>PCM is complex. <strong>Delta modulation</strong> is simpler. It does not send the value of the sample. It sends only the <strong>change</strong> from the last one.</p>
+<ul>
+<li>Signal above the staircase → send <strong>1</strong> and go up by δ</li>
+<li>Signal below the staircase → send <strong>0</strong> and go down by δ</li>
+</ul>
+<p>There are no code words. The bits are sent one after another.</p>
+<div class="sim" data-sim="dm" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 450 140" style="--w:450px" role="img" aria-label="Delta modulator with comparator, staircase maker and delay unit"><g transform="translate(2 2)"><path class="ln" d="M90 23H140"/><path class="ah" d="M140 23L131 27L131 19Z"/><path class="ln" d="M250 23H330"/><path class="ah" d="M330 23L321 27L321 19Z"/><path class="ln" d="M385 46V96"/><path class="ah" d="M385 96L381 87L389 87Z"/><path class="ln" d="M324 116H250"/><path class="ah" d="M250 116L259 112L259 120Z"/><path class="ln" d="M195 96V46"/><path class="ah" d="M195 46L199 55L191 55Z"/><rect x="0" y="0" width="90" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="45" y="19.5" class="b">Analog</text><text x="45" y="36.5" class="sm">signal</text><rect x="140" y="0" width="110" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="195" y="28" class="b">Comparator</text><rect x="330" y="0" width="110" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="385" y="19.5" class="b">11…1100</text><text x="385" y="36.5" class="sm">digital data</text><rect x="140" y="96" width="110" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="195" y="121" class="b">Delay unit</text><rect x="324" y="96" width="122" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="385" y="121" class="b">Staircase maker</text></g></svg></div><figcaption>Delta modulator: compare, build the staircase, delay, compare again</figcaption></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>PCM</th>
+<th>Delta modulation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sends</td>
+<td>The value of every sample</td>
+<td>Only up or down</td>
+</tr>
+<tr>
+<td>Bits per sample</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">n_b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Circuit</td>
+<td>Complex</td>
+<td>Simple</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="modes" data-sec="Transmission modes"><div class="sh"><h2>Transmission modes</h2><span class="src">Slides 12–16</span><button class="bm" data-bm="modes" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 584 192" style="--w:584px" role="img" aria-label="Transmission modes: parallel and serial; serial splits into asynchronous, synchronous and isochronous"><g transform="translate(2 2)"><path class="ln" d="M235 36V56H85V76"/><path class="ln" d="M235 36V56H365V76"/><path class="ln" d="M365 112V132H212V152"/><path class="ln" d="M365 112V152"/><path class="ln" d="M365 112V132H518V152"/><rect x="150" y="0" width="170" height="36" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="235" y="23" class="b">Data transmission</text><rect x="20" y="76" width="130" height="36" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="85" y="99" class="b">Parallel</text><rect x="300" y="76" width="130" height="36" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="365" y="99" class="b">Serial</text><rect x="150" y="152" width="124" height="36" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="212" y="175" class="b">Asynchronous</text><rect x="303" y="152" width="124" height="36" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="365" y="175" class="b">Synchronous</text><rect x="456" y="152" width="124" height="36" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="518" y="175" class="b">Isochronous</text></g></svg></div></figure>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Parallel</th>
+<th>Serial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">How</td>
+<td data-l="Parallel"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bits at a time, on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> wires</td>
+<td data-l="Serial">One bit after another, on one channel</td>
+</tr>
+<tr>
+<td data-l="">Speed</td>
+<td data-l="Parallel">Fast</td>
+<td data-l="Serial">Slower for the same clock</td>
+</tr>
+<tr>
+<td data-l="">Cost</td>
+<td data-l="Parallel">Expensive</td>
+<td data-l="Serial">Cheaper by about a factor of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></td>
+</tr>
+<tr>
+<td data-l="">Distance</td>
+<td data-l="Parallel">Short</td>
+<td data-l="Serial">Long</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="serial" data-sec="Serial: three kinds"><div class="sh"><h2>Serial: three kinds</h2><span class="src">Slides 17–19</span><button class="bm" data-bm="serial" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="sim" data-sim="serial" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<ul>
+<li><strong>Asynchronous:</strong> each byte is framed by 1 <strong>start bit (0)</strong> and 1 or more <strong>stop bits (1)</strong>. There may be a gap between bytes. “Asynchronous” is about bytes; inside a byte the bits still have equal length. Cheap, good for slow devices.</li>
+<li><strong>Synchronous:</strong> bits follow each other with no start bits, stop bits or gaps. Faster. The receiver has to group the bits itself.</li>
+<li><strong>Isochronous:</strong> the <em>whole stream</em> is synchronized, so data arrives at a <strong>fixed rate</strong>. Needed for real-time audio and video. TV sends 30 images per second and they must be shown at the same rate.</li>
+</ul>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Asynchronous</th>
+<th>Synchronous</th>
+<th>Isochronous</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Start and stop bits</td>
+<td data-l="Asynchronous">Yes</td>
+<td data-l="Synchronous">No</td>
+<td data-l="Isochronous">No</td>
+</tr>
+<tr>
+<td data-l="">Gaps</td>
+<td data-l="Asynchronous">Between bytes</td>
+<td data-l="Synchronous">Between frames</td>
+<td data-l="Isochronous">None allowed</td>
+</tr>
+<tr>
+<td data-l="">Best for</td>
+<td data-l="Asynchronous">Keyboard, slow links</td>
+<td data-l="Synchronous">Fast links between computers</td>
+<td data-l="Isochronous">Live audio and video</td>
+</tr>
+</tbody></table>
+<p>Asked in <a href="../../../data-communication-cse225/mid/solved-spring-26/#5b">Spring 26 Q5(b)</a>.</p>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/wave.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dc.js?v=mybksvq3" defer></script>
+</body></html>

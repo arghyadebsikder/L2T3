@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data, information and systems · CSE227 · L2T3</title>
+<meta name="description" content="Types of information, management levels, qualities of information, and what a system is">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/mid/information-and-systems/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/mid/information-and-systems/"><meta property="og:title" content="Data, information and systems · CSE227 · L2T3"><meta property="og:description" content="Types of information, management levels, qualities of information, and what a system is"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="mid" data-s="information-and-systems">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#data">Data and information</a><a href="#types">Four types of information</a><a href="#levels">Management levels</a><a href="#need">Why we need information systems</a><a href="#quality">Qualities of information</a><a href="#system">What is a system</a><a href="#system-types">Types of system</a><a href="#cbis">Computer-based information systems</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 1</p><h1>Data, information and systems</h1><p class="lead">Who needs which information, what makes information good, and what we mean by the word system.</p><div class="acts"><button class="chip" data-pin="cse227/mid/information-and-systems" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#data">Data and information</a></li><li><a href="#types">Four types of information</a></li><li><a href="#levels">Management levels</a></li><li><a href="#need">Why we need information systems</a></li><li><a href="#quality">Qualities of information</a></li><li><a href="#system">What is a system</a></li><li><a href="#system-types">Types of system</a></li><li><a href="#cbis">Computer-based information systems</a></li></ul></details></div><section class="sheet" id="data" data-sec="Data and information"><div class="sh"><h2>Data and information</h2><span class="src">Slide 3</span><button class="bm" data-bm="data" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Data</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Raw material</td>
+<td>Processed data</td>
+</tr>
+<tr>
+<td>Collecting it costs money, so collect only what is necessary and enough</td>
+<td>Helps to run an organization efficiently</td>
+</tr>
+<tr>
+<td>Mostly used by machines</td>
+<td>Used by managers to take action</td>
+</tr>
+<tr>
+<td>Useless until it is processed</td>
+<td>Useful for decisions</td>
+</tr>
+</tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 484 50" style="--w:484px" role="img" aria-label="Data is processed into information"><g transform="translate(2 2)"><path class="ln" d="M110 23H170"/><path class="ah" d="M170 23L161 27L161 19Z"/><path class="ln" d="M280 23H340"/><path class="ah" d="M340 23L331 27L331 19Z"/><rect x="0" y="0" width="110" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="55" y="19.5" class="b">Data</text><text x="55" y="36.5" class="sm">raw facts</text><rect x="170" y="0" width="110" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="225" y="28" class="b">Processing</text><rect x="340" y="0" width="140" height="46" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="410" y="19.5" class="b">Information</text><text x="410" y="36.5" class="sm">used for decisions</text></g></svg></div></figure>
+</section>
+<section class="sheet" id="types" data-sec="Four types of information"><div class="sh"><h2>Four types of information</h2><span class="src">Slides 4–6</span><button class="bm" data-bm="types" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>Used for</th>
+<th>Shopkeeper example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Type"><strong>Operational</strong></td>
+<td data-l="Used for">Day-to-day work</td>
+<td data-l="Shopkeeper example">Daily sales, items to reorder, overstocked items, overdue payments</td>
+</tr>
+<tr>
+<td data-l="Type"><strong>Tactical</strong></td>
+<td data-l="Used for">Short-range decisions to improve profit and performance</td>
+<td data-l="Shopkeeper example">Fast and slow items, reliable suppliers, sales trends</td>
+</tr>
+<tr>
+<td data-l="Type"><strong>Strategic</strong></td>
+<td data-l="Used for">Long-range planning and direction. Less structured.</td>
+<td data-l="Shopkeeper example">Open a new branch? Start an e-shop? Sell new kinds of items?</td>
+</tr>
+<tr>
+<td data-l="Type"><strong>Statutory</strong></td>
+<td data-l="Used for">Required by law and sent to the government</td>
+<td data-l="Shopkeeper example">Income tax account, sales tax account</td>
+</tr>
+</tbody></table>
+<div class="sim" data-sim="info" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="box"><p class="t">How to decide</p>
+<p>Ask two questions: <em>Who needs it?</em> and <em>For how long a view?</em> Today → operational. This season → tactical. The next few years → strategic. The government asked → statutory.</p>
+</div>
+</section>
+<section class="sheet" id="levels" data-sec="Management levels"><div class="sh"><h2>Management levels</h2><span class="src">Slides 7, 9, 22</span><button class="bm" data-bm="levels" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Different managers need different information. Higher up there is <strong>less</strong> of it and it is <strong>less structured</strong>.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 460 212" style="--w:460px" role="img" aria-label="Management pyramid: strategic at the top, tactical in the middle, operational at the bottom"><path d="M215 8L215 8L272 68L158 68Z" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="215" y="57" class="b">Strategic</text><text x="425" y="44" class="b">DSS</text><text x="97" y="48" class="sm">Top managers</text><path d="M158 68L272 68L329 128L101 128Z" style="fill:var(--ok-s);stroke:var(--fg);stroke-width:1.5"/><text x="215" y="95" class="b">Tactical</text><text x="215" y="113" class="sm">Middle managers</text><text x="425" y="104" class="b">MIS</text><path d="M101 128L329 128L386 188L44 188Z" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="215" y="155" class="b">Operational</text><text x="215" y="173" class="sm">Line managers</text><text x="425" y="164" class="b">BDP</text><text x="425" y="206" class="sm">system</text><path class="ln" d="M20 182V22"/><path class="ah" d="M20 16L24 25L16 25Z"/><text class="sm" transform="translate(12 104) rotate(-90)">less detail, longer view</text></svg></div><figcaption>Management pyramid</figcaption></figure>
+<table class="stk">
+<thead>
+<tr>
+<th>Level</th>
+<th>Volume of information</th>
+<th>Structure</th>
+<th>Decision</th>
+<th>Computer system</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Level"><strong>Top</strong> managers (chief executive)</td>
+<td data-l="Volume of information">Low, condensed</td>
+<td data-l="Structure">Unstructured</td>
+<td data-l="Decision">Strategic, long-range</td>
+<td data-l="Computer system">DSS</td>
+</tr>
+<tr>
+<td data-l="Level"><strong>Middle</strong> managers (production, marketing, materials, finance, HR)</td>
+<td data-l="Volume of information">Medium, moderately processed</td>
+<td data-l="Structure">Moderately structured</td>
+<td data-l="Decision">Tactical, short-range</td>
+<td data-l="Computer system">MIS</td>
+</tr>
+<tr>
+<td data-l="Level"><strong>Line</strong> managers</td>
+<td data-l="Volume of information">Large, detailed reports</td>
+<td data-l="Structure">Highly structured</td>
+<td data-l="Decision">Operational, day-to-day</td>
+<td data-l="Computer system">BDP</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="need" data-sec="Why we need information systems"><div class="sh"><h2>Why we need information systems</h2><span class="src">Slide 8</span><button class="bm" data-bm="need" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li>Organizations grow, so the amount of data grows</li>
+<li>Data must be processed in time for quick action</li>
+<li>Better information makes a company more competitive</li>
+<li>Organizations are more complex and spread over many places</li>
+<li>The same data can be processed in different ways for different people</li>
+</ul>
+</section>
+<section class="sheet" id="quality" data-sec="Qualities of information"><div class="sh"><h2>Qualities of information</h2><span class="src">Slide 10</span><button class="bm" data-bm="quality" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Quality</th>
+<th>How to make sure of it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Accurate</strong></td>
+<td>Check the input and the processing rules</td>
+</tr>
+<tr>
+<td><strong>Complete</strong></td>
+<td>Include all the data</td>
+</tr>
+<tr>
+<td><strong>Timely</strong></td>
+<td>Give it at the right time</td>
+</tr>
+<tr>
+<td><strong>Trustworthy</strong></td>
+<td>Do not hide unpleasant information</td>
+</tr>
+<tr>
+<td><strong>Relevant</strong></td>
+<td>Understand what the user needs</td>
+</tr>
+<tr>
+<td><strong>Brief</strong></td>
+<td>Summarize</td>
+</tr>
+<tr>
+<td><strong>Up to date</strong></td>
+<td>Include everything up to now</td>
+</tr>
+<tr>
+<td><strong>Significant</strong></td>
+<td>Use a clear format and charts</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="system" data-sec="What is a system"><div class="sh"><h2>What is a system</h2><span class="src">Slides 11–15</span><button class="bm" data-bm="system" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The word comes from the Greek <em>systema</em>: an organized relationship among working parts.</p>
+<div class="box"><p class="t">System</p>
+<p>An orderly grouping of interdependent components, linked together according to a plan, to achieve a specific objective.</p>
+</div>
+<p><strong>Five characteristics</strong></p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organization</td>
+<td>Structure and order</td>
+</tr>
+<tr>
+<td>Interaction</td>
+<td>How each component works with the others</td>
+</tr>
+<tr>
+<td>Interdependence</td>
+<td>The parts depend on each other</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>The parts work together although each has its own job</td>
+</tr>
+<tr>
+<td>Central objective</td>
+<td>One common goal, real or stated</td>
+</tr>
+</tbody></table></div>
+<p><strong>Elements of a system</strong></p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 576 236" style="--w:576px" role="img" aria-label="Input goes to the processor and becomes output, control guides the processor, feedback goes from output to control"><g transform="translate(2 2)"><path class="ln" d="M80 114H170"/><path class="ah" d="M170 114L161 118L161 110Z"/><path class="ln" d="M280 114H490"/><path class="ah" d="M490 114L481 118L481 110Z"/><path class="ln" d="M225 68V92"/><path class="ah" d="M225 92L221 83L229 83Z"/><path class="ln" d="M530 92V80H380V68"/><path class="ah" d="M380 68L384 77L376 77Z"/><path class="ln" d="M330 49H280"/><path class="ah" d="M280 49L289 45L289 53Z"/><rect x="120" y="0" width="330" height="196" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:none;stroke-dasharray:5 4"/><text x="285" y="18" class="b">Boundary</text><rect x="0" y="92" width="80" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="40" y="119" class="b">Input</text><rect x="170" y="92" width="110" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="225" y="119" class="b">Processor</text><rect x="170" y="30" width="110" height="38" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="225" y="54" class="b">Control</text><rect x="330" y="30" width="100" height="38" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="380" y="54" class="b">Feedback</text><rect x="490" y="92" width="80" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="530" y="119" class="b">Output</text><text x="285" y="226" class="b">Environment: everything outside</text></g></svg></div><figcaption>Everything inside the dashed line belongs to the system</figcaption></figure>
+<ul>
+<li><strong>Input and output:</strong> what enters for processing, and the result</li>
+<li><strong>Processor:</strong> changes input into output</li>
+<li><strong>Control:</strong> guides the system</li>
+<li><strong>Feedback:</strong> compares the output with a standard</li>
+<li><strong>Environment:</strong> the larger system around it</li>
+<li><strong>Boundary and interface:</strong> the limits of the system</li>
+</ul>
+</section>
+<section class="sheet" id="system-types" data-sec="Types of system"><div class="sh"><h2>Types of system</h2><span class="src">Slides 17–20</span><button class="bm" data-bm="system-types" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Pair</th>
+<th>First</th>
+<th>Second</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Pair"><strong>Physical / abstract</strong></td>
+<td data-l="First">You can touch it. A desk is static, a computer is dynamic.</td>
+<td data-l="Second">An idea or a model of a real or planned system</td>
+</tr>
+<tr>
+<td data-l="Pair"><strong>Deterministic / probabilistic</strong></td>
+<td data-l="First">The result is certain: 2 hydrogen + 1 oxygen → water</td>
+<td data-l="Second">The result is only likely: weather forecast, mail delivery</td>
+</tr>
+<tr>
+<td data-l="Pair"><strong>Open / closed</strong></td>
+<td data-l="First">Exchanges things with its environment and adapts: an open cup of coffee</td>
+<td data-l="Second">Isolated from the environment: a cup with a lid, a closed bottle. A completely closed system is rare.</td>
+</tr>
+<tr>
+<td data-l="Pair"><strong>Formal / informal</strong></td>
+<td data-l="First">Follows the organization chart, with positions and lines of authority</td>
+<td data-l="Second">Based on people. Meets personal needs and helps to solve work problems.</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="cbis" data-sec="Computer-based information systems"><div class="sh"><h2>Computer-based information systems</h2><span class="src">Slides 21–30</span><button class="bm" data-bm="cbis" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>BDP</th>
+<th>MIS</th>
+<th>DSS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Full name</td>
+<td data-l="BDP">Business data processing</td>
+<td data-l="MIS">Management information system</td>
+<td data-l="DSS">Decision support system</td>
+</tr>
+<tr>
+<td data-l="">Information</td>
+<td data-l="BDP">Operational</td>
+<td data-l="MIS">Tactical</td>
+<td data-l="DSS">Strategic</td>
+</tr>
+<tr>
+<td data-l="">What it does</td>
+<td data-l="BDP">Records and processes transactions</td>
+<td data-l="MIS">Analyses routine data with statistics and operations research</td>
+<td data-l="DSS">Uses models, simulation, old data, graphs and some AI</td>
+</tr>
+<tr>
+<td data-l="">Examples</td>
+<td data-l="BDP">Payroll, orders, reservations, stock control, fund transfer</td>
+<td data-l="MIS">HR, library, enrolment, academic and grading systems</td>
+<td data-l="DSS">Clinical DSS, group DSS, climate, logistics and financial planning</td>
+</tr>
+</tbody></table>
+<p><strong>Steps of BDP:</strong> enter data → edit and check → control check (is it correct and reasonable?) → store clean data in a database.</p>
+<p><strong>Two ways to process</strong></p>
+<ul>
+<li><strong>OLTP</strong> (online transaction processing): immediate. Checking a bank balance, booking a railway ticket.</li>
+<li><strong>Batch processing:</strong> a large amount at regular times. Exam results at the end of a semester, payroll every month.</li>
+</ul>
+<div class="box"><p class="t">In the exam</p>
+<p>“Identify the operational, tactical, strategic and statutory information” comes with a long story every time: <a href="../../../systems-analysis-and-design-cse227/mid/solved-fall-26/#1a">Fall 26 Q1(a)</a>, <a href="../../../systems-analysis-and-design-cse227/mid/solved-spring-26/#1a">Spring 26 Q1(a)</a>, <a href="../../../systems-analysis-and-design-cse227/mid/solved-fall-25/#1a">Fall 25 Q1(a)</a>.</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-sad.js?v=mybksvq3" defer></script>
+</body></html>

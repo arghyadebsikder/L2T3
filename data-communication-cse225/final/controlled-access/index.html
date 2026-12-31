@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Controlled access · CSE225 · L2T3</title>
+<meta name="description" content="Reservation, polling with select and poll, and token passing with its four ring topologies">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/final/controlled-access/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/final/controlled-access/"><meta property="og:title" content="Controlled access · CSE225 · L2T3"><meta property="og:description" content="Reservation, polling with select and poll, and token passing with its four ring topologies"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse225" data-p="final" data-s="controlled-access">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#idea">The idea</a><a href="#reservation">Reservation</a><a href="#polling">Polling</a><a href="#token">Token passing</a><a href="#compare">Compare</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE225 · Lesson 8</p><h1>Controlled access</h1><p class="lead">Here nobody speaks without permission. The stations agree on who has the right to send, so there are no collisions.</p><div class="acts"><button class="chip" data-pin="cse225/final/controlled-access" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#idea">The idea</a></li><li><a href="#reservation">Reservation</a></li><li><a href="#polling">Polling</a></li><li><a href="#token">Token passing</a></li><li><a href="#compare">Compare</a></li></ul></details></div><section class="sheet" id="idea" data-sec="The idea"><div class="sh"><h2>The idea</h2><span class="src">Week 12.2 · 6</span><button class="bm" data-bm="idea" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>In <strong>controlled access</strong> the stations consult one another to find which one has the right to send. A station cannot send unless it is authorized. There are three methods:</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Method</th>
+<th>Who gives permission?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reservation</td>
+<td>you book your turn before sending</td>
+</tr>
+<tr>
+<td>Polling</td>
+<td>a primary station asks each one</td>
+</tr>
+<tr>
+<td>Token passing</td>
+<td>you may send only while you hold the token</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="reservation" data-sec="Reservation"><div class="sh"><h2>Reservation</h2><span class="src">Week 12.2 · 7–8</span><button class="bm" data-bm="reservation" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Time is divided into intervals. Each interval starts with a <strong>reservation frame</strong> that has one <strong>minislot for each station</strong>. A station that wants to send puts a 1 in its own minislot. Then the stations that booked send their data in order.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 612 100" style="--w:612px" role="img" aria-label="Reservation frames and data frames"><text x="8" y="14" class="sm" text-anchor="start">moving to the right →</text><rect x="8" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="16" y="62" class="b" style="fill:var(--mute)">0</text><text x="16" y="34" class="sm">5</text><rect x="24" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="32" y="62" class="b" style="fill:var(--mute)">0</text><text x="32" y="34" class="sm">4</text><rect x="40" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="48" y="62" class="b" style="fill:var(--mute)">0</text><text x="48" y="34" class="sm">3</text><rect x="56" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="64" y="62" class="b" style="fill:var(--mute)">0</text><text x="64" y="34" class="sm">2</text><rect x="72" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="80" y="62" class="b" style="fill:var(--mute)">0</text><text x="80" y="34" class="sm">1</text><text x="48" y="92" class="sm">reservation</text><rect x="98" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="106" y="62" class="b" style="fill:var(--mute)">0</text><text x="106" y="34" class="sm">5</text><rect x="114" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="122" y="62" class="b" style="fill:var(--mute)">0</text><text x="122" y="34" class="sm">4</text><rect x="130" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="138" y="62" class="b" style="fill:var(--mute)">0</text><text x="138" y="34" class="sm">3</text><rect x="146" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="154" y="62" class="b" style="fill:var(--mute)">0</text><text x="154" y="34" class="sm">2</text><rect x="162" y="40" width="16" height="34" rx="0" style="fill:var(--acc);stroke:var(--fg);stroke-width:1.5"/><text x="170" y="62" class="b" style="fill:var(--bg)">1</text><text x="170" y="34" class="sm">1</text><text x="138" y="92" class="sm">reservation</text><rect x="182" y="40" width="78" height="34" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="221" y="62" class="b">Data 1</text><rect x="270" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="278" y="62" class="b" style="fill:var(--mute)">0</text><text x="278" y="34" class="sm">5</text><rect x="286" y="40" width="16" height="34" rx="0" style="fill:var(--acc);stroke:var(--fg);stroke-width:1.5"/><text x="294" y="62" class="b" style="fill:var(--bg)">1</text><text x="294" y="34" class="sm">4</text><rect x="302" y="40" width="16" height="34" rx="0" style="fill:var(--acc);stroke:var(--fg);stroke-width:1.5"/><text x="310" y="62" class="b" style="fill:var(--bg)">1</text><text x="310" y="34" class="sm">3</text><rect x="318" y="40" width="16" height="34" rx="0" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="326" y="62" class="b" style="fill:var(--mute)">0</text><text x="326" y="34" class="sm">2</text><rect x="334" y="40" width="16" height="34" rx="0" style="fill:var(--acc);stroke:var(--fg);stroke-width:1.5"/><text x="342" y="62" class="b" style="fill:var(--bg)">1</text><text x="342" y="34" class="sm">1</text><text x="310" y="92" class="sm">reservation</text><rect x="354" y="40" width="78" height="34" rx="3" style="fill:var(--bad-s);stroke:var(--fg);stroke-width:1.5"/><text x="393" y="62" class="b">Data 4</text><rect x="436" y="40" width="78" height="34" rx="3" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="475" y="62" class="b">Data 3</text><rect x="518" y="40" width="78" height="34" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="557" y="62" class="b">Data 1</text></svg></div><figcaption>5 stations. First interval (right): stations 1, 3 and 4 booked. Second: only station 1. Third: nobody.</figcaption></figure>
+<p>If there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> stations, there are exactly <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> minislots. No collision is possible, but the reservation frame costs time even when nobody wants to send.</p>
+</section>
+<section class="sheet" id="polling" data-sec="Polling"><div class="sh"><h2>Polling</h2><span class="src long">Week 12.2 · 9–11</span><button class="bm" data-bm="polling" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>One device is the <strong>primary</strong>, the others are <strong>secondary</strong>. <strong>All data goes through the primary</strong>, even from one secondary to another. The primary decides who may use the link. It has two functions.</p>
+<div class="cols c2">
+<div>
+<p><strong>Select:</strong> the primary <strong>has something to send</strong>. It first asks whether the target is ready.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 380 230.8" style="--w:380px" role="img" aria-label="Message exchange between Primary, A, B: Primary -&gt; B : SEL; B -&gt; Primary : ACK; Primary -&gt; B : Data; B -&gt; Primary : ACK"><rect x="27.8" y="6" width="84.4" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="70" y="24" class="b">Primary</text><path class="ln" d="M70 32V222.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="164" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="190" y="24" class="b">A</text><path class="ln" d="M190 32V222.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="284" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="310" y="24" class="b">B</text><path class="ln" d="M310 32V222.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><path class="ln" d="M70 52L310 71.2"/><path class="ah" d="M310 71.2L301.4 66L300.7 75Z"/><text x="190" y="54.6" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">SEL</text><path class="ln" d="M310 95.2L70 114.4"/><path class="ah" d="M70 114.4L79.3 118.2L78.6 109.2Z"/><text x="190" y="97.8" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">ACK</text><path class="ln" d="M70 138.4L310 157.6"/><path class="ah" d="M310 157.6L301.4 152.4L300.7 161.4Z"/><text x="190" y="141" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Data</text><path class="ln" d="M310 181.6L70 200.8"/><path class="ah" d="M70 200.8L79.3 204.6L78.6 195.6Z"/><text x="190" y="184.2" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">ACK</text></svg></div></figure>
+</div>
+<div>
+<p><strong>Poll:</strong> the primary <strong>wants to receive</strong>. It asks each device in turn whether it has data.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 380 254.8" style="--w:380px" role="img" aria-label="Message exchange between Primary, A, B: Primary -&gt; A : Poll; A -&gt; Primary : NAK; Primary -&gt; B : Poll; B -&gt; Primary : Data; Primary -&gt; B : ACK"><rect x="27.8" y="6" width="84.4" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="70" y="24" class="b">Primary</text><path class="ln" d="M70 32V246.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="164" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="190" y="24" class="b">A</text><path class="ln" d="M190 32V246.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><rect x="284" y="6" width="52" height="26" rx="5" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="310" y="24" class="b">B</text><path class="ln" d="M310 32V246.8" style="stroke:var(--mute);stroke-dasharray:4 4"/><path class="ln" d="M70 52L190 61.6"/><path class="ah" d="M190 61.6L181.4 56.4L180.7 65.4Z"/><text x="130" y="49.8" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Poll</text><path class="ln" d="M190 85.6L70 95.2"/><path class="ah" d="M70 95.2L79.3 99L78.6 90Z"/><text x="130" y="83.4" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">NAK</text><path class="ln" d="M70 119.2L310 138.4"/><path class="ah" d="M310 138.4L301.4 133.2L300.7 142.2Z"/><text x="190" y="121.8" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Poll</text><path class="ln" d="M310 162.4L70 181.6"/><path class="ah" d="M70 181.6L79.3 185.4L78.6 176.4Z"/><text x="190" y="165" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">Data</text><path class="ln" d="M70 205.6L310 224.8"/><path class="ah" d="M310 224.8L301.4 219.6L300.7 228.6Z"/><text x="190" y="208.2" class="b" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">ACK</text></svg></div></figure>
+</div>
+</div>
+<p>In the poll picture A has nothing to send and answers <strong>NAK</strong>. So the primary asks B, and B answers with data.</p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Select</th>
+<th>Poll</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Used when</td>
+<td data-l="Select">the primary has data to send</td>
+<td data-l="Poll">the primary is ready to receive</td>
+</tr>
+<tr>
+<td data-l="">Direction of data</td>
+<td data-l="Select">primary → secondary</td>
+<td data-l="Poll">secondary → primary</td>
+</tr>
+<tr>
+<td data-l="">First frame</td>
+<td data-l="Select"><strong>SEL</strong> with the address of the receiver</td>
+<td data-l="Poll"><strong>Poll</strong> to each secondary in turn</td>
+</tr>
+<tr>
+<td data-l="">Answer if ready</td>
+<td data-l="Select">ACK (“I am ready”)</td>
+<td data-l="Poll">the data frame</td>
+</tr>
+<tr>
+<td data-l="">Answer if not</td>
+<td data-l="Select">NAK or no answer</td>
+<td data-l="Poll">NAK (“nothing to send”), then the next one is polled</td>
+</tr>
+<tr>
+<td data-l="">Last frame</td>
+<td data-l="Select">ACK from the secondary</td>
+<td data-l="Poll">ACK from the primary</td>
+</tr>
+</tbody></table>
+<p><strong>Drawback:</strong> if the primary fails, the whole system goes down.</p>
+<p>Asked in <a href="../../../data-communication-cse225/final/solved-fall-25/#4a">Fall 25 Q4(a)</a> and <a href="../../../data-communication-cse225/final/solved-spring-26/#4c">Spring 26 Q4(c)</a>.</p>
+</section>
+<section class="sheet" id="token" data-sec="Token passing"><div class="sh"><h2>Token passing</h2><span class="src long">Week 12.2 · 12–13</span><button class="bm" data-bm="token" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The stations form a <strong>logical ring</strong>. Each one has a <strong>predecessor</strong> and a <strong>successor</strong>. A special small packet, the <strong>token</strong>, goes round. Only the station holding the token may send. When it has no more data, it passes the token to its successor.</p>
+<div class="sim" data-sim="token" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<p>The ring is <strong>logical</strong>: the stations do not have to be wired in a circle.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 374 300" style="--w:374px" role="img" aria-label="Four ways to build a token-passing ring: physical ring, dual ring, bus ring and star ring"><text x="85" y="16" class="b">Physical ring</text><path class="ln" d="M51 42L119 42"/><path class="ah" d="M119 42L110 37.5L110 46.5Z"/><path class="ln" d="M136 56L136 108"/><path class="ah" d="M136 108L140.5 99L131.5 99Z"/><path class="ln" d="M119 122L51 122"/><path class="ah" d="M51 122L60 126.5L60 117.5Z"/><path class="ln" d="M34 108L34 56"/><path class="ah" d="M34 56L29.5 65L38.5 65Z"/><rect x="17" y="29" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="34" y="47" class="b">1</text><rect x="119" y="29" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="47" class="b">2</text><rect x="119" y="109" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="127" class="b">3</text><rect x="17" y="109" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="34" y="127" class="b">4</text><text x="285" y="16" class="b">Dual ring</text><path class="ln" d="M251 42L319 42"/><path class="ah" d="M319 42L310 37.5L310 46.5Z"/><path class="ln" d="M319 51L251 51" style="stroke:var(--acc);stroke-dasharray:4 3"/><path class="ah" d="M251 51L260 55.5L260 46.5Z"/><path class="ln" d="M336 56L336 108"/><path class="ah" d="M336 108L340.5 99L331.5 99Z"/><path class="ln" d="M327 108L327 56" style="stroke:var(--acc);stroke-dasharray:4 3"/><path class="ah" d="M327 56L322.5 65L331.5 65Z"/><path class="ln" d="M319 122L251 122"/><path class="ah" d="M251 122L260 126.5L260 117.5Z"/><path class="ln" d="M251 113L319 113" style="stroke:var(--acc);stroke-dasharray:4 3"/><path class="ah" d="M319 113L310 108.5L310 117.5Z"/><path class="ln" d="M234 108L234 56"/><path class="ah" d="M234 56L229.5 65L238.5 65Z"/><path class="ln" d="M243 56L243 108" style="stroke:var(--acc);stroke-dasharray:4 3"/><path class="ah" d="M243 108L247.5 99L238.5 99Z"/><rect x="217" y="29" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="234" y="47" class="b">1</text><rect x="319" y="29" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="336" y="47" class="b">2</text><rect x="319" y="109" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="336" y="127" class="b">3</text><rect x="217" y="109" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="234" y="127" class="b">4</text><text x="85" y="170" class="b">Bus ring</text><path class="ln" d="M14 236H156" style="stroke-width:4"/><path class="ln" d="M34 209V236"/><path class="ln" d="M136 209V236"/><path class="ln" d="M136 263V236"/><path class="ln" d="M34 263V236"/><path class="ln" d="M51 196H119M153 196h10v80h-10M119 276H51M17 276h-10v-80h10" style="stroke:var(--acc);stroke-dasharray:4 3"/><rect x="17" y="183" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="34" y="201" class="b">1</text><rect x="119" y="183" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="201" class="b">2</text><rect x="119" y="263" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="136" y="281" class="b">3</text><rect x="17" y="263" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="34" y="281" class="b">4</text><text x="285" y="170" class="b">Star ring</text><rect x="265" y="222" width="40" height="28" rx="4" style="fill:var(--fg);stroke:var(--fg);stroke-width:1.5"/><text x="285" y="241" class="b" style="fill:var(--bg);font-size:12px">hub</text><path class="ln" d="M234 196L285 236"/><path class="ln" d="M336 196L285 236"/><path class="ln" d="M336 276L285 236"/><path class="ln" d="M234 276L285 236"/><rect x="217" y="183" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="234" y="201" class="b">1</text><rect x="319" y="183" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="336" y="201" class="b">2</text><rect x="319" y="263" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="336" y="281" class="b">3</text><rect x="217" y="263" width="34" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="234" y="281" class="b">4</text><rect x="265" y="222" width="40" height="28" rx="4" style="fill:var(--fg);stroke:var(--fg);stroke-width:1.5"/><text x="285" y="241" class="b" style="fill:var(--bg);font-size:12px">hub</text></svg></div><figcaption>1 → 2 → 3 → 4 → 1 in every case. Blue dashed lines show the logical ring, or the backup ring of the dual ring.</figcaption></figure>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Topology</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Physical ring</td>
+<td>if one link breaks, the whole system fails</td>
+</tr>
+<tr>
+<td>Dual ring</td>
+<td>a second ring in the opposite direction, used in an emergency (FDDI)</td>
+</tr>
+<tr>
+<td>Bus ring</td>
+<td>stations on one cable, each knows the address of its successor (Token Bus)</td>
+</tr>
+<tr>
+<td>Star ring</td>
+<td>the wiring inside a hub makes the ring. A broken link is bypassed (Token Ring)</td>
+</tr>
+</tbody></table></div>
+<p><strong>The token needs care:</strong> it can get lost or damaged, a station must not keep it too long, and priorities can be given to some stations.</p>
+</section>
+<section class="sheet" id="compare" data-sec="Compare"><div class="sh"><h2>Compare</h2><span class="src">Week 12.2</span><button class="bm" data-bm="compare" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Reservation</th>
+<th>Polling</th>
+<th>Token passing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Control</td>
+<td data-l="Reservation">shared, through the reservation frame</td>
+<td data-l="Polling">one primary</td>
+<td data-l="Token passing">shared, through the token</td>
+</tr>
+<tr>
+<td data-l="">Extra traffic</td>
+<td data-l="Reservation"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> minislots in every interval</td>
+<td data-l="Polling">poll, SEL, ACK, NAK frames</td>
+<td data-l="Token passing">the token</td>
+</tr>
+<tr>
+<td data-l="">Weak point</td>
+<td data-l="Reservation">time wasted when few stations send</td>
+<td data-l="Polling">the primary</td>
+<td data-l="Token passing">lost token</td>
+</tr>
+<tr>
+<td data-l="">Collisions</td>
+<td data-l="Reservation">none</td>
+<td data-l="Polling">none</td>
+<td data-l="Token passing">none</td>
+</tr>
+</tbody></table>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p><strong>Select</strong> আর <strong>Poll</strong> গুলিয়ে যায়, তাই সোজা মনে রাখো: primary-র কাছে দেওয়ার মতো কিছু থাকলে <strong>Select</strong> (“তুমি কি নেওয়ার জন্য তৈরি?”), আর primary নিতে চাইলে <strong>Poll</strong> (“তোমার কি কিছু পাঠানোর আছে?”)।</p>
+<p>Token passing হলো microphone হাতে হাতে দেওয়ার মতো: যার হাতে mic, শুধু সেই কথা বলতে পারে।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/dc.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dcf.js?v=mybksvq3" defer></script>
+</body></html>

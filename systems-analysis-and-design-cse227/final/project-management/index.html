@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Managing the project · CSE227 · L2T3</title>
+<meta name="description" content="Projects, project managers, system service request, the four phases, expected time with PERT, and the Gantt chart">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/project-management/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/project-management/"><meta property="og:title" content="Managing the project · CSE227 · L2T3"><meta property="og:description" content="Projects, project managers, system service request, the four phases, expected time with PERT, and the Gantt chart"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="final" data-s="project-management">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#why">Why it matters</a><a href="#ssr">How a project starts</a><a href="#art">What the manager balances</a><a href="#et">Expected time with PERT</a><a href="#gantt">Gantt chart</a><a href="#compare">Gantt or network?</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 3</p><h1>Managing the project</h1><p class="lead">A good plan answers three questions: what has to be done, how long does each part take, and what must wait for what.</p><div class="acts"><button class="chip" data-pin="cse227/final/project-management" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#why">Why it matters</a></li><li><a href="#ssr">How a project starts</a></li><li><a href="#art">What the manager balances</a></li><li><a href="#et">Expected time with PERT</a></li><li><a href="#gantt">Gantt chart</a></li><li><a href="#compare">Gantt or network?</a></li></ul></details></div><section class="sheet" id="why" data-sec="Why it matters"><div class="sh"><h2>Why it matters</h2><span class="src">Slides 3, 6</span><button class="bm" data-bm="why" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Project management</strong> may be the most important part of system development. It helps to</p>
+<ul>
+<li>meet the expectations of the customer,</li>
+<li>stay inside the <strong>budget</strong> and the <strong>time</strong>.</li>
+</ul>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Project</strong></td>
+<td>A planned set of related activities to reach an objective, with a beginning and an end</td>
+</tr>
+<tr>
+<td><strong>Project management</strong></td>
+<td>A controlled process of initiating, planning, executing and closing down a project</td>
+</tr>
+<tr>
+<td><strong>Project manager</strong></td>
+<td>A systems analyst with management and leadership skills who leads all four phases</td>
+</tr>
+<tr>
+<td><strong>Deliverable</strong></td>
+<td>The end product of an SDLC phase, for example the SRS</td>
+</tr>
+</tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 604 56" style="--w:604px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M126 26H158"/><path class="ah" d="M158 26L149 30L149 22Z"/><path class="ln" d="M284 26H316"/><path class="ah" d="M316 26L307 30L307 22Z"/><path class="ln" d="M442 26H474"/><path class="ah" d="M474 26L465 30L465 22Z"/><rect x="0" y="2" width="126" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="63" y="22.5" class="b">1 Initiation</text><text x="63" y="39.5" class="sm">set up the team</text><rect x="158" y="2" width="126" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="221" y="22.5" class="b">2 Planning</text><text x="221" y="39.5" class="sm">tasks, time, budget</text><rect x="316" y="2" width="126" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="379" y="22.5" class="b">3 Execution</text><text x="379" y="39.5" class="sm">do and monitor</text><rect x="474" y="2" width="126" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="537" y="22.5" class="b">4 Closedown</text><text x="537" y="39.5" class="sm">review and close</text></g></svg></div><figcaption>The four phases of project management</figcaption></figure>
+</section>
+<section class="sheet" id="ssr" data-sec="How a project starts"><div class="sh"><h2>How a project starts</h2><span class="src">Slides 4–5</span><button class="bm" data-bm="ssr" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li><strong>System service request (SSR):</strong> a standard form to ask for a new system or a change in an old one. It has the contact person, a problem statement and a service request statement.</li>
+<li><strong>Feasibility study:</strong> checks whether the request makes economic and operational sense. See <a href="../../../systems-analysis-and-design-cse227/final/feasibility-analysis/">Feasibility analysis</a>.</li>
+</ul>
+<div class="ui paper" role="img" aria-label="Form drawing"><div class="ut"><i></i><i></i><i></i><b>SYSTEM SERVICE REQUEST</b></div><div class="ur"><div class="uf"><span>Requested by</span><div class="bx">Farhana Akter</div></div><div class="uf"><span>Department</span><div class="bx">Purchasing</div></div><div class="uf"><span>Date</span><div class="bx ca">12 Nov 2026</div></div></div><div class="ur"><div class="uf"><span>Contact</span><div class="bx">Ext. 4-3267 · farhana@…</div></div><div class="uf"><span>Location</span><div class="bx">Head office, room 204</div></div></div><div class="ur"><div class="uf op"><span>Type of request</span><div><label class="ra on">New system</label><label class="ra">Enhancement</label><label class="ra">Error correction</label></div></div></div><div class="ur"><div class="uf op"><span>Urgency</span><div><label class="ra">Immediate</label><label class="ra on">Problems exist, but can be worked around</label><label class="ra">Can wait</label></div></div></div><div class="ur"><div class="uf"><span>Problem statement</span><div class="bx">Orders are written by hand. 1 in 10 has a mistake and vendors are paid late.</div></div></div><div class="ur"><div class="uf"><span>Service request</span><div class="bx">Please study our purchasing work and develop a system for orders and payments.</div></div></div><div class="ur"><div class="uf"><span>IS liaison</span><div class="bx">R. Karim, ext. 4-6204</div></div><div class="uf"><span>Sponsor</span><div class="bx">Director, Purchasing</div></div></div></div>
+</section>
+<section class="sheet" id="art" data-sec="What the manager balances"><div class="sh"><h2>What the manager balances</h2><span class="src">Slide 7</span><button class="bm" data-bm="art" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The slide draws nine things around “the art of project management”:</p>
+<table class="stk">
+<thead>
+<tr>
+<th>People</th>
+<th>Work</th>
+<th>Surroundings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="People">Expectations of customers and management</td>
+<td data-l="Work">Documentation and communication</td>
+<td data-l="Surroundings">Organizational change and complexity</td>
+</tr>
+<tr>
+<td data-l="People">Managing people</td>
+<td data-l="Work">Methodologies and tools</td>
+<td data-l="Surroundings">Technological change</td>
+</tr>
+<tr>
+<td data-l="People">Contractors and vendors</td>
+<td data-l="Work">Systems development life cycle</td>
+<td data-l="Surroundings">Time and resource limits</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="et" data-sec="Expected time with PERT"><div class="sh"><h2>Expected time with PERT</h2><span class="src">Slides 11–12</span><button class="bm" data-bm="et" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>PERT</strong> = program evaluation review technique. Nobody knows exactly how long a task will take. So make three guesses:</p>
+<ul>
+<li><strong>O</strong> optimistic: everything goes well,</li>
+<li><strong>M</strong> (or <em>r</em>) most likely, realistic,</li>
+<li><strong>P</strong> pessimistic: everything goes wrong.</li>
+</ul>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>T</mi><mo>=</mo><mfrac><mrow><mi>O</mi><mo>+</mo><mn>4</mn><mi>M</mi><mo>+</mo><mi>P</mi></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">ET=\frac{O+4M+P}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p>The realistic guess counts four times.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Activity</th>
+<th>O</th>
+<th>M</th>
+<th>P</th>
+<th>ET</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 Requirements collection</td>
+<td>1</td>
+<td>5</td>
+<td>9</td>
+<td class="nb">(1 + 20 + 9) ÷ 6 = <strong>5</strong></td>
+</tr>
+<tr>
+<td>2 Screen design</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td class="nb">(5 + 24 + 7) ÷ 6 = <strong>6</strong></td>
+</tr>
+<tr>
+<td>3 Report design</td>
+<td>3</td>
+<td>6</td>
+<td>9</td>
+<td class="nb">(3 + 24 + 9) ÷ 6 = <strong>6</strong></td>
+</tr>
+<tr>
+<td>4 Database design</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td class="nb">(1 + 8 + 3) ÷ 6 = <strong>2</strong></td>
+</tr>
+<tr>
+<td>5 User documentation</td>
+<td>3</td>
+<td>6</td>
+<td>7</td>
+<td class="nb">(3 + 24 + 7) ÷ 6 = <strong>5.67</strong></td>
+</tr>
+<tr>
+<td>6 Programming</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td class="nb">(4 + 20 + 6) ÷ 6 = <strong>5</strong></td>
+</tr>
+<tr>
+<td>7 Testing</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td class="nb">(1 + 12 + 5) ÷ 6 = <strong>3</strong></td>
+</tr>
+<tr>
+<td>8 Installation</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td class="nb">(1 + 4 + 1) ÷ 6 = <strong>1</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Slide correction</p>
+<p>Slide 12 prints 5.5 for user documentation. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34</mn><mo>÷</mo><mn>6</mn><mo>=</mo><mn mathvariant="bold">5.67</mn></mrow><annotation encoding="application/x-tex">34\div6=\mathbf{5.67}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">34</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">5.67</span></span><span class="mord tx">.</span></span></span></span></p>
+</div>
+</section>
+<section class="sheet" id="gantt" data-sec="Gantt chart"><div class="sh"><h2>Gantt chart</h2><span class="src">Slides 9–10</span><button class="bm" data-bm="gantt" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A <strong>Gantt chart</strong> is a calendar with one bar for each activity. The length of the bar is the time.</p>
+<p><strong>How to draw it</strong></p>
+<ol>
+<li>Draw a time line at the bottom.</li>
+<li>Start every activity that waits for nothing at week 0.</li>
+<li>Every other activity starts when the <strong>last</strong> activity it waits for has finished.</li>
+<li>Write the name and the time in the bar, for example A (4).</li>
+</ol>
+<p><strong>Example 1 of the slides</strong></p>
+
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Activity</th>
+<th>Waits for</th>
+<th>Weeks</th>
+<th>Activity</th>
+<th>Waits for</th>
+<th>Weeks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A User requirements</td>
+<td>–</td>
+<td>4</td>
+<td>G Hardware study</td>
+<td>E</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B Feasibility study</td>
+<td>A</td>
+<td>2</td>
+<td>H Coding</td>
+<td>F</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C Prioritize requirements</td>
+<td>A</td>
+<td>1</td>
+<td>I Hardware installation</td>
+<td>G</td>
+<td>3</td>
+</tr>
+<tr>
+<td>D Analysis of the system</td>
+<td>B, C</td>
+<td>5</td>
+<td>J LAN establishment</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr>
+<td>E Specification</td>
+<td>D</td>
+<td>2</td>
+<td>K Deployment</td>
+<td>H, J</td>
+<td>2</td>
+</tr>
+<tr>
+<td>F Software design</td>
+<td>E</td>
+<td>5</td>
+<td>L Maintenance</td>
+<td>K</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d gantt" viewBox="0 0 700 426" style="--w:700px" role="img" aria-label="Gantt chart, 32 weeks"><path class="gr" d="M40 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="40" y="405" class="sm">0</text><path class="gr" d="M80.1 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="80.1" y="405" class="sm">2</text><path class="gr" d="M120.3 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="120.3" y="405" class="sm">4</text><path class="gr" d="M160.4 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="160.4" y="405" class="sm">6</text><path class="gr" d="M200.5 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="200.5" y="405" class="sm">8</text><path class="gr" d="M240.6 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="240.6" y="405" class="sm">10</text><path class="gr" d="M280.8 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="280.8" y="405" class="sm">12</text><path class="gr" d="M320.9 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="320.9" y="405" class="sm">14</text><path class="gr" d="M361 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="361" y="405" class="sm">16</text><path class="gr" d="M401.1 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="401.1" y="405" class="sm">18</text><path class="gr" d="M441.3 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="441.3" y="405" class="sm">20</text><path class="gr" d="M481.4 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="481.4" y="405" class="sm">22</text><path class="gr" d="M521.5 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="521.5" y="405" class="sm">24</text><path class="gr" d="M561.6 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="561.6" y="405" class="sm">26</text><path class="gr" d="M601.8 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="601.8" y="405" class="sm">28</text><path class="gr" d="M641.9 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="641.9" y="405" class="sm">30</text><path class="gr" d="M682 8V388" style="stroke:var(--line);stroke-width:1;fill:none"/><text x="682" y="405" class="sm">32</text><path class="ln" d="M40 6V388H692" style="fill:none"/><text x="690" y="421" class="sm" text-anchor="end">weeks</text><text x="28" y="26" class="b" text-anchor="end">A</text><rect x="40" y="10" width="80.3" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="80.1" y="26" class="b" style="fill:var(--bg)">A (4)</text><text x="28" y="57" class="b" text-anchor="end">B</text><rect x="120.3" y="41" width="40.1" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="166.4" y="57" class="b" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">B (2)</text><text x="28" y="88" class="b" text-anchor="end">C</text><rect x="120.3" y="72" width="20.1" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="146.3" y="88" class="b" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">C (1)</text><text x="28" y="119" class="b" text-anchor="end">D</text><rect x="160.4" y="103" width="100.3" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="210.5" y="119" class="b" style="fill:var(--bg)">D (5)</text><text x="28" y="150" class="b" text-anchor="end">E</text><rect x="260.7" y="134" width="40.1" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="306.8" y="150" class="b" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">E (2)</text><text x="28" y="181" class="b" text-anchor="end">F</text><rect x="300.8" y="165" width="100.3" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="351" y="181" class="b" style="fill:var(--bg)">F (5)</text><text x="28" y="212" class="b" text-anchor="end">G</text><rect x="300.8" y="196" width="20.1" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="326.9" y="212" class="b" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">G (1)</text><text x="28" y="243" class="b" text-anchor="end">H</text><rect x="401.1" y="227" width="140.4" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="471.3" y="243" class="b" style="fill:var(--bg)">H (7)</text><text x="28" y="274" class="b" text-anchor="end">I</text><rect x="320.9" y="258" width="60.2" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="351" y="274" class="b">I (3)</text><text x="28" y="305" class="b" text-anchor="end">J</text><rect x="381.1" y="289" width="40.1" height="22" rx="3" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.3"/><text x="427.2" y="305" class="b" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">J (2)</text><text x="28" y="336" class="b" text-anchor="end">K</text><rect x="541.6" y="320" width="40.1" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="587.7" y="336" class="b" text-anchor="start" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">K (2)</text><text x="28" y="367" class="b" text-anchor="end">L</text><rect x="581.7" y="351" width="100.3" height="22" rx="3" style="fill:var(--acc);stroke:var(--acc);stroke-width:1.3"/><text x="631.8" y="367" class="b" style="fill:var(--bg)">L (5)</text></svg></div><figcaption>D starts at week 6, because B ends later than C. K starts at week 25, because H ends later than J.</figcaption></figure>
+</section>
+<section class="sheet" id="compare" data-sec="Gantt or network?"><div class="sh"><h2>Gantt or network?</h2><span class="src">Slide 9</span><button class="bm" data-bm="compare" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Gantt chart</th>
+<th>Network diagram</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shows how <strong>long</strong> each task takes</td>
+<td>Shows what <strong>depends</strong> on what</td>
+</tr>
+<tr>
+<td>Shows which tasks overlap in time</td>
+<td>Does not show overlap, but shows parallel paths</td>
+</tr>
+<tr>
+<td>Shows slack inside the bar’s row</td>
+<td>Shows slack in the numbers of the boxes or arrows</td>
+</tr>
+<tr>
+<td>Easy to read for everybody</td>
+<td>Needed to find the critical path</td>
+</tr>
+</tbody></table></div>
+<p>The network of the same example is on the next page: <a href="../../../systems-analysis-and-design-cse227/final/critical-path/#example1">Critical path</a>.</p>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Gantt chart আঁকার একটাই নিয়ম: কোনো কাজ শুরু হবে যার যার জন্য অপেক্ষা করছে তাদের মধ্যে <strong>সবচেয়ে শেষে</strong> যে শেষ হয় তার পরে।</p>
+<p>যেমন D অপেক্ষা করে B আর C-র জন্য। B শেষ হয় 6-এ, C শেষ হয় 5-এ। তাই D শুরু হবে 6-এ।</p>
+<p>Time তিনটা দেওয়া থাকলে (O, M, P) আগে <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>O</mi><mo>+</mo><mn>4</mn><mi>M</mi><mo>+</mo><mi>P</mi></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{O+4M+P}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2173em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="mbin mtight">+</span><span class="mord mtight">4</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">M</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> দিয়ে একটা সংখ্যা বানাও, তারপর chart আঁকো।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

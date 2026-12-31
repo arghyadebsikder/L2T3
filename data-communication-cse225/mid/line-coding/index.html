@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digital transmission: line coding · CSE225 · L2T3</title>
+<meta name="description" content="NRZ, RZ, Manchester, AMI, MLT-3, 2B1Q and more, with block coding and scrambling">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/mid/line-coding/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/mid/line-coding/"><meta property="og:title" content="Digital transmission: line coding · CSE225 · L2T3"><meta property="og:description" content="NRZ, RZ, Manchester, AMI, MLT-3, 2B1Q and more, with block coding and scrambling"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse225" data-p="mid" data-s="line-coding">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#conversion">Digital to digital conversion</a><a href="#elements">Data element and signal element</a><a href="#sync">Synchronization</a><a href="#lab">Try every scheme</a><a href="#unipolar">Unipolar NRZ</a><a href="#nrz">Polar NRZ: NRZ-L and NRZ-I</a><a href="#rz">Polar RZ</a><a href="#manchester">Manchester and differential Manchester</a><a href="#bipolar">Bipolar: AMI and pseudoternary</a><a href="#multilevel">Multilevel schemes</a><a href="#mlt3">MLT-3</a><a href="#summary">Comparing the schemes</a><a href="#block">Block coding</a><a href="#scrambling">Scrambling: B8ZS and HDB3</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE225 · Lesson 7</p><h1>Digital transmission: line coding</h1><p class="lead">Bits have to become voltages. Each scheme has one or two simple rules. Learn the rule, then draw.</p><div class="acts"><button class="chip" data-pin="cse225/mid/line-coding" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#conversion">Digital to digital conversion</a></li><li><a href="#elements">Data element and signal element</a></li><li><a href="#sync">Synchronization</a></li><li><a href="#lab">Try every scheme</a></li><li><a href="#unipolar">Unipolar NRZ</a></li><li><a href="#nrz">Polar NRZ: NRZ-L and NRZ-I</a></li><li><a href="#rz">Polar RZ</a></li><li><a href="#manchester">Manchester and differential Manchester</a></li><li><a href="#bipolar">Bipolar: AMI and pseudoternary</a></li><li><a href="#multilevel">Multilevel schemes</a></li><li><a href="#mlt3">MLT-3</a></li><li><a href="#summary">Comparing the schemes</a></li><li><a href="#block">Block coding</a></li><li><a href="#scrambling">Scrambling: B8ZS and HDB3</a></li></ul></details></div><section class="sheet" id="conversion" data-sec="Digital to digital conversion"><div class="sh"><h2>Digital to digital conversion</h2><span class="src">Slides 2–3</span><button class="bm" data-bm="conversion" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Three techniques turn digital data into digital signals: <strong>line coding</strong> (always needed), <strong>block coding</strong> and <strong>scrambling</strong> (sometimes needed).</p>
+<p><strong>Line coding</strong> turns a sequence of bits into a digital signal. The sender <strong>encodes</strong> and the receiver <strong>decodes</strong>.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 616 52" style="--w:616px" role="img" aria-label="Digital data is encoded into a digital signal, sent over the link and decoded back"><g transform="translate(2 2)"><path class="ln" d="M112 24H146"/><path class="ah" d="M146 24L137 28L137 20Z"/><path class="ln" d="M230 24H264"/><path class="ah" d="M264 24L255 28L255 20Z"/><path class="ln" d="M348 24H382"/><path class="ah" d="M382 24L373 28L373 20Z"/><path class="ln" d="M466 24H500"/><path class="ah" d="M500 24L491 28L491 20Z"/><rect x="0" y="0" width="112" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="56" y="20.5" class="b">0101…101</text><text x="56" y="37.5" class="sm">digital data</text><rect x="146" y="4" width="84" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="188" y="29" class="b">Encoder</text><rect x="264" y="4" width="84" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="306" y="20.5" class="b">Digital</text><text x="306" y="37.5" class="sm">signal</text><rect x="382" y="4" width="84" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="424" y="29" class="b">Decoder</text><rect x="500" y="0" width="112" height="48" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="556" y="20.5" class="b">0101…101</text><text x="556" y="37.5" class="sm">digital data</text><text x="42" y="68" class="sm" text-anchor="start" style="text-anchor:start">sender</text><text x="530" y="68" class="sm" text-anchor="start" style="text-anchor:start">receiver</text></g></svg></div></figure>
+</section>
+<section class="sheet" id="elements" data-sec="Data element and signal element"><div class="sh"><h2>Data element and signal element</h2><span class="src">Slides 4–6</span><button class="bm" data-bm="elements" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li>A <strong>data element</strong> is the smallest piece of information: one bit. It is what we <em>need</em> to send.</li>
+<li>A <strong>signal element</strong> is the shortest unit of the signal. It is what we <em>can</em> send. It <em>carries</em> the data elements.</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> = data elements carried by one signal element.</li>
+</ul>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>r</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>One bit per signal element</td>
+</tr>
+<tr>
+<td>½</td>
+<td>Two signal elements for each bit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Two bits in one signal element</td>
+</tr>
+<tr>
+<td>4/3</td>
+<td>Four bits in three signal elements</td>
+</tr>
+</tbody></table></div>
+<p>The number of signal elements per second is the <strong>baud rate</strong> (signal rate):</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mi>c</mi><mo>×</mo><mi>N</mi><mo>×</mo><mfrac><mn>1</mn><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">S=c\times N\times\frac1r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> is the bit rate and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> is the case factor (usually ½).</p>
+<div class="ex"><p class="t">N = 100 kbps, r = 1, c = ½</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>×</mo><mn>100,000</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>50,000</mn><mo>=</mo><mn>50</mn><mtext> kbaud</mtext></mrow><annotation encoding="application/x-tex">S=\tfrac12\times100{,}000\times1=50{,}000=50\text{ kbaud}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">100</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">50</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">50</span><span class="mord text"><span class="mord"> kbaud</span></span></span></span></span></span>
+</div>
+</section>
+<section class="sheet" id="sync" data-sec="Synchronization"><div class="sh"><h2>Synchronization</h2><span class="src">Slides 7–8</span><button class="bm" data-bm="sync" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The receiver must use the same bit interval as the sender. If its clock is faster or slower, it reads extra bits or misses some.</p>
+<div class="ex"><p class="t">Receiver clock 0.1 % faster</p>
+<p>At 1 kbps: 1001 bits received instead of 1000. <strong>1 extra bit</strong> per second.<br>At 1 Mbps: 1,001,000 instead of 1,000,000. <strong>1000 extra bits</strong> per second.</p>
+</div>
+<p>A <strong>self-synchronizing</strong> signal has transitions inside the data, so the receiver can correct its clock.</p>
+</section>
+<section class="sheet" id="lab" data-sec="Try every scheme"><div class="sh"><h2>Try every scheme</h2><span class="src">Slide 9</span><button class="bm" data-bm="lab" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="sim" data-sim="code" data-o="{&quot;bits&quot;:&quot;b01001110&quot;,&quot;s&quot;:&quot;nrzl,nrzi,man,dman&quot;}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="box"><p class="t">Hex number or student ID in the question</p>
+<p>Write it as bits first, then draw. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>B</mi><mn>7</mn><msub><mo stretchy="false">)</mo><mn>16</mn></msub></mrow><annotation encoding="application/x-tex">(B7)_{16}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">7</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">:</span></span></span></span> B = 1011 and 7 = 0111, so 10110111. An ID that ends in 065: 65 = 64 + 1, so 01000001 in 8 bits.</p>
+</div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Family</th>
+<th>Schemes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unipolar</td>
+<td>NRZ</td>
+</tr>
+<tr>
+<td>Polar</td>
+<td>NRZ-L, NRZ-I, RZ, Manchester, differential Manchester</td>
+</tr>
+<tr>
+<td>Bipolar</td>
+<td>AMI, pseudoternary</td>
+</tr>
+<tr>
+<td>Multilevel</td>
+<td>2B1Q, 8B6T, 4D-PAM5</td>
+</tr>
+<tr>
+<td>Multitransition</td>
+<td>MLT-3</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="unipolar" data-sec="Unipolar NRZ"><div class="sh"><h2>Unipolar NRZ</h2><span class="src">Slide 10</span><button class="bm" data-bm="unipolar" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>All levels are on one side of the time axis. <strong>1 = positive voltage, 0 = zero.</strong> NRZ (<em>non-return-to-zero</em>) means the signal does not go back to zero in the middle of a bit.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 372 112" style="--w:372px" role="img" aria-label="Line coding of 10110"><rect class="wb" data-b="0" x="128" y="4" width="46" height="104"/><text class="b bt" x="151" y="21">1</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="104"/><text class="b bt" x="197" y="21">0</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="104"/><text class="b bt" x="243" y="21">1</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="104"/><text class="b bt" x="289" y="21">1</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="104"/><text class="b bt" x="335" y="21">0</text><path class="gr" d="M128 28V108"/><path class="gr" d="M174 28V108"/><path class="gr" d="M220 28V108"/><path class="gr" d="M266 28V108"/><path class="gr" d="M312 28V108"/><path class="gr" d="M358 28V108"/><path class="ax" d="M128 92H368"/><text class="b" text-anchor="start" x="2" y="76">Unipolar NRZ</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="96">0</text><path class="sg" d="M128 50H174V92H220V50H266V50H312V92H358"/></svg></div></figure>
+</section>
+<section class="sheet" id="nrz" data-sec="Polar NRZ: NRZ-L and NRZ-I"><div class="sh"><h2>Polar NRZ: NRZ-L and NRZ-I</h2><span class="src">Slide 11</span><button class="bm" data-bm="nrz" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The voltage uses both sides of the axis.</p>
+<ul>
+<li><strong>NRZ-L (level):</strong> the <em>level</em> gives the bit. <strong>0 = +V, 1 = −V.</strong></li>
+<li><strong>NRZ-I (invert):</strong> the <em>change</em> gives the bit. <strong>1 = change</strong> at the start of the bit, <strong>0 = no change</strong>.</li>
+</ul>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 510 190" style="--w:510px" role="img" aria-label="Line coding of 01001110"><rect class="wb" data-b="0" x="128" y="4" width="46" height="182"/><text class="b bt" x="151" y="21">0</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="182"/><text class="b bt" x="197" y="21">1</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="182"/><text class="b bt" x="243" y="21">0</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="182"/><text class="b bt" x="289" y="21">0</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="182"/><text class="b bt" x="335" y="21">1</text><rect class="wb" data-b="5" x="358" y="4" width="46" height="182"/><text class="b bt" x="381" y="21">1</text><rect class="wb" data-b="6" x="404" y="4" width="46" height="182"/><text class="b bt" x="427" y="21">1</text><rect class="wb" data-b="7" x="450" y="4" width="46" height="182"/><text class="b bt" x="473" y="21">0</text><path class="gr" d="M128 28V186"/><path class="gr" d="M174 28V186"/><path class="gr" d="M220 28V186"/><path class="gr" d="M266 28V186"/><path class="gr" d="M312 28V186"/><path class="gr" d="M358 28V186"/><path class="gr" d="M404 28V186"/><path class="gr" d="M450 28V186"/><path class="gr" d="M496 28V186"/><path class="ax" d="M128 71H506"/><text class="b" text-anchor="start" x="2" y="76">NRZ-L</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 50H174V92H220V50H266V50H312V92H358V92H404V92H450V50H496"/><path class="ax" d="M128 149H506"/><text class="b" text-anchor="start" x="2" y="154">NRZ-I</text><text class="lv" text-anchor="end" x="123" y="132">+V</text><text class="lv" text-anchor="end" x="123" y="174">−V</text><path class="sg" d="M128 128H174V170H220V170H266V170H312V128H358V170H404V128H450V128H496"/></svg></div><figcaption>NRZ-I starts after a +V level</figcaption></figure>
+</section>
+<section class="sheet" id="rz" data-sec="Polar RZ"><div class="sh"><h2>Polar RZ</h2><span class="src">Slide 12</span><button class="bm" data-bm="rz" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Three values: positive, negative and zero. The signal goes back to <strong>zero in the middle of each bit</strong>. 1 = positive half, 0 = negative half. It needs two changes per bit, so it takes more bandwidth.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 372 112" style="--w:372px" role="img" aria-label="Line coding of 01001"><rect class="wb" data-b="0" x="128" y="4" width="46" height="104"/><text class="b bt" x="151" y="21">0</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="104"/><text class="b bt" x="197" y="21">1</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="104"/><text class="b bt" x="243" y="21">0</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="104"/><text class="b bt" x="289" y="21">0</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="104"/><text class="b bt" x="335" y="21">1</text><path class="gr" d="M128 28V108"/><path class="gr" d="M174 28V108"/><path class="gr" d="M220 28V108"/><path class="gr" d="M266 28V108"/><path class="gr" d="M312 28V108"/><path class="gr" d="M358 28V108"/><path class="ax" d="M128 71H368"/><text class="b" text-anchor="start" x="2" y="76">Polar RZ</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="75">0</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 92H151V71H174V50H197V71H220V92H243V71H266V92H289V71H312V50H335V71H358"/></svg></div></figure>
+</section>
+<section class="sheet" id="manchester" data-sec="Manchester and differential Manchester"><div class="sh"><h2>Manchester and differential Manchester</h2><span class="src">Slides 13–14</span><button class="bm" data-bm="manchester" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Both always have a transition <strong>in the middle</strong> of the bit. That keeps the receiver synchronized.</p>
+<ul>
+<li><strong>Manchester</strong> = RZ + NRZ-L. <strong>0: high → low. 1: low → high.</strong></li>
+<li><strong>Differential Manchester</strong> = RZ + NRZ-I. The middle transition is only for timing. The <em>start</em> of the bit gives the value: <strong>0 = transition at the start, 1 = no transition at the start.</strong></li>
+</ul>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 418 190" style="--w:418px" role="img" aria-label="Line coding of 010011"><rect class="wb" data-b="0" x="128" y="4" width="46" height="182"/><text class="b bt" x="151" y="21">0</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="182"/><text class="b bt" x="197" y="21">1</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="182"/><text class="b bt" x="243" y="21">0</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="182"/><text class="b bt" x="289" y="21">0</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="182"/><text class="b bt" x="335" y="21">1</text><rect class="wb" data-b="5" x="358" y="4" width="46" height="182"/><text class="b bt" x="381" y="21">1</text><path class="gr" d="M128 28V186"/><path class="gr" d="M174 28V186"/><path class="gr" d="M220 28V186"/><path class="gr" d="M266 28V186"/><path class="gr" d="M312 28V186"/><path class="gr" d="M358 28V186"/><path class="gr" d="M404 28V186"/><path class="ax" d="M128 71H414"/><text class="b" text-anchor="start" x="2" y="76">Manchester</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 50H151V92H174V92H197V50H220V50H243V92H266V50H289V92H312V92H335V50H358V92H381V50H404"/><path class="ax" d="M128 149H414"/><text class="b" text-anchor="start" x="2" y="154">Diff. Manchester</text><text class="lv" text-anchor="end" x="123" y="132">+V</text><text class="lv" text-anchor="end" x="123" y="174">−V</text><path class="sg" d="M128 170H151V128H174V128H197V170H220V128H243V170H266V128H289V170H312V170H335V128H358V128H381V170H404"/></svg></div><figcaption>Differential Manchester starts after a +V level</figcaption></figure>
+<div class="box"><p class="t">How to draw differential Manchester</p>
+<p>Draw the middle transition of every bit first, lightly. Then go bit by bit. If the bit is 0, also jump at its start. If the bit is 1, continue from where you are.</p>
+</div>
+</section>
+<section class="sheet" id="bipolar" data-sec="Bipolar: AMI and pseudoternary"><div class="sh"><h2>Bipolar: AMI and pseudoternary</h2><span class="src">Slide 15</span><button class="bm" data-bm="bipolar" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Three levels: positive, zero and negative.</p>
+<ul>
+<li><strong>AMI</strong> (<em>alternate mark inversion</em>): <strong>0 = zero voltage. 1 = +V and −V in turn.</strong> “Mark” means 1.</li>
+<li><strong>Pseudoternary</strong> is the opposite: <strong>1 = zero voltage. 0 = +V and −V in turn.</strong></li>
+</ul>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 418 190" style="--w:418px" role="img" aria-label="Line coding of 010010"><rect class="wb" data-b="0" x="128" y="4" width="46" height="182"/><text class="b bt" x="151" y="21">0</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="182"/><text class="b bt" x="197" y="21">1</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="182"/><text class="b bt" x="243" y="21">0</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="182"/><text class="b bt" x="289" y="21">0</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="182"/><text class="b bt" x="335" y="21">1</text><rect class="wb" data-b="5" x="358" y="4" width="46" height="182"/><text class="b bt" x="381" y="21">0</text><path class="gr" d="M128 28V186"/><path class="gr" d="M174 28V186"/><path class="gr" d="M220 28V186"/><path class="gr" d="M266 28V186"/><path class="gr" d="M312 28V186"/><path class="gr" d="M358 28V186"/><path class="gr" d="M404 28V186"/><path class="ax" d="M128 71H414"/><text class="b" text-anchor="start" x="2" y="76">Bipolar AMI</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="75">0</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 71H174V50H220V71H266V71H312V92H358V71H404"/><path class="ax" d="M128 149H414"/><text class="b" text-anchor="start" x="2" y="154">Pseudoternary</text><text class="lv" text-anchor="end" x="123" y="132">+V</text><text class="lv" text-anchor="end" x="123" y="153">0</text><text class="lv" text-anchor="end" x="123" y="174">−V</text><path class="sg" d="M128 128H174V149H220V170H266V128H312V149H358V170H404"/></svg></div></figure>
+</section>
+<section class="sheet" id="multilevel" data-sec="Multilevel schemes"><div class="sh"><h2>Multilevel schemes</h2><span class="src">Slides 16–18</span><button class="bm" data-bm="multilevel" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Named <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>B</mi><mi>n</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">mBnL</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">n</span><span class="mord mathnormal">L</span><span class="mord tx">:</span></span></span></span> a pattern of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> bits becomes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> signal elements with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> levels, where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>≤</mo><msup><mi>L</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^m\le L^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8004em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span></p>
+<p><strong>2B1Q</strong> (two binary, one quaternary): two bits in one of four levels, −3, −1, +1, +3. The next level depends on the bits <em>and</em> on the sign of the previous level.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Next bits</th>
+<th>Previous level positive</th>
+<th>Previous level negative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00</td>
+<td>+1</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>01</td>
+<td>+3</td>
+<td>−3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>−1</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>−3</td>
+<td>+3</td>
+</tr>
+</tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 602 112" style="--w:602px" role="img" aria-label="Line coding of 0011011001"><rect class="wb" data-b="0" x="128" y="4" width="46" height="104"/><text class="b bt" x="151" y="21">0</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="104"/><text class="b bt" x="197" y="21">0</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="104"/><text class="b bt" x="243" y="21">1</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="104"/><text class="b bt" x="289" y="21">1</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="104"/><text class="b bt" x="335" y="21">0</text><rect class="wb" data-b="5" x="358" y="4" width="46" height="104"/><text class="b bt" x="381" y="21">1</text><rect class="wb" data-b="6" x="404" y="4" width="46" height="104"/><text class="b bt" x="427" y="21">1</text><rect class="wb" data-b="7" x="450" y="4" width="46" height="104"/><text class="b bt" x="473" y="21">0</text><rect class="wb" data-b="8" x="496" y="4" width="46" height="104"/><text class="b bt" x="519" y="21">0</text><rect class="wb" data-b="9" x="542" y="4" width="46" height="104"/><text class="b bt" x="565" y="21">1</text><path class="gr" d="M128 28V108"/><path class="gr" d="M174 28V108"/><path class="gr" d="M220 28V108"/><path class="gr" d="M266 28V108"/><path class="gr" d="M312 28V108"/><path class="gr" d="M358 28V108"/><path class="gr" d="M404 28V108"/><path class="gr" d="M450 28V108"/><path class="gr" d="M496 28V108"/><path class="gr" d="M542 28V108"/><path class="gr" d="M588 28V108"/><path class="ax" d="M128 71H598"/><text class="b" text-anchor="start" x="2" y="76">2B1Q</text><text class="lv" text-anchor="end" x="123" y="54">+3</text><text class="lv" text-anchor="end" x="123" y="68">+1</text><text class="lv" text-anchor="end" x="123" y="82">−1</text><text class="lv" text-anchor="end" x="123" y="96">−3</text><path class="sg" d="M128 64H220V92H312V92H404V64H496V50H588"/></svg></div><figcaption>Assume the level before the first pair was positive</figcaption></figure>
+<div class="box"><p class="t">Slide correction</p>
+<p>One table on the slides gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">r=\frac12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> for 2B1Q. One signal element carries <strong>two</strong> bits, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> and the average signal rate is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">N/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/4</span><span class="mord tx">.</span></span></span></span></p>
+</div>
+<ul>
+<li><strong>8B6T:</strong> 8 bits become 6 signal elements with 3 levels. Used in 100BASE-4T cable.</li>
+<li><strong>4D-PAM5:</strong> sends over <strong>four wires</strong> at once and uses five levels, −2 to +2. Level 0 is used only for error detection.</li>
+</ul>
+</section>
+<section class="sheet" id="mlt3" data-sec="MLT-3"><div class="sh"><h2>MLT-3</h2><span class="src">Slide 19</span><button class="bm" data-bm="mlt3" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Multiline transmission, three levels:</strong> +V, 0 and −V. Three rules decide the next level.</p>
+<ol class="flow"><li>Next bit is <strong>0</strong> → no change</li><li>Next bit is <strong>1</strong> and the current level is <strong>not 0</strong> → go to 0</li><li>Next bit is <strong>1</strong> and the current level <strong>is 0</strong> → go to the opposite of the last non-zero level</li></ol>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 510 112" style="--w:510px" role="img" aria-label="Line coding of 01011011"><rect class="wb" data-b="0" x="128" y="4" width="46" height="104"/><text class="b bt" x="151" y="21">0</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="104"/><text class="b bt" x="197" y="21">1</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="104"/><text class="b bt" x="243" y="21">0</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="104"/><text class="b bt" x="289" y="21">1</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="104"/><text class="b bt" x="335" y="21">1</text><rect class="wb" data-b="5" x="358" y="4" width="46" height="104"/><text class="b bt" x="381" y="21">0</text><rect class="wb" data-b="6" x="404" y="4" width="46" height="104"/><text class="b bt" x="427" y="21">1</text><rect class="wb" data-b="7" x="450" y="4" width="46" height="104"/><text class="b bt" x="473" y="21">1</text><path class="gr" d="M128 28V108"/><path class="gr" d="M174 28V108"/><path class="gr" d="M220 28V108"/><path class="gr" d="M266 28V108"/><path class="gr" d="M312 28V108"/><path class="gr" d="M358 28V108"/><path class="gr" d="M404 28V108"/><path class="gr" d="M450 28V108"/><path class="gr" d="M496 28V108"/><path class="ax" d="M128 71H506"/><text class="b" text-anchor="start" x="2" y="76">MLT-3</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="75">0</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 71H174V50H220V50H266V71H312V92H358V92H404V71H450V50H496"/></svg></div><figcaption>The levels move in a loop: 0, +V, 0, −V, 0, …</figcaption></figure>
+</section>
+<section class="sheet" id="summary" data-sec="Comparing the schemes"><div class="sh"><h2>Comparing the schemes</h2><span class="src">Slide 20</span><button class="bm" data-bm="summary" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Average signal rate</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Scheme">Unipolar NRZ</td>
+<td data-l="Average signal rate">N/2</td>
+<td data-l="Remarks">Costly in power, no self-synchronization for long 0s or 1s, DC component</td>
+</tr>
+<tr>
+<td data-l="Scheme">NRZ-L</td>
+<td data-l="Average signal rate">N/2</td>
+<td data-l="Remarks">No self-synchronization for long 0s or 1s, DC component</td>
+</tr>
+<tr>
+<td data-l="Scheme">NRZ-I</td>
+<td data-l="Average signal rate">N/2</td>
+<td data-l="Remarks">No self-synchronization for long 0s, DC component</td>
+</tr>
+<tr>
+<td data-l="Scheme">Manchester, diff. Manchester</td>
+<td data-l="Average signal rate">N</td>
+<td data-l="Remarks">Self-synchronizing, no DC component, high bandwidth</td>
+</tr>
+<tr>
+<td data-l="Scheme">AMI</td>
+<td data-l="Average signal rate">N/2</td>
+<td data-l="Remarks">No self-synchronization for long 0s, no DC component</td>
+</tr>
+<tr>
+<td data-l="Scheme">2B1Q</td>
+<td data-l="Average signal rate">N/4</td>
+<td data-l="Remarks">No self-synchronization for some long double-bit patterns</td>
+</tr>
+<tr>
+<td data-l="Scheme">8B6T</td>
+<td data-l="Average signal rate">3N/4</td>
+<td data-l="Remarks">Self-synchronizing, no DC</td>
+</tr>
+<tr>
+<td data-l="Scheme">4D-PAM5</td>
+<td data-l="Average signal rate">N/8</td>
+<td data-l="Remarks">Self-synchronizing, no DC</td>
+</tr>
+<tr>
+<td data-l="Scheme">MLT-3</td>
+<td data-l="Average signal rate">N/3</td>
+<td data-l="Remarks">No self-synchronization for long 0s</td>
+</tr>
+</tbody></table>
+<div class="box"><p class="t">Slide correction</p>
+<p>The slide writes “DC” next to AMI. AMI has <strong>no</strong> DC component, because its positive and negative pulses alternate and cancel out.</p>
+</div>
+</section>
+<section class="sheet" id="block" data-sec="Block coding"><div class="sh"><h2>Block coding</h2><span class="src">Slide 21</span><button class="bm" data-bm="block" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Block coding</strong> adds extra bits. A block of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> bits becomes a block of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bits, with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n&gt;m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mord tx">.</span></span></span></span> It is written <strong>mB/nB</strong>. The extra bits (<em>redundancy</em>) help with synchronization and let the receiver notice some errors.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 424 230" style="--w:424px" role="img" aria-label="A stream is divided into groups of m bits, each group is substituted by n bits, and the groups are combined"><g transform="translate(2 2)"><path class="ln" d="M60 34V64"/><path class="ah" d="M60 64L56 55L64 55Z"/><path class="ln" d="M210 34V64"/><path class="ah" d="M210 64L206 55L214 55Z"/><path class="ln" d="M360 34V64"/><path class="ah" d="M360 64L356 55L364 55Z"/><path class="ln" d="M60 98V128"/><path class="ah" d="M60 128L56 119L64 119Z"/><path class="ln" d="M210 98V128"/><path class="ah" d="M210 128L206 119L214 119Z"/><path class="ln" d="M360 98V128"/><path class="ah" d="M360 128L356 119L364 119Z"/><path class="ln" d="M60 162V192"/><path class="ah" d="M60 192L56 183L64 183Z"/><path class="ln" d="M210 162V192"/><path class="ah" d="M210 192L206 183L214 183Z"/><path class="ln" d="M360 162V192"/><path class="ah" d="M360 192L356 183L364 183Z"/><rect x="0" y="0" width="420" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="210" y="22" class="b">stream of bits</text><rect x="0" y="64" width="120" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="60" y="86" class="b">m bits</text><rect x="150" y="64" width="120" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="210" y="86" class="b">m bits</text><rect x="300" y="64" width="120" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="360" y="86" class="b">m bits</text><rect x="0" y="128" width="120" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="60" y="150" class="b">n bits</text><rect x="150" y="128" width="120" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="210" y="150" class="b">n bits</text><rect x="300" y="128" width="120" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--warm)"/><text x="360" y="150" class="b">n bits</text><rect x="0" y="192" width="420" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="210" y="214" class="b">coded stream</text></g></svg></div><figcaption>Division, substitution, combination</figcaption></figure>
+</section>
+<section class="sheet" id="scrambling" data-sec="Scrambling: B8ZS and HDB3"><div class="sh"><h2>Scrambling: B8ZS and HDB3</h2><span class="src">Slides 22–23</span><button class="bm" data-bm="scrambling" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>AMI loses synchronization on a long run of 0s. <strong>Scrambling</strong> replaces the zeros with a special pattern of the same length, so no extra bits are sent.</p>
+<ul>
+<li><strong>V</strong> (violation) = a pulse that <em>breaks</em> the AMI rule: same polarity as the last pulse.</li>
+<li><strong>B</strong> (bipolar) = a pulse that <em>follows</em> the AMI rule.</li>
+</ul>
+<p><strong>B8ZS</strong> (North America): eight 0s become <strong>000VB0VB</strong>.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 556 190" style="--w:556px" role="img" aria-label="Line coding of 100000000"><rect class="wb" data-b="0" x="128" y="4" width="46" height="182"/><text class="b bt" x="151" y="21">1</text><rect class="wb" data-b="1" x="174" y="4" width="46" height="182"/><text class="b bt" x="197" y="21">0</text><rect class="wb" data-b="2" x="220" y="4" width="46" height="182"/><text class="b bt" x="243" y="21">0</text><rect class="wb" data-b="3" x="266" y="4" width="46" height="182"/><text class="b bt" x="289" y="21">0</text><rect class="wb" data-b="4" x="312" y="4" width="46" height="182"/><text class="b bt" x="335" y="21">0</text><rect class="wb" data-b="5" x="358" y="4" width="46" height="182"/><text class="b bt" x="381" y="21">0</text><rect class="wb" data-b="6" x="404" y="4" width="46" height="182"/><text class="b bt" x="427" y="21">0</text><rect class="wb" data-b="7" x="450" y="4" width="46" height="182"/><text class="b bt" x="473" y="21">0</text><rect class="wb" data-b="8" x="496" y="4" width="46" height="182"/><text class="b bt" x="519" y="21">0</text><path class="gr" d="M128 28V186"/><path class="gr" d="M174 28V186"/><path class="gr" d="M220 28V186"/><path class="gr" d="M266 28V186"/><path class="gr" d="M312 28V186"/><path class="gr" d="M358 28V186"/><path class="gr" d="M404 28V186"/><path class="gr" d="M450 28V186"/><path class="gr" d="M496 28V186"/><path class="gr" d="M542 28V186"/><path class="ax" d="M128 71H552"/><text class="b" text-anchor="start" x="2" y="76">Bipolar AMI</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="75">0</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 50H174V71H220V71H266V71H312V71H358V71H404V71H450V71H496V71H542"/><path class="ax" d="M128 149H552"/><text class="b" text-anchor="start" x="2" y="154">B8ZS</text><text class="lv" text-anchor="end" x="123" y="132">+V</text><text class="lv" text-anchor="end" x="123" y="153">0</text><text class="lv" text-anchor="end" x="123" y="174">−V</text><path class="sg" d="M128 128H174V149H220V149H266V149H312V128H358V170H404V149H450V170H496V128H542"/><text class="b vb" x="335" y="123">V</text><text class="b vb" x="381" y="184">B</text><text class="b vb" x="473" y="184">V</text><text class="b vb" x="519" y="123">B</text></svg></div><figcaption>The first pulse is +V. The eight zeros become 0 0 0 + − 0 − +</figcaption></figure>
+<p><strong>HDB3</strong> (outside North America): four 0s become <strong>000V</strong> or <strong>B00V</strong>, so that the number of pulses stays <strong>even</strong>.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Pulses since the last substitution</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>odd</td>
+<td><strong>000V</strong></td>
+</tr>
+<tr>
+<td>even</td>
+<td><strong>B00V</strong></td>
+</tr>
+</tbody></table></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d wave" viewBox="0 0 750 190" style="--w:750px" role="img" aria-label="Line coding of 1100001000000000"><rect class="wb" data-b="0" x="128" y="4" width="38" height="182"/><text class="b bt" x="147" y="21">1</text><rect class="wb" data-b="1" x="166" y="4" width="38" height="182"/><text class="b bt" x="185" y="21">1</text><rect class="wb" data-b="2" x="204" y="4" width="38" height="182"/><text class="b bt" x="223" y="21">0</text><rect class="wb" data-b="3" x="242" y="4" width="38" height="182"/><text class="b bt" x="261" y="21">0</text><rect class="wb" data-b="4" x="280" y="4" width="38" height="182"/><text class="b bt" x="299" y="21">0</text><rect class="wb" data-b="5" x="318" y="4" width="38" height="182"/><text class="b bt" x="337" y="21">0</text><rect class="wb" data-b="6" x="356" y="4" width="38" height="182"/><text class="b bt" x="375" y="21">1</text><rect class="wb" data-b="7" x="394" y="4" width="38" height="182"/><text class="b bt" x="413" y="21">0</text><rect class="wb" data-b="8" x="432" y="4" width="38" height="182"/><text class="b bt" x="451" y="21">0</text><rect class="wb" data-b="9" x="470" y="4" width="38" height="182"/><text class="b bt" x="489" y="21">0</text><rect class="wb" data-b="10" x="508" y="4" width="38" height="182"/><text class="b bt" x="527" y="21">0</text><rect class="wb" data-b="11" x="546" y="4" width="38" height="182"/><text class="b bt" x="565" y="21">0</text><rect class="wb" data-b="12" x="584" y="4" width="38" height="182"/><text class="b bt" x="603" y="21">0</text><rect class="wb" data-b="13" x="622" y="4" width="38" height="182"/><text class="b bt" x="641" y="21">0</text><rect class="wb" data-b="14" x="660" y="4" width="38" height="182"/><text class="b bt" x="679" y="21">0</text><rect class="wb" data-b="15" x="698" y="4" width="38" height="182"/><text class="b bt" x="717" y="21">0</text><path class="gr" d="M128 28V186"/><path class="gr" d="M166 28V186"/><path class="gr" d="M204 28V186"/><path class="gr" d="M242 28V186"/><path class="gr" d="M280 28V186"/><path class="gr" d="M318 28V186"/><path class="gr" d="M356 28V186"/><path class="gr" d="M394 28V186"/><path class="gr" d="M432 28V186"/><path class="gr" d="M470 28V186"/><path class="gr" d="M508 28V186"/><path class="gr" d="M546 28V186"/><path class="gr" d="M584 28V186"/><path class="gr" d="M622 28V186"/><path class="gr" d="M660 28V186"/><path class="gr" d="M698 28V186"/><path class="gr" d="M736 28V186"/><path class="ax" d="M128 71H746"/><text class="b" text-anchor="start" x="2" y="76">Bipolar AMI</text><text class="lv" text-anchor="end" x="123" y="54">+V</text><text class="lv" text-anchor="end" x="123" y="75">0</text><text class="lv" text-anchor="end" x="123" y="96">−V</text><path class="sg" d="M128 50H166V92H204V71H242V71H280V71H318V71H356V50H394V71H432V71H470V71H508V71H546V71H584V71H622V71H660V71H698V71H736"/><path class="ax" d="M128 149H746"/><text class="b" text-anchor="start" x="2" y="154">HDB3</text><text class="lv" text-anchor="end" x="123" y="132">+V</text><text class="lv" text-anchor="end" x="123" y="153">0</text><text class="lv" text-anchor="end" x="123" y="174">−V</text><path class="sg" d="M128 128H166V170H204V128H242V149H280V149H318V128H356V170H394V149H432V149H470V149H508V170H546V128H584V149H622V149H660V128H698V149H736"/><text class="b vb" x="223" y="123">B</text><text class="b vb" x="337" y="123">V</text><text class="b vb" x="527" y="184">V</text><text class="b vb" x="565" y="123">B</text><text class="b vb" x="679" y="123">V</text></svg></div></figure>
+<div class="box"><p class="t">In the exam</p>
+<p>A waveform drawing comes every semester: <a href="../../../data-communication-cse225/mid/solved-fall-26/#5a">Fall 26 Q5(a)</a>, <a href="../../../data-communication-cse225/mid/solved-spring-26/#5a">Spring 26 Q5(a)</a>, <a href="../../../data-communication-cse225/mid/solved-fall-25/#5a">Fall 25 Q5(a)</a>. Write the bits on top, draw dotted lines between bits, and state the starting level you assume.</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/wave.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dc.js?v=mybksvq3" defer></script>
+</body></html>

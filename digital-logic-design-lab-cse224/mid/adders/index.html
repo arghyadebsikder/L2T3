@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Session 5: Half adder and full adder · CSE224 · L2T3</title>
+<meta name="description" content="Building a half adder from XOR and AND, then two half adders into a full adder">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/digital-logic-design-lab-cse224/mid/adders/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/digital-logic-design-lab-cse224/mid/adders/"><meta property="og:title" content="Session 5: Half adder and full adder · CSE224 · L2T3"><meta property="og:description" content="Building a half adder from XOR and AND, then two half adders into a full adder"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse224" data-p="mid" data-s="adders">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#aim">Aim and equipment</a><a href="#half">Half adder</a><a href="#full">Full adder</a><a href="#procedure">Procedure</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE224 · Lesson 5</p><h1>Session 5: Half adder and full adder</h1><p class="lead">Build a circuit that adds two bits, then cascade two of them to add three.</p><div class="acts"><button class="chip" data-pin="cse224/mid/adders" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#aim">Aim and equipment</a></li><li><a href="#half">Half adder</a></li><li><a href="#full">Full adder</a></li><li><a href="#procedure">Procedure</a></li></ul></details></div><section class="sheet" id="aim" data-sec="Aim and equipment"><div class="sh"><h2>Aim and equipment</h2><span class="src">Manual p. 14</span><button class="bm" data-bm="aim" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Aim:</strong> design a half adder with basic gates, then connect two of them to make a full adder.</p>
+<p><strong>Equipment:</strong> AT-700 trainer, 7408 (AND), 7432 (OR), 7486 (XOR).</p>
+</section>
+<section class="sheet" id="half" data-sec="Half adder"><div class="sh"><h2>Half adder</h2><span class="src">Manual p. 14–15</span><button class="bm" data-bm="half" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="eqs"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mi>x</mi><mo>⊕</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">S=x\oplus y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">C=xy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;x&quot;,&quot;y&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;S&quot;,&quot;C&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;XOR&quot;,&quot;ins&quot;:[&quot;x&quot;,&quot;y&quot;],&quot;outs&quot;:[&quot;S&quot;]},{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;x&quot;,&quot;y&quot;],&quot;outs&quot;:[&quot;C&quot;]}],&quot;init&quot;:[1,1]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 -6 274 106" style="--w:274px" role="group" aria-label="Logic circuit"><g class="w" data-n="S"><path d="M136 24H176"/></g><g class="w" data-n="C"><path d="M136 72H176"/></g><g class="w" data-n="y"><path d="M56 32H88M32 56H56M56 80H88M56 32V80"/><circle class="jt" cx="56" cy="56" r="3"/></g><g class="w" data-n="x"><path d="M48 16H88M32 24H48M64 64H88M48 16V24M64 16V64"/><circle class="jt" cx="64" cy="16" r="3"/></g><g class="gt" data-g="S"><path class="gb" d="M86 8H106.24000000000001Q126.4 8 136 24Q126.4 40 106.24000000000001 40H86Q99.5 24 86 8Z"/><path class="ln" fill="none" d="M81 8Q94.5 24 81 40"/><path class="ln" d="M88 16H91.1"/><path class="ln" d="M88 32H91.1"/></g><g class="gt" data-g="C"><path class="gb" d="M88 56H120A16 16 0 0 1 120 88H88Z"/></g><g class="sw" data-in="x" data-base="x" tabindex="0" role="switch" aria-checked="false" aria-label="Input x"><rect class="hit" x="-18" y="9" width="56" height="30"/><text x="7" y="29" class="b" text-anchor="end">x</text><circle cx="24" cy="24" r="8"/><text class="v" x="24" y="28">0</text></g><g class="sw" data-in="y" data-base="y" tabindex="0" role="switch" aria-checked="false" aria-label="Input y"><rect class="hit" x="-18" y="41" width="56" height="30"/><text x="7" y="61" class="b" text-anchor="end">y</text><circle cx="24" cy="56" r="8"/><text class="v" x="24" y="60">0</text></g><g class="lamp" data-out="S"><circle cx="184" cy="24" r="8"/><text class="v" x="184" y="28">0</text><text x="198" y="29" class="b" text-anchor="start">S</text></g><g class="lamp" data-out="C"><circle cx="184" cy="72" r="8"/><text class="v" x="184" y="76">0</text><text x="198" y="77" class="b" text-anchor="start">C</text></g></svg></div><div class="rec"><p class="hint rec-n"></p><div class="tw"><table class="keep"><thead><tr><th>x</th><th>y</th><th>S</th><th>C</th></tr></thead><tbody><tr><td>0</td><td>0</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>0</td><td>1</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>1</td><td>0</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>1</td><td>1</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr></tbody></table></div></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Switch 0 (x)</td>
+<td>7486 pin 1, 7408 pin 1</td>
+</tr>
+<tr>
+<td>Switch 1 (y)</td>
+<td>7486 pin 2, 7408 pin 2</td>
+</tr>
+<tr>
+<td>7408 pin 3 (C)</td>
+<td>LED 0</td>
+</tr>
+<tr>
+<td>7486 pin 3 (S)</td>
+<td>LED 1</td>
+</tr>
+</tbody></table></div>
+<p>Put C on the left LED and S on the right one. Then the two LEDs read as a binary number: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> shows 10.</p>
+</section>
+<section class="sheet" id="full" data-sec="Full adder"><div class="sh"><h2>Full adder</h2><span class="src">Manual p. 14–15</span><button class="bm" data-bm="full" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="eqs"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mi>x</mi><mo>⊕</mo><mi>y</mi><mo>⊕</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">S=x\oplus y\oplus z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mi>x</mi><mi>y</mi><mo>+</mo><mi>z</mi><mo stretchy="false">(</mo><mi>x</mi><mo>⊕</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C=xy+z(x\oplus y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span></span></span></span></span></div>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;x&quot;,&quot;y&quot;,&quot;z&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;S&quot;,&quot;C&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;XOR&quot;,&quot;ins&quot;:[&quot;x&quot;,&quot;y&quot;],&quot;outs&quot;:[&quot;s1&quot;]},{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;x&quot;,&quot;y&quot;],&quot;outs&quot;:[&quot;c1&quot;]},{&quot;type&quot;:&quot;XOR&quot;,&quot;ins&quot;:[&quot;s1&quot;,&quot;z&quot;],&quot;outs&quot;:[&quot;S&quot;]},{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;s1&quot;,&quot;z&quot;],&quot;outs&quot;:[&quot;c2&quot;]},{&quot;type&quot;:&quot;OR&quot;,&quot;ins&quot;:[&quot;c2&quot;,&quot;c1&quot;],&quot;outs&quot;:[&quot;C&quot;]}],&quot;init&quot;:[1,1,1]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 -2 642 190" style="--w:642px" role="group" aria-label="Logic circuit"><g class="w" data-n="C"><path d="M464 112H544"/></g><g class="w" data-n="c2"><path d="M320 96H400M400 104H416M400 96V104"/></g><g class="w" data-n="S"><path d="M320 32H544"/></g><g class="w" data-n="s1"><path d="M256 24H272M176 32H256M248 88H272M248 32V88M256 24V32"/><circle class="jt" cx="248" cy="32" r="3"/></g><g class="w" data-n="c1"><path d="M400 120H416M176 160H400M400 120V160"/></g><g class="w" data-n="y"><path d="M112 40H128M32 72H112M104 168H128M104 72V168M112 40V72"/><circle class="jt" cx="104" cy="72" r="3"/></g><g class="w" data-n="x"><path d="M32 24H128M88 152H128M88 24V152"/><circle class="jt" cx="88" cy="24" r="3"/></g><g class="w" data-n="z"><path d="M232 40H272M176 104H272M32 120H176M176 104V120M232 40V104"/><circle class="jt" cx="232" cy="104" r="3"/></g><g class="gt" data-g="s1"><path class="gb" d="M126 16H146.24Q166.4 16 176 32Q166.4 48 146.24 48H126Q139.5 32 126 16Z"/><path class="ln" fill="none" d="M121 16Q134.5 32 121 48"/><path class="ln" d="M128 24H131.1"/><path class="ln" d="M128 40H131.1"/></g><g class="gt" data-g="c1"><path class="gb" d="M128 144H160A16 16 0 0 1 160 176H128Z"/></g><g class="gt" data-g="S"><path class="gb" d="M270 16H290.24Q310.4 16 320 32Q310.4 48 290.24 48H270Q283.5 32 270 16Z"/><path class="ln" fill="none" d="M265 16Q278.5 32 265 48"/><path class="ln" d="M272 24H275.1"/><path class="ln" d="M272 40H275.1"/></g><g class="gt" data-g="c2"><path class="gb" d="M272 80H304A16 16 0 0 1 304 112H272Z"/></g><g class="gt" data-g="C"><path class="gb" d="M414 96H434.24Q454.4 96 464 112Q454.4 128 434.24 128H414Q427.5 112 414 96Z"/><path class="ln" d="M416 104H419.1"/><path class="ln" d="M416 120H419.1"/></g><g class="sw" data-in="x" data-base="x" tabindex="0" role="switch" aria-checked="false" aria-label="Input x"><rect class="hit" x="-18" y="9" width="56" height="30"/><text x="7" y="29" class="b" text-anchor="end">x</text><circle cx="24" cy="24" r="8"/><text class="v" x="24" y="28">0</text></g><g class="sw" data-in="y" data-base="y" tabindex="0" role="switch" aria-checked="false" aria-label="Input y"><rect class="hit" x="-18" y="57" width="56" height="30"/><text x="7" y="77" class="b" text-anchor="end">y</text><circle cx="24" cy="72" r="8"/><text class="v" x="24" y="76">0</text></g><g class="sw" data-in="z" data-base="z" tabindex="0" role="switch" aria-checked="false" aria-label="Input z"><rect class="hit" x="-18" y="105" width="56" height="30"/><text x="7" y="125" class="b" text-anchor="end">z</text><circle cx="24" cy="120" r="8"/><text class="v" x="24" y="124">0</text></g><g class="lamp" data-out="S"><circle cx="552" cy="32" r="8"/><text class="v" x="552" y="36">0</text><text x="566" y="37" class="b" text-anchor="start">S</text></g><g class="lamp" data-out="C"><circle cx="552" cy="112" r="8"/><text class="v" x="552" y="116">0</text><text x="566" y="117" class="b" text-anchor="start">C</text></g><text class="nl" text-anchor="start" x="187" y="26">S1</text><text class="nl" text-anchor="start" x="187" y="154">C1</text><text class="nl" text-anchor="start" x="331" y="90">C2</text></svg></div><div class="rec"><p class="hint rec-n"></p><div class="tw"><table class="keep"><thead><tr><th>x</th><th>y</th><th>z</th><th>S</th><th>C</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>0</td><td>0</td><td>1</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>0</td><td>1</td><td>0</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>0</td><td>1</td><td>1</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>1</td><td>0</td><td>0</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>1</td><td>0</td><td>1</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>1</td><td>1</td><td>0</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr><tr><td>1</td><td>1</td><td>1</td><td data-o="S" class="one"></td><td data-o="C" class="one"></td></tr></tbody></table></div></div></figure>
+<table class="stk">
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="From">Switch 0 (x)</td>
+<td data-l="To">7486 pin 1, 7408 pin 1</td>
+<td data-l="Job">Half adder 1</td>
+</tr>
+<tr>
+<td data-l="From">Switch 1 (y)</td>
+<td data-l="To">7486 pin 2, 7408 pin 2</td>
+<td data-l="Job">Half adder 1</td>
+</tr>
+<tr>
+<td data-l="From">7486 pin 3 (S1)</td>
+<td data-l="To">7486 pin 4, 7408 pin 4</td>
+<td data-l="Job">into half adder 2</td>
+</tr>
+<tr>
+<td data-l="From">Switch 2 (z)</td>
+<td data-l="To">7486 pin 5, 7408 pin 5</td>
+<td data-l="Job">into half adder 2</td>
+</tr>
+<tr>
+<td data-l="From">7408 pin 3 (C1), 7408 pin 6 (C2)</td>
+<td data-l="To">7432 pins 1, 2</td>
+<td data-l="Job">join the carries</td>
+</tr>
+<tr>
+<td data-l="From">7432 pin 3 (C)</td>
+<td data-l="To">LED 0</td>
+<td data-l="Job">carry</td>
+</tr>
+<tr>
+<td data-l="From">7486 pin 6 (S)</td>
+<td data-l="To">LED 1</td>
+<td data-l="Job">sum</td>
+</tr>
+</tbody></table>
+<p>Only three chips are needed: two gates of the 7486, two gates of the 7408 and one gate of the 7432.</p>
+</section>
+<section class="sheet" id="procedure" data-sec="Procedure"><div class="sh"><h2>Procedure</h2><span class="src">Manual p. 14–15</span><button class="bm" data-bm="procedure" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ol class="flow"><li>Build the half adder. Test all 4 inputs and compare with the truth table</li><li>Keep it on the board. Add the second half adder and the OR gate</li><li>Test all 8 inputs of the full adder and compare with the truth table</li></ol>
+<details class="more"><summary>If one row is wrong</summary>
+<ul>
+<li>Row 011 or 101 wrong: check the second half adder (7486 pins 4, 5, 6 and 7408 pins 4, 5, 6).</li>
+<li>Row 110 wrong: check the first carry (7408 pin 3 to 7432).</li>
+<li>Every row wrong: check pin 14 and pin 7 on all three chips.</li>
+</ul>
+</details>
+<details class="more"><summary>What to say in the discussion</summary>
+<ul>
+<li>The half adder cannot take a carry from a previous column. The full adder can.</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> is 1 for an odd number of 1s and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> is 1 for two or more 1s.</li>
+<li>Chaining full adders, carry to carry, adds numbers of any length.</li>
+</ul>
+</details>
+<div class="box"><p class="t">Theory</p>
+<p>See <a href="../../../digital-logic-design-cse223/mid/adders-subtractors/#full-adder">Full adder</a> in Digital Logic Design.</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/logic.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

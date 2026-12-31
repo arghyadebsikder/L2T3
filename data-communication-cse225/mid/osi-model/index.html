@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The OSI model · CSE225 · L2T3</title>
+<meta name="description" content="Seven layers, what each one does, encapsulation, and the three kinds of delivery">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/mid/osi-model/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/mid/osi-model/"><meta property="og:title" content="The OSI model · CSE225 · L2T3"><meta property="og:description" content="Seven layers, what each one does, encapsulation, and the three kinds of delivery"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse225" data-p="mid" data-s="osi-model">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#why">Why layers</a><a href="#layers">The seven layers</a><a href="#encapsulation">Encapsulation</a><a href="#physical">Layer 1: Physical</a><a href="#data-link">Layer 2: Data link</a><a href="#network">Layer 3: Network</a><a href="#transport">Layer 4: Transport</a><a href="#session">Layer 5: Session</a><a href="#presentation">Layer 6: Presentation</a><a href="#application">Layer 7: Application</a><a href="#which">Which layer is it?</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE225 · Lesson 3</p><h1>The OSI model</h1><p class="lead">Sending data is too big a job to do in one piece. The OSI model splits it into seven smaller jobs.</p><div class="acts"><button class="chip" data-pin="cse225/mid/osi-model" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#why">Why layers</a></li><li><a href="#layers">The seven layers</a></li><li><a href="#encapsulation">Encapsulation</a></li><li><a href="#physical">Layer 1: Physical</a></li><li><a href="#data-link">Layer 2: Data link</a></li><li><a href="#network">Layer 3: Network</a></li><li><a href="#transport">Layer 4: Transport</a></li><li><a href="#session">Layer 5: Session</a></li><li><a href="#presentation">Layer 6: Presentation</a></li><li><a href="#application">Layer 7: Application</a></li><li><a href="#which">Which layer is it?</a></li></ul></details></div><section class="sheet" id="why" data-sec="Why layers"><div class="sh"><h2>Why layers</h2><span class="src">Slides 2–3</span><button class="bm" data-bm="why" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Think of posting a letter. You write it, put it in an envelope with an address, and drop it in a mailbox. The post office carries it. At the other end the steps happen in reverse. You never think about trucks, and the driver never reads your letter.</p>
+<p>Each layer does <strong>one job</strong>, uses the service of the layer <strong>below</strong> it, and serves the layer <strong>above</strong> it. If one layer changes, the others do not have to.</p>
+</section>
+<section class="sheet" id="layers" data-sec="The seven layers"><div class="sh"><h2>The seven layers</h2><span class="src">Slides 4–6, 24</span><button class="bm" data-bm="layers" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The <strong>OSI model</strong> (Open Systems Interconnection) comes from ISO, the International Standards Organization, founded in 1947. It appeared in the late 1970s and covers every part of network communication.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 552 290" style="--w:552px" role="img" aria-label="OSI model: seven layers on both devices, three layers on the routers between them"><text x="56" y="12" class="b">Device A</text><rect x="0" y="212" width="112" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="230">Physical</text><rect x="0" y="180" width="112" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="198">Data link</text><rect x="0" y="148" width="112" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="166">Network</text><rect x="0" y="116" width="112" height="26" rx="4" style="fill:var(--ok-s);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="134">Transport</text><rect x="0" y="84" width="112" height="26" rx="4" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="102">Session</text><rect x="0" y="52" width="112" height="26" rx="4" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="70">Presentation</text><rect x="0" y="20" width="112" height="26" rx="4" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="56" y="38">Application</text><text x="218" y="255" class="b">Router</text><rect x="178" y="212" width="80" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="218" y="230" class="sm">Physical</text><rect x="178" y="180" width="80" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="218" y="198" class="sm">Data link</text><rect x="178" y="148" width="80" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="218" y="166" class="sm">Network</text><text x="340" y="255" class="b">Router</text><rect x="300" y="212" width="80" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="340" y="230" class="sm">Physical</text><rect x="300" y="180" width="80" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="340" y="198" class="sm">Data link</text><rect x="300" y="148" width="80" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="340" y="166" class="sm">Network</text><text x="496" y="12" class="b">Device B</text><rect x="440" y="212" width="112" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="230">Physical</text><rect x="440" y="180" width="112" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="198">Data link</text><rect x="440" y="148" width="112" height="26" rx="4" style="fill:var(--acc-s);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="166">Network</text><rect x="440" y="116" width="112" height="26" rx="4" style="fill:var(--ok-s);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="134">Transport</text><rect x="440" y="84" width="112" height="26" rx="4" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="102">Session</text><rect x="440" y="52" width="112" height="26" rx="4" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="70">Presentation</text><rect x="440" y="20" width="112" height="26" rx="4" style="fill:var(--warm);stroke:var(--fg);stroke-width:1.5"/><text x="496" y="38">Application</text><path class="ln" d="M118 129H434" style="stroke-dasharray:5 4;stroke:var(--mute)"/><path class="ah" d="M434 129L425 133L425 125Z"/><path class="ah" d="M118 129L127 125L127 133Z"/><text class="sm hb" x="276" y="133">layer 4 talks to layer 4</text><path class="ln" d="M118 97H434" style="stroke-dasharray:5 4;stroke:var(--mute)"/><path class="ah" d="M434 97L425 101L425 93Z"/><path class="ah" d="M118 97L127 93L127 101Z"/><text class="sm hb" x="276" y="101">layer 5 talks to layer 5</text><path class="ln" d="M118 65H434" style="stroke-dasharray:5 4;stroke:var(--mute)"/><path class="ah" d="M434 65L425 69L425 61Z"/><path class="ah" d="M118 65L127 61L127 69Z"/><text class="sm hb" x="276" y="69">layer 6 talks to layer 6</text><path class="ln" d="M118 33H434" style="stroke-dasharray:5 4;stroke:var(--mute)"/><path class="ah" d="M434 33L425 37L425 29Z"/><path class="ah" d="M118 33L127 29L127 37Z"/><text class="sm hb" x="276" y="37">layer 7 talks to layer 7</text><path class="ln" d="M118 225H172" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M172 225L163 229L163 221Z"/><path class="ah" d="M118 225L127 221L127 229Z"/><path class="ln" d="M264 225H294" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M294 225L285 229L285 221Z"/><path class="ah" d="M264 225L273 221L273 229Z"/><path class="ln" d="M386 225H434" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M434 225L425 229L425 221Z"/><path class="ah" d="M386 225L395 221L395 229Z"/><path class="ln" d="M118 193H172" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M172 193L163 197L163 189Z"/><path class="ah" d="M118 193L127 189L127 197Z"/><path class="ln" d="M264 193H294" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M294 193L285 197L285 189Z"/><path class="ah" d="M264 193L273 189L273 197Z"/><path class="ln" d="M386 193H434" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M434 193L425 197L425 189Z"/><path class="ah" d="M386 193L395 189L395 197Z"/><path class="ln" d="M118 161H172" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M172 161L163 165L163 157Z"/><path class="ah" d="M118 161L127 157L127 165Z"/><path class="ln" d="M264 161H294" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M294 161L285 165L285 157Z"/><path class="ah" d="M264 161L273 157L273 165Z"/><path class="ln" d="M386 161H434" style="stroke-dasharray:4 3;stroke:var(--mute)"/><path class="ah" d="M434 161L425 165L425 157Z"/><path class="ah" d="M386 161L395 157L395 165Z"/><path class="ln" d="M56 238v30H496v-30M218 260v8M340 260v8"/><text x="276" y="284" class="sm">transmission medium</text></svg></div></figure>
+<ul>
+<li>A layer on one device talks to the <strong>same layer</strong> on the other device. This is called <strong>peer-to-peer</strong> communication.</li>
+<li>Inside one device, neighbouring layers talk through an <strong>interface</strong>.</li>
+<li>Routers in the middle use only the lowest <strong>three</strong> layers.</li>
+</ul>
+<div class="tw"><table class="mix">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Main job</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="nw">7 Application</td>
+<td>Lets the user reach network resources</td>
+<td class="nw">data</td>
+</tr>
+<tr>
+<td class="nw">6 Presentation</td>
+<td>Translates, encrypts and compresses</td>
+<td class="nw">data</td>
+</tr>
+<tr>
+<td class="nw">5 Session</td>
+<td>Opens, manages and closes a dialog</td>
+<td class="nw">data</td>
+</tr>
+<tr>
+<td class="nw">4 Transport</td>
+<td>Process-to-process delivery and error recovery</td>
+<td class="nw">segment</td>
+</tr>
+<tr>
+<td class="nw">3 Network</td>
+<td>Moves packets from source to destination</td>
+<td class="nw">packet</td>
+</tr>
+<tr>
+<td class="nw">2 Data link</td>
+<td>Makes frames, hop-to-hop delivery</td>
+<td class="nw">frame</td>
+</tr>
+<tr>
+<td class="nw">1 Physical</td>
+<td>Sends bits over the medium</td>
+<td class="nw">bit</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Remember the order</p>
+<p>From 1 to 7: <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way.<br>Layers 1–3 support the network, 5–7 support the user, and 4 joins the two groups.</p>
+</div>
+</section>
+<section class="sheet" id="encapsulation" data-sec="Encapsulation"><div class="sh"><h2>Encapsulation</h2><span class="src">Slide 6</span><button class="bm" data-bm="encapsulation" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>On the way down each layer wraps the data in its own <strong>header</strong>. The data link layer also adds a <strong>trailer</strong>. This is <strong>encapsulation</strong>. On the way up each layer removes what its peer added. That is <strong>decapsulation</strong>.</p>
+<div class="sim" data-sim="encap" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+</section>
+<section class="sheet" id="physical" data-sec="Layer 1: Physical"><div class="sh"><h2>Layer 1: Physical</h2><span class="src">Slides 7–8</span><button class="bm" data-bm="physical" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Moves individual <strong>bits</strong> from one node to the next.</p>
+<ul>
+<li><strong>Representation of bits:</strong> how 0 and 1 become signals (encoding)</li>
+<li><strong>Data rate:</strong> how many bits per second</li>
+<li><strong>Synchronization:</strong> sender and receiver clocks match at bit level</li>
+<li><strong>Interface</strong> between the device and the medium</li>
+<li><strong>Line configuration:</strong> point-to-point or multipoint</li>
+<li><strong>Topology:</strong> mesh, star, ring or bus</li>
+<li><strong>Transmission mode:</strong> simplex, half-duplex or full-duplex</li>
+<li>Baseband and broadband transmission</li>
+</ul>
+</section>
+<section class="sheet" id="data-link" data-sec="Layer 2: Data link"><div class="sh"><h2>Layer 2: Data link</h2><span class="src">Slides 9–11</span><button class="bm" data-bm="data-link" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Turns raw bits into reliable <strong>hop-to-hop</strong> delivery.</p>
+<ul>
+<li><strong>Framing:</strong> divides the bits into frames</li>
+<li><strong>Physical addressing:</strong> adds a header with the sender’s and receiver’s physical address</li>
+<li><strong>Flow control:</strong> stops a fast sender from drowning a slow receiver</li>
+<li><strong>Error control:</strong> a trailer helps find damaged or lost frames and avoids duplicates</li>
+<li><strong>Access control:</strong> decides which device may use a shared link now</li>
+</ul>
+</section>
+<section class="sheet" id="network" data-sec="Layer 3: Network"><div class="sh"><h2>Layer 3: Network</h2><span class="src">Slides 12–14</span><button class="bm" data-bm="network" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Carries <strong>packets</strong> from the original source to the final destination, across several networks.</p>
+<ul>
+<li><strong>Logical addressing:</strong> adds the sender’s and receiver’s logical (IP) addresses and maps them to physical addresses</li>
+<li><strong>Routing:</strong> routers choose the path</li>
+<li>Breaks large packets into smaller ones</li>
+</ul>
+</section>
+<section class="sheet" id="transport" data-sec="Layer 4: Transport"><div class="sh"><h2>Layer 4: Transport</h2><span class="src">Slides 15–17</span><button class="bm" data-bm="transport" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Delivers the <strong>whole message</strong> from one <strong>process</strong> (running program) to another.</p>
+<ul>
+<li><strong>Service-point (port) addressing:</strong> gets the message to the right program, not only the right computer</li>
+<li><strong>Segmentation and reassembly:</strong> each segment has a <strong>sequence number</strong>, so the message can be rebuilt in order and lost parts noticed</li>
+<li><strong>Connection control:</strong> <em>connectionless</em> (each segment is independent) or <em>connection-oriented</em> (a connection is made first)</li>
+<li><strong>Flow control</strong> and <strong>error control</strong>, end to end. Errors are corrected by sending again.</li>
+</ul>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 530 208" style="--w:530px" role="img" aria-label="Data link delivers hop to hop, network from source to destination, transport from process to process"><rect x="8" y="79" width="64" height="34" rx="6" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="40" y="101" class="b">A</text><rect x="158" y="79" width="64" height="34" rx="6" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="190" y="101" class="b">Router B</text><path class="ln" d="M72 96H158"/><rect x="308" y="79" width="64" height="34" rx="6" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="340" y="101" class="b">Router E</text><path class="ln" d="M222 96H308"/><rect x="458" y="79" width="64" height="34" rx="6" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><text x="490" y="101" class="b">F</text><path class="ln" d="M372 96H458"/><rect x="12" y="44" width="16" height="20" rx="2" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="32" y="44" width="16" height="20" rx="2" style="fill:var(--ok-s);stroke:var(--fg);stroke-width:1.5"/><rect x="52" y="44" width="16" height="20" rx="2" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><path class="ln" d="M40 64V79"/><text x="40" y="36" class="sm">processes</text><rect x="462" y="44" width="16" height="20" rx="2" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><rect x="482" y="44" width="16" height="20" rx="2" style="fill:var(--ok-s);stroke:var(--fg);stroke-width:1.5"/><rect x="502" y="44" width="16" height="20" rx="2" style="fill:var(--bg);stroke:var(--fg);stroke-width:1.5"/><path class="ln" d="M490 64V79"/><text x="490" y="36" class="sm">processes</text><path class="ln" d="M40 142H190" style="stroke:var(--k1);stroke-width:2"/><g style="--fg:var(--k1)"><path class="ah" d="M190 142L181 146L181 138Z"/><path class="ah" d="M40 142L49 138L49 146Z"/></g><text class="sm hb" x="115" y="147">hop to hop</text><path class="ln" d="M190 142H340" style="stroke:var(--k1);stroke-width:2"/><g style="--fg:var(--k1)"><path class="ah" d="M340 142L331 146L331 138Z"/><path class="ah" d="M190 142L199 138L199 146Z"/></g><text class="sm hb" x="265" y="147">hop to hop</text><path class="ln" d="M340 142H490" style="stroke:var(--k1);stroke-width:2"/><g style="--fg:var(--k1)"><path class="ah" d="M490 142L481 146L481 138Z"/><path class="ah" d="M340 142L349 138L349 146Z"/></g><text class="sm hb" x="415" y="147">hop to hop</text><path class="ln" d="M40 172H490" style="stroke:var(--k2);stroke-width:2"/><g style="--fg:var(--k2)"><path class="ah" d="M490 172L481 176L481 168Z"/><path class="ah" d="M40 172L49 168L49 176Z"/></g><text class="sm hb" x="265" y="177">Network layer: source to destination</text><path class="ln" d="M40 14H490" style="stroke:var(--k3);stroke-width:2"/><g style="--fg:var(--k3)"><path class="ah" d="M490 14L481 18L481 10Z"/><path class="ah" d="M40 14L49 10L49 18Z"/></g><text class="sm hb" x="265" y="19">Transport layer: process to process</text><text x="2" y="202" class="sm" text-anchor="start" style="text-anchor:start">Data link layer: one arrow per link</text></svg></div></figure>
+<div class="box"><p class="t">Network layer or transport layer?</p>
+<p>The network layer brings the packet to the correct <strong>computer</strong>. The transport layer brings the message to the correct <strong>process</strong> on that computer.</p>
+</div>
+</section>
+<section class="sheet" id="session" data-sec="Layer 5: Session"><div class="sh"><h2>Layer 5: Session</h2><span class="src">Slides 18–19</span><button class="bm" data-bm="session" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Manages the conversation between two systems.</p>
+<ul>
+<li><strong>Dialog control:</strong> half-duplex or full-duplex</li>
+<li><strong>Token management:</strong> stops both sides from doing the same critical operation at once</li>
+<li><strong>Synchronization:</strong> adds <strong>checkpoints</strong> to a long transfer</li>
+</ul>
+<div class="ex"><p class="t">Checkpoints</p>
+<p>An 800-page file is sent with a checkpoint after every 50 pages. The transfer crashes at page 110. Pages 1 to 100 are already confirmed, so only page 101 onwards is sent again.</p>
+</div>
+</section>
+<section class="sheet" id="presentation" data-sec="Layer 6: Presentation"><div class="sh"><h2>Layer 6: Presentation</h2><span class="src">Slides 20–21</span><button class="bm" data-bm="presentation" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Cares about the <strong>syntax and meaning</strong> of the data.</p>
+<ul>
+<li><strong>Translation:</strong> changes the sender’s format into a common one, then into the receiver’s format</li>
+<li><strong>Encryption</strong> and decryption for privacy</li>
+<li><strong>Compression:</strong> fewer bits to send, important for audio and video</li>
+</ul>
+</section>
+<section class="sheet" id="application" data-sec="Layer 7: Application"><div class="sh"><h2>Layer 7: Application</h2><span class="src">Slides 22–23</span><button class="bm" data-bm="application" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Where people and programs use the network.</p>
+<ul>
+<li><strong>Mail services</strong></li>
+<li><strong>Network virtual terminal:</strong> log on to a remote host</li>
+<li><strong>Directory services:</strong> global information about objects and services</li>
+<li><strong>File transfer, access and management (FTAM)</strong></li>
+</ul>
+</section>
+<section class="sheet" id="which" data-sec="Which layer is it?"><div class="sh"><h2>Which layer is it?</h2><span class="src">Slide 24</span><button class="bm" data-bm="which" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A quick table for matching questions.</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Clue in the question</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Voltages, cables, bit rate, topology</td>
+<td>Physical</td>
+</tr>
+<tr>
+<td>Frames, physical (MAC) address, access to a shared link</td>
+<td>Data link</td>
+</tr>
+<tr>
+<td>Routing, logical (IP) address, source to destination</td>
+<td>Network</td>
+</tr>
+<tr>
+<td>Port number, segments, process to process, retransmission</td>
+<td>Transport</td>
+</tr>
+<tr>
+<td>Checkpoints, dialog, token</td>
+<td>Session</td>
+</tr>
+<tr>
+<td>Encryption, compression, translation</td>
+<td>Presentation</td>
+</tr>
+<tr>
+<td>E-mail, file transfer, remote login</td>
+<td>Application</td>
+</tr>
+</tbody></table></div>
+<p>Matching questions: <a href="../../../data-communication-cse225/mid/solved-fall-26/#2a">Fall 26 Q2(a)</a> and <a href="../../../data-communication-cse225/mid/solved-fall-25/#2a">Fall 25 Q2(a)</a>.</p>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/wave.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dc.js?v=mybksvq3" defer></script>
+</body></html>

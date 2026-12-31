@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Overview of data communication · CSE225 · L2T3</title>
+<meta name="description" content="Characteristics, five components, data flow, topologies, the Internet, protocols and standards">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/data-communication-cse225/mid/overview/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/data-communication-cse225/mid/overview/"><meta property="og:title" content="Overview of data communication · CSE225 · L2T3"><meta property="og:description" content="Characteristics, five components, data flow, topologies, the Internet, protocols and standards"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse225" data-p="mid" data-s="overview">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#what">What data communication is</a><a href="#components">Five components</a><a href="#data-flow">Data flow</a><a href="#network">Networks and network criteria</a><a href="#topology">Connections and topologies</a><a href="#internet">The Internet</a><a href="#protocol">Protocols and standards</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE225 · Lesson 1</p><h1>Overview of data communication</h1><p class="lead">What it takes to move data from one device to another, and the ways a network can be laid out.</p><div class="acts"><button class="chip" data-pin="cse225/mid/overview" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#what">What data communication is</a></li><li><a href="#components">Five components</a></li><li><a href="#data-flow">Data flow</a></li><li><a href="#network">Networks and network criteria</a></li><li><a href="#topology">Connections and topologies</a></li><li><a href="#internet">The Internet</a></li><li><a href="#protocol">Protocols and standards</a></li></ul></details></div><section class="sheet" id="what" data-sec="What data communication is"><div class="sh"><h2>What data communication is</h2><span class="src">Slides 2–4</span><button class="bm" data-bm="what" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Data</strong> is information in a form that both sides have agreed on. <strong>Data communication</strong> is the exchange of data between two devices through a transmission medium such as a cable or radio. It needs both hardware (physical equipment) and software (programs). <em>Telecommunication</em> simply means communication at a distance.</p>
+<p>A good system is judged on four things.</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Delivery</strong></td>
+<td>Data reaches the right device or user, and only that one.</td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>Data arrives unchanged. Data altered on the way and not corrected is useless.</td>
+</tr>
+<tr>
+<td><strong>Timeliness</strong></td>
+<td>Data arrives in time. Audio and video must arrive in order and without a noticeable delay (<em>real-time</em> transmission).</td>
+</tr>
+<tr>
+<td><strong>Jitter</strong></td>
+<td>The <em>variation</em> in packet arrival time. It should be low.</td>
+</tr>
+</tbody></table></div>
+<div class="ex"><p class="t">Jitter example</p>
+<p>Video packets are sent every 30 ms. Some arrive after 30 ms and others after 40 ms. The delay is uneven, so the video looks jerky. That unevenness is jitter.</p>
+</div>
+</section>
+<section class="sheet" id="components" data-sec="Five components"><div class="sh"><h2>Five components</h2><span class="src">Slides 5–6</span><button class="bm" data-bm="components" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 534 166" style="--w:534px" role="img" aria-label="Sender sends a message through a medium to the receiver, both following a protocol"><g transform="translate(2 2)"><path class="ln" d="M110 65H210"/><path class="ah" d="M210 65L201 69L201 61Z"/><path class="ln" d="M320 65H420"/><path class="ah" d="M420 65L411 69L411 61Z"/><path class="ln" d="M110 140H420" style="stroke-dasharray:5 4"/><path class="ah" d="M420 140L411 144L411 136Z"/><path class="ah" d="M110 140L119 136L119 144Z"/><text class="sm hb" x="265" y="133">same set of rules</text><path class="ln" d="M55 90V118"/><path class="ln" d="M475 90V118"/><rect x="0" y="40" width="110" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="55" y="70" class="b">Sender</text><rect x="210" y="44" width="110" height="42" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="265" y="70" class="b">Message</text><rect x="420" y="40" width="110" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="475" y="70" class="b">Receiver</text><rect x="0" y="118" width="110" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="55" y="136.5" class="b">Protocol</text><text x="55" y="153.5" class="sm">rules</text><rect x="420" y="118" width="110" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="475" y="136.5" class="b">Protocol</text><text x="475" y="153.5" class="sm">rules</text><text x="265" y="28" class="b">transmission medium</text></g></svg></div><figcaption>Both sides follow the same protocol</figcaption></figure>
+<ol>
+<li><strong>Message:</strong> the data itself. Text, numbers, pictures, audio or video.</li>
+<li><strong>Sender:</strong> the device that sends it. A computer, phone or camera.</li>
+<li><strong>Receiver:</strong> the device that gets it.</li>
+<li><strong>Transmission medium:</strong> the physical path. Twisted-pair wire, coaxial cable, fibre-optic cable or radio waves.</li>
+<li><strong>Protocol:</strong> the set of rules both sides follow. Without it two devices can be connected and still not communicate, like a French speaker and a Japanese speaker.</li>
+</ol>
+</section>
+<section class="sheet" id="data-flow" data-sec="Data flow"><div class="sh"><h2>Data flow</h2><span class="src">Slides 8–10</span><button class="bm" data-bm="data-flow" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<div class="sim" data-sim="duplex" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Mode</th>
+<th>Direction</th>
+<th>Channel capacity</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Mode"><strong>Simplex</strong></td>
+<td data-l="Direction">One way only</td>
+<td data-l="Channel capacity">All of it for that direction</td>
+<td data-l="Example">Keyboard, traditional monitor</td>
+</tr>
+<tr>
+<td data-l="Mode"><strong>Half-duplex</strong></td>
+<td data-l="Direction">Both ways, one at a time</td>
+<td data-l="Channel capacity">All of it for whoever is sending</td>
+<td data-l="Example">Walkie-talkie, CB radio</td>
+</tr>
+<tr>
+<td data-l="Mode"><strong>Full-duplex</strong></td>
+<td data-l="Direction">Both ways at the same time</td>
+<td data-l="Channel capacity">Divided between the two directions</td>
+<td data-l="Example">Telephone network</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="network" data-sec="Networks and network criteria"><div class="sh"><h2>Networks and network criteria</h2><span class="src">Slides 11–12</span><button class="bm" data-bm="network" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A <strong>network</strong> is a set of connected devices that can communicate. A device can be a <strong>host</strong> (computer, phone, security system) or a <strong>connecting device</strong>: a <em>router</em> joins networks, a <em>switch</em> joins devices, and a <em>modem</em> changes the form of the data.</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Performance</strong></td>
+<td><em>Transit time</em>: how long a message takes to travel between devices. <em>Response time</em>: the time between a question and its answer. It depends on the number of users, the medium, the hardware and the software.</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>How often it fails, how long it takes to recover, and how robust it is.</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Protecting data from people who should not see or change it.</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="topology" data-sec="Connections and topologies"><div class="sh"><h2>Connections and topologies</h2><span class="src">Slides 13–28</span><button class="bm" data-bm="topology" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A connection is <strong>point-to-point</strong> (a dedicated link between two devices) or <strong>multipoint</strong> (several devices share one link).</p>
+<p>A <strong>physical topology</strong> is the way a network is laid out: the geometric picture of its links and nodes. There are four basic ones.</p>
+<figure class="fig "><div class="pair"><svg text-anchor="middle" class="d net" viewBox="0 0 250 238" style="--w:250px" role="img" aria-label="mesh topology with 5 devices"><g class="lk" data-l="1-2"><path class="hz" d="M125 27L215.5 80.9"/><path class="ln" d="M125 27L215.5 80.9"/></g><g class="lk" data-l="1-3"><path class="hz" d="M125 27L180.9 168.1"/><path class="ln" d="M125 27L180.9 168.1"/></g><g class="lk" data-l="1-4"><path class="hz" d="M125 27L69.1 168.1"/><path class="ln" d="M125 27L69.1 168.1"/></g><g class="lk" data-l="1-5"><path class="hz" d="M125 27L34.5 80.9"/><path class="ln" d="M125 27L34.5 80.9"/></g><g class="lk" data-l="2-3"><path class="hz" d="M215.5 80.9L180.9 168.1"/><path class="ln" d="M215.5 80.9L180.9 168.1"/></g><g class="lk" data-l="2-4"><path class="hz" d="M215.5 80.9L69.1 168.1"/><path class="ln" d="M215.5 80.9L69.1 168.1"/></g><g class="lk" data-l="2-5"><path class="hz" d="M215.5 80.9L34.5 80.9"/><path class="ln" d="M215.5 80.9L34.5 80.9"/></g><g class="lk" data-l="3-4"><path class="hz" d="M180.9 168.1L69.1 168.1"/><path class="ln" d="M180.9 168.1L69.1 168.1"/></g><g class="lk" data-l="3-5"><path class="hz" d="M180.9 168.1L34.5 80.9"/><path class="ln" d="M180.9 168.1L34.5 80.9"/></g><g class="lk" data-l="4-5"><path class="hz" d="M69.1 168.1L34.5 80.9"/><path class="ln" d="M69.1 168.1L34.5 80.9"/></g><g class="dv" data-d="1" transform="translate(125 27)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">1</text></g><g class="dv" data-d="2" transform="translate(215.5 80.9)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">2</text></g><g class="dv" data-d="3" transform="translate(180.9 168.1)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">3</text></g><g class="dv" data-d="4" transform="translate(69.1 168.1)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">4</text></g><g class="dv" data-d="5" transform="translate(34.5 80.9)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">5</text></g><text class="b" x="125" y="232">Mesh</text></svg><svg text-anchor="middle" class="d net" viewBox="0 0 250 238" style="--w:250px" role="img" aria-label="star topology with 5 devices"><g class="lk" data-l="h-1"><path class="hz" d="M125 27L125 105"/><path class="ln" d="M125 27L125 105"/></g><g class="lk" data-l="h-2"><path class="hz" d="M215.5 80.9L125 105"/><path class="ln" d="M215.5 80.9L125 105"/></g><g class="lk" data-l="h-3"><path class="hz" d="M180.9 168.1L125 105"/><path class="ln" d="M180.9 168.1L125 105"/></g><g class="lk" data-l="h-4"><path class="hz" d="M69.1 168.1L125 105"/><path class="ln" d="M69.1 168.1L125 105"/></g><g class="lk" data-l="h-5"><path class="hz" d="M34.5 80.9L125 105"/><path class="ln" d="M34.5 80.9L125 105"/></g><g class="dv hub" data-d="hub" transform="translate(125 105)"><rect x="-22" y="-13" width="44" height="26" rx="6"/><text class="b" y="5">Hub</text></g><g class="dv" data-d="1" transform="translate(125 27)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">1</text></g><g class="dv" data-d="2" transform="translate(215.5 80.9)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">2</text></g><g class="dv" data-d="3" transform="translate(180.9 168.1)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">3</text></g><g class="dv" data-d="4" transform="translate(69.1 168.1)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">4</text></g><g class="dv" data-d="5" transform="translate(34.5 80.9)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">5</text></g><text class="b" x="125" y="232">Star</text></svg><svg text-anchor="middle" class="d net" viewBox="0 0 290 238" style="--w:290px" role="img" aria-label="bus topology with 5 devices"><g class="lk bone " data-l="bone"><path class="hz" d="M22 107H268"/><path class="ln" d="M22 107H268"/></g><path class="term" d="M22 98v18M268 98v18"/><g class="lk" data-l="d-1"><path class="hz" d="M40 56V107"/><path class="ln" d="M40 56V107"/></g><circle class="tap" cx="40" cy="107" r="3.500"/><g class="lk" data-l="d-2"><path class="hz" d="M92.5 159V107"/><path class="ln" d="M92.5 159V107"/></g><circle class="tap" cx="92.5" cy="107" r="3.500"/><g class="lk" data-l="d-3"><path class="hz" d="M145 56V107"/><path class="ln" d="M145 56V107"/></g><circle class="tap" cx="145" cy="107" r="3.500"/><g class="lk" data-l="d-4"><path class="hz" d="M197.5 159V107"/><path class="ln" d="M197.5 159V107"/></g><circle class="tap" cx="197.5" cy="107" r="3.500"/><g class="lk" data-l="d-5"><path class="hz" d="M250 56V107"/><path class="ln" d="M250 56V107"/></g><circle class="tap" cx="250" cy="107" r="3.500"/><g class="dv" data-d="1" transform="translate(40 42)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">1</text></g><g class="dv" data-d="2" transform="translate(92.5 174)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">2</text></g><g class="dv" data-d="3" transform="translate(145 42)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">3</text></g><g class="dv" data-d="4" transform="translate(197.5 174)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">4</text></g><g class="dv" data-d="5" transform="translate(250 42)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">5</text></g><text class="b" x="145" y="232">Bus</text></svg><svg text-anchor="middle" class="d net" viewBox="0 0 250 238" style="--w:250px" role="img" aria-label="ring topology with 5 devices"><g class="lk  " data-l="1-2"><path class="hz" d="M125 27L215.5 80.9"/><path class="ln" d="M125 27L215.5 80.9"/><path class="ah" d="M175.4 57L163.4 55.7L168.5 47.1Z"/></g><g class="lk  " data-l="2-3"><path class="hz" d="M215.5 80.9L180.9 168.1"/><path class="ln" d="M215.5 80.9L180.9 168.1"/><path class="ah" d="M196 130.1L195.4 118L204.7 121.7Z"/></g><g class="lk  " data-l="3-4"><path class="hz" d="M180.9 168.1L69.1 168.1"/><path class="ln" d="M180.9 168.1L69.1 168.1"/><path class="ah" d="M119 168.1L130 163.1L130 173.1Z"/></g><g class="lk  " data-l="4-5"><path class="hz" d="M69.1 168.1L34.5 80.9"/><path class="ln" d="M69.1 168.1L34.5 80.9"/><path class="ah" d="M49.6 118.9L58.3 127.3L49 131Z"/></g><g class="lk  " data-l="5-1"><path class="hz" d="M34.5 80.9L125 27"/><path class="ln" d="M34.5 80.9L125 27"/><path class="ah" d="M84.9 50.9L78 60.8L72.9 52.2Z"/></g><g class="dv" data-d="1" transform="translate(125 27)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">1</text></g><g class="dv" data-d="2" transform="translate(215.5 80.9)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">2</text></g><g class="dv" data-d="3" transform="translate(180.9 168.1)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">3</text></g><g class="dv" data-d="4" transform="translate(69.1 168.1)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">4</text></g><g class="dv" data-d="5" transform="translate(34.5 80.9)"><rect x="-18" y="-15" width="36" height="25" rx="4"/><path class="ln" d="M-9 14H9M0 10V14"/><text class="b" y="3">5</text></g><text class="b" x="125" y="232">Ring</text></svg></div></figure>
+<div class="sim" data-sim="topo" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<h3 id="mesh">Mesh</h3>
+<p>Every device has its own link to every other device. With <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> devices:</p>
+<div class="eqs"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>links</mtext><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\text{links}=\frac{n(n-1)}2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">links</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>ports</mtext><mspace></mspace><mtext> per</mtext><mspace></mspace><mtext> device</mtext><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{ports}\allowbreak \text{ per}\allowbreak \text{ device}=n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">ports</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord"> per</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> device</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<ul>
+<li><strong>Good:</strong> no traffic problem because links are not shared; one broken link does not stop the network; private; faults are easy to find.</li>
+<li><strong>Bad:</strong> a lot of cable and many I/O ports, so it is hard to install and expensive.</li>
+<li><strong>Used for:</strong> a backbone that joins the main computers of a hybrid network.</li>
+</ul>
+<h3 id="star">Star</h3>
+<p>Every device connects to a central <strong>hub</strong> (or switch). Devices never talk directly; the hub passes the data on.</p>
+<ul>
+<li><strong>Good:</strong> easy to manage, extend and repair; a broken cable affects only one device; fast transfer.</li>
+<li><strong>Bad:</strong> if the hub fails, the whole network is dead; more cable than bus or ring; the hub costs extra.</li>
+</ul>
+<h3 id="bus">Bus</h3>
+<p>A <strong>multipoint</strong> layout. One long cable, the <strong>backbone</strong>, joins all devices. A <em>drop line</em> runs from a device to the cable and a <em>tap</em> connects it. The signal gets weaker as it travels, so the number of taps and the distance between them are limited.</p>
+<ul>
+<li><strong>Good:</strong> least cable, simple, cheap, no hub, and a failed device does not disturb others.</li>
+<li><strong>Bad:</strong> if the backbone breaks, everything stops; faults are hard to find; slows down with more traffic because only one device sends at a time; needs terminators at both ends; low security because everyone receives the signal.</li>
+</ul>
+<h3 id="ring">Ring</h3>
+<p>Each device connects only to the two devices beside it. The signal goes around in <strong>one direction</strong>. Every device has a <strong>repeater</strong> that regenerates the bits and passes them on.</p>
+<ul>
+<li><strong>Good:</strong> one direction means fewer collisions; no central server is needed; new devices can be added without hurting performance.</li>
+<li><strong>Bad:</strong> data passes through every device, so it can be slower than a star; one failed device affects the whole ring; the connecting hardware is more expensive.</li>
+</ul>
+<h3 id="hybrid">Hybrid</h3>
+<p>A mix of topologies. For example, a star whose branches are buses:</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 454 214" style="--w:454px" role="img" aria-label="Hybrid topology: a hub connected to three bus segments"><g transform="translate(2 2)"><path class="ln" d="M170 34V48"/><path class="ln" d="M290 34V48"/><path class="ln" d="M410 34V48"/><path class="ln" d="M170 162V176"/><path class="ln" d="M290 162V176"/><path class="ln" d="M410 162V176"/><path class="ln" d="M30 84V76H290V68"/><path class="ln" d="M30 144V143H290V142"/><rect x="0" y="84" width="60" height="60" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="30" y="119" class="b">Hub</text><rect x="130" y="0" width="80" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="170" y="22" class="b">Station</text><rect x="250" y="0" width="80" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="290" y="22" class="b">Station</text><rect x="370" y="0" width="80" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="410" y="22" class="b">Station</text><rect x="130" y="48" width="320" height="20" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="290" y="63" class="b">bus 1</text><rect x="130" y="176" width="80" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="170" y="198" class="b">Station</text><rect x="250" y="176" width="80" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="290" y="198" class="b">Station</text><rect x="370" y="176" width="80" height="34" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="410" y="198" class="b">Station</text><rect x="130" y="142" width="320" height="20" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="290" y="157" class="b">bus 2</text></g></svg></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>Mesh</th>
+<th>Star</th>
+<th>Bus</th>
+<th>Ring</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cables for n devices</td>
+<td>n(n−1)/2</td>
+<td>n</td>
+<td>1 backbone + n drop lines</td>
+<td>n</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>point-to-point</td>
+<td>point-to-point</td>
+<td>multipoint</td>
+<td>point-to-point</td>
+</tr>
+<tr>
+<td>One device fails</td>
+<td>others fine</td>
+<td>others fine</td>
+<td>others fine</td>
+<td>whole ring stops</td>
+</tr>
+<tr>
+<td>Weak spot</td>
+<td>cost</td>
+<td>the hub</td>
+<td>the backbone</td>
+<td>any device or link</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="internet" data-sec="The Internet"><div class="sh"><h2>The Internet</h2><span class="src">Slides 29–31</span><button class="bm" data-bm="internet" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The Internet joins many networks. <strong>Customer networks</strong> connect to <strong>provider networks</strong>, and providers connect to <strong>backbones</strong>. Large backbones exchange traffic at <strong>peering points</strong>.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 524 224" style="--w:524px" role="img" aria-label="Customer networks connect to provider networks which connect to backbones"><g transform="translate(2 2)"><path class="ln" d="M170 40V90"/><path class="ln" d="M350 40V90"/><path class="ln" d="M63 128V176"/><path class="ln" d="M157 128V176"/><path class="ln" d="M363 128V176"/><path class="ln" d="M457 128V176"/><rect x="150" y="0" width="220" height="40" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="260" y="25" class="b">Backbones</text><rect x="30" y="90" width="160" height="38" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="110" y="114" class="b">Provider network</text><rect x="330" y="90" width="160" height="38" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--soft)"/><text x="410" y="114" class="b">Provider network</text><rect x="0" y="176" width="96" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="48" y="194.5" class="b">Customer</text><text x="48" y="211.5" class="sm">network</text><rect x="124" y="176" width="96" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="172" y="194.5" class="b">Customer</text><text x="172" y="211.5" class="sm">network</text><rect x="300" y="176" width="96" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="348" y="194.5" class="b">Customer</text><text x="348" y="211.5" class="sm">network</text><rect x="424" y="176" width="96" height="44" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="472" y="194.5" class="b">Customer</text><text x="472" y="211.5" class="sm">network</text></g></svg></div></figure>
+<p>The same picture as Internet service providers: local ISPs connect to <strong>regional ISPs</strong>, regional ISPs connect to a <strong>national ISP</strong>, and national ISPs meet at a network access point (<strong>NAP</strong>).</p>
+</section>
+<section class="sheet" id="protocol" data-sec="Protocols and standards"><div class="sh"><h2>Protocols and standards</h2><span class="src">Slides 32–35</span><button class="bm" data-bm="protocol" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A <strong>protocol</strong> decides <em>what</em> is communicated, <em>how</em>, and <em>when</em>. It has three key elements.</p>
+<table class="stk">
+<thead>
+<tr>
+<th>Element</th>
+<th>Question it answers</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Element"><strong>Syntax</strong></td>
+<td data-l="Question it answers">What is the format and order of the data?</td>
+<td data-l="Example">First 8 bits: sender’s address, next 8 bits: receiver’s address, then the message</td>
+</tr>
+<tr>
+<td data-l="Element"><strong>Semantics</strong></td>
+<td data-l="Question it answers">What does each part mean, and what should be done?</td>
+<td data-l="Example">Does this address mean the next stop or the final destination?</td>
+</tr>
+<tr>
+<td data-l="Element"><strong>Timing</strong></td>
+<td data-l="Question it answers">When to send, and how fast?</td>
+<td data-l="Example">A 100 Mbps sender would overload a 1 Mbps receiver</td>
+</tr>
+</tbody></table>
+<p><strong>Standards</strong> are agreed rules. They keep the market open and let equipment from different makers work together.</p>
+<ul>
+<li><strong>De facto</strong> (“by fact”): never approved by an official body, but widely used. Example: <strong>TCP/IP</strong>.</li>
+<li><strong>De jure</strong> (“by law”): approved by an official body. Example: the <strong>OSI model</strong>.</li>
+</ul>
+<p><strong>Who runs the Internet:</strong> ISOC (the society) → IAB (the technical board) → two groups. <strong>IETF</strong> handles near-term standards through areas and working groups. <strong>IRTF</strong> handles long-term research through research groups.</p>
+<div class="box"><p class="t">In the exam</p>
+<p>Topologies come every time, usually as a story about an office or a lab: <a href="../../../data-communication-cse225/mid/solved-fall-26/#1a">Fall 26 Q1(a)</a>, <a href="../../../data-communication-cse225/mid/solved-spring-26/#1a">Spring 26 Q1(a)</a>, <a href="../../../data-communication-cse225/mid/solved-fall-25/#1a">Fall 25 Q1(a)</a>. Find the need in the story (cheap, easy to repair, must never fail) and match it with the lists above.</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/net.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/wave.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dc.js?v=mybksvq3" defer></script>
+</body></html>

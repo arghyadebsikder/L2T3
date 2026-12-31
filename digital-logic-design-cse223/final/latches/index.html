@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Latches · CSE223 · L2T3</title>
+<meta name="description" content="Combinational against sequential circuits, SR latches with NOR and NAND, the gated latch and the D latch">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/digital-logic-design-cse223/final/latches/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/digital-logic-design-cse223/final/latches/"><meta property="og:title" content="Latches · CSE223 · L2T3"><meta property="og:description" content="Combinational against sequential circuits, SR latches with NOR and NAND, the gated latch and the D latch"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse223" data-p="final" data-s="latches">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#sequential">Combinational or sequential</a><a href="#nor">SR latch with NOR gates</a><a href="#nand">SR latch with NAND gates</a><a href="#gated">Gated SR latch</a><a href="#d-latch">D latch</a><a href="#waveform">Reading a latch waveform</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE223 · Lesson 4</p><h1>Latches</h1><p class="lead">Until now, outputs depended only on the inputs at this moment. Connect an output back to an input and the circuit starts to remember.</p><div class="acts"><button class="chip" data-pin="cse223/final/latches" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#sequential">Combinational or sequential</a></li><li><a href="#nor">SR latch with NOR gates</a></li><li><a href="#nand">SR latch with NAND gates</a></li><li><a href="#gated">Gated SR latch</a></li><li><a href="#d-latch">D latch</a></li><li><a href="#waveform">Reading a latch waveform</a></li></ul></details></div><section class="sheet" id="sequential" data-sec="Combinational or sequential"><div class="sh"><h2>Combinational or sequential</h2><span class="src long">Combinational and sequential note</span><button class="bm" data-bm="sequential" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 524 176" style="--w:524px" role="img" aria-label="Diagram"><g transform="translate(2 2)"><path class="ln" d="M70 45H140"/><path class="ah" d="M140 45L131 49L131 41Z"/><path class="ln" d="M320 45H420"/><path class="ah" d="M420 45L411 49L411 41Z"/><path class="ln" d="M290 78V116"/><path class="ah" d="M290 116L286 107L294 107Z"/><text class="sm hb" text-anchor="start" x="296" y="102">next state</text><path class="ln" d="M170 116V78"/><path class="ah" d="M170 78L174 87L166 87Z"/><text class="sm hb" text-anchor="start" x="176" y="102">stored state</text><rect x="0" y="30" width="70" height="30" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:none;stroke:none"/><text x="35" y="50" class="b">inputs</text><rect x="140" y="12" width="180" height="66" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--bg)"/><text x="230" y="41.5" class="b">Combinational</text><text x="230" y="58.5" class="sm">logic</text><rect x="420" y="30" width="80" height="30" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:none;stroke:none"/><text x="460" y="50" class="b">outputs</text><rect x="140" y="116" width="180" height="50" rx="6" style="stroke:var(--fg);stroke-width:1.5;fill:var(--acc-s)"/><text x="230" y="137.5" class="b">Memory</text><text x="230" y="154.5" class="sm">flip-flops or latches</text></g></svg></div><figcaption>A sequential circuit is a combinational circuit plus memory. The stored state comes back as an extra input.</figcaption></figure>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Combinational</th>
+<th>Sequential</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Output depends on</td>
+<td data-l="Combinational">the inputs now</td>
+<td data-l="Sequential">the inputs now <strong>and</strong> the stored state</td>
+</tr>
+<tr>
+<td data-l="">Memory</td>
+<td data-l="Combinational">no</td>
+<td data-l="Sequential">yes</td>
+</tr>
+<tr>
+<td data-l="">Feedback path</td>
+<td data-l="Combinational">no</td>
+<td data-l="Sequential">yes</td>
+</tr>
+<tr>
+<td data-l="">Clock</td>
+<td data-l="Combinational">not needed</td>
+<td data-l="Sequential">usually needed</td>
+</tr>
+<tr>
+<td data-l="">Examples</td>
+<td data-l="Combinational">adder, decoder, MUX, encoder</td>
+<td data-l="Sequential">latch, flip-flop, counter, register</td>
+</tr>
+</tbody></table>
+<p><strong>Three classes of combinational circuit</strong></p>
+<ul>
+<li><strong>Arithmetic and logical:</strong> adders, subtractors, comparators, PLDs.</li>
+<li><strong>Data transmission:</strong> multiplexers, demultiplexers, encoders, decoders.</li>
+<li><strong>Code converters:</strong> binary, BCD, 7-segment.</li>
+</ul>
+<p><strong>Two classes of sequential circuit</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Asynchronous</th>
+<th>Synchronous</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">Clock</td>
+<td data-l="Asynchronous">no common clock</td>
+<td data-l="Synchronous">one clock for all memory parts</td>
+</tr>
+<tr>
+<td data-l="">When it changes</td>
+<td data-l="Asynchronous">as soon as an input changes</td>
+<td data-l="Synchronous">only at the clock edge</td>
+</tr>
+<tr>
+<td data-l="">Speed</td>
+<td data-l="Asynchronous">can be faster</td>
+<td data-l="Synchronous">limited by the clock</td>
+</tr>
+<tr>
+<td data-l="">Behaviour</td>
+<td data-l="Asynchronous">uncertain, depends on gate delays</td>
+<td data-l="Synchronous">predictable</td>
+</tr>
+<tr>
+<td data-l="">Design</td>
+<td data-l="Asynchronous">hard</td>
+<td data-l="Synchronous">easier</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="nor" data-sec="SR latch with NOR gates"><div class="sh"><h2>SR latch with NOR gates</h2><span class="src long">SR latch note · Flip-flops 2</span><button class="bm" data-bm="nor" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Two NOR gates, each fed by the other’s output. <strong>S</strong> means set (make <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord tx">).</span></span></span></span> <strong>R</strong> means reset (make <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mord tx">).</span></span></span></span> Tap S on and off, then R on and off. Q keeps its value after you let go.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;R&quot;,&quot;S&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q&quot;,&quot;Qn&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;NOR&quot;,&quot;ins&quot;:[&quot;R&quot;,&quot;Qn&quot;],&quot;outs&quot;:[&quot;Q&quot;]},{&quot;type&quot;:&quot;NOR&quot;,&quot;ins&quot;:[&quot;Q&quot;,&quot;S&quot;],&quot;outs&quot;:[&quot;Qn&quot;]}],&quot;init&quot;:[0,0],&quot;seq&quot;:1,&quot;start&quot;:{&quot;Q&quot;:0,&quot;Qn&quot;:1},&quot;clk&quot;:null,&quot;say&quot;:[[&quot;RS&quot;,&quot;Not allowed: both outputs are 0&quot;],[&quot;S&quot;,&quot;Set: Q becomes 1&quot;],[&quot;R&quot;,&quot;Reset: Q becomes 0&quot;],[&quot;1&quot;,&quot;Hold: Q keeps its last value&quot;]]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 14 370 166" style="--w:370px" role="group" aria-label="Sequential circuit"><g class="w" data-n="R"><path d="M32 40H120M120 48H136M120 40V48"/></g><g class="w" data-n="Q"><path d="M184 56H272M128 112H200M128 144H136M128 112V144M200 56V112"/><circle class="jt" cx="200" cy="56" r="3"/></g><g class="w" data-n="Qn"><path d="M128 64H136M128 96H192M184 152H272M128 64V96M192 96V152"/><circle class="jt" cx="192" cy="152" r="3"/></g><g class="w" data-n="S"><path d="M32 88H112M112 160H136M112 88V160"/></g><g class="gt" data-g="Q"><path class="gb" d="M134 40H151.2Q168 40 176 56Q168 72 151.2 72H134Q147.5 56 134 40Z"/><path class="ln" d="M136 48H139.1"/><path class="ln" d="M136 64H139.1"/><circle class="gb" cx="180" cy="56" r="4"/></g><g class="gt" data-g="Qn"><path class="gb" d="M134 136H151.2Q168 136 176 152Q168 168 151.2 168H134Q147.5 152 134 136Z"/><path class="ln" d="M136 144H139.1"/><path class="ln" d="M136 160H139.1"/><circle class="gb" cx="180" cy="152" r="4"/></g><g class="sw" data-in="R" data-base="R" tabindex="0" role="switch" aria-checked="false" aria-label="Input R"><rect class="hit" x="-18" y="25" width="56" height="30"/><text x="7" y="45" class="b" text-anchor="end">R</text><circle cx="24" cy="40" r="8"/><text class="v" x="24" y="44">0</text></g><g class="sw" data-in="S" data-base="S" tabindex="0" role="switch" aria-checked="false" aria-label="Input S"><rect class="hit" x="-18" y="73" width="56" height="30"/><text x="7" y="93" class="b" text-anchor="end">S</text><circle cx="24" cy="88" r="8"/><text class="v" x="24" y="92">0</text></g><g class="lamp" data-out="Q"><circle cx="280" cy="56" r="8"/><text class="v" x="280" y="60">0</text><text x="294" y="61" class="b" text-anchor="start">Q</text></g><g class="lamp" data-out="Qn"><circle cx="280" cy="152" r="8"/><text class="v" x="280" y="156">0</text><text x="294" y="157" class="b" text-anchor="start">Q′</text></g></svg></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>S</th>
+<th>R</th>
+<th>Q</th>
+<th>Q′</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>Q</td>
+<td>Q′</td>
+<td>hold (no change)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>reset</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>set</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td><strong>not allowed</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Why it remembers.</strong> A NOR gate gives 0 if any input is 1. After a set, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> forces the lower gate to 0, and that 0 keeps <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord tx">.</span></span></span></span> The loop holds itself.</p>
+<p><strong>Why 11 is not allowed.</strong> Both outputs become 0, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">Q&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> are no longer opposites. If S and R then drop to 0 together, nobody can say which gate wins.</p>
+</section>
+<section class="sheet" id="nand" data-sec="SR latch with NAND gates"><div class="sh"><h2>SR latch with NAND gates</h2><span class="src long">SR latch note · Flip-flops 3</span><button class="bm" data-bm="nand" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Same idea, but the inputs are <strong>active-LOW</strong>: a 0 does the work. So they are written <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">S&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">R&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mord tx">,</span></span></span></span> and both rest at 1.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;Sn&quot;,&quot;Rn&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q&quot;,&quot;Qn&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;NAND&quot;,&quot;ins&quot;:[&quot;Sn&quot;,&quot;Qn&quot;],&quot;outs&quot;:[&quot;Q&quot;]},{&quot;type&quot;:&quot;NAND&quot;,&quot;ins&quot;:[&quot;Q&quot;,&quot;Rn&quot;],&quot;outs&quot;:[&quot;Qn&quot;]}],&quot;init&quot;:[1,1],&quot;seq&quot;:1,&quot;start&quot;:{&quot;Q&quot;:0,&quot;Qn&quot;:1},&quot;clk&quot;:null,&quot;say&quot;:[[&quot;Sn'Rn'&quot;,&quot;Not allowed: both outputs are 1&quot;],[&quot;Sn'&quot;,&quot;Set: Q becomes 1&quot;],[&quot;Rn'&quot;,&quot;Reset: Q becomes 0&quot;],[&quot;1&quot;,&quot;Hold: Q keeps its last value&quot;]],&quot;names&quot;:{&quot;Sn&quot;:&quot;S′&quot;,&quot;Rn&quot;:&quot;R′&quot;}}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 14 370 166" style="--w:370px" role="group" aria-label="Sequential circuit"><g class="w" data-n="Sn"><path d="M32 40H120M120 48H136M120 40V48"/></g><g class="w" data-n="Q"><path d="M184 56H272M128 112H200M128 144H136M128 112V144M200 56V112"/><circle class="jt" cx="200" cy="56" r="3"/></g><g class="w" data-n="Qn"><path d="M128 64H136M128 96H192M184 152H272M128 64V96M192 96V152"/><circle class="jt" cx="192" cy="152" r="3"/></g><g class="w" data-n="Rn"><path d="M32 88H112M112 160H136M112 88V160"/></g><g class="gt" data-g="Q"><path class="gb" d="M136 40H160A16 16 0 0 1 160 72H136Z"/><circle class="gb" cx="180" cy="56" r="4"/></g><g class="gt" data-g="Qn"><path class="gb" d="M136 136H160A16 16 0 0 1 160 168H136Z"/><circle class="gb" cx="180" cy="152" r="4"/></g><g class="sw" data-in="Sn" data-base="Sn" tabindex="0" role="switch" aria-checked="false" aria-label="Input Sn"><rect class="hit" x="-18" y="25" width="56" height="30"/><text x="7" y="45" class="b" text-anchor="end">S′</text><circle cx="24" cy="40" r="8"/><text class="v" x="24" y="44">0</text></g><g class="sw" data-in="Rn" data-base="Rn" tabindex="0" role="switch" aria-checked="false" aria-label="Input Rn"><rect class="hit" x="-18" y="73" width="56" height="30"/><text x="7" y="93" class="b" text-anchor="end">R′</text><circle cx="24" cy="88" r="8"/><text class="v" x="24" y="92">0</text></g><g class="lamp" data-out="Q"><circle cx="280" cy="56" r="8"/><text class="v" x="280" y="60">0</text><text x="294" y="61" class="b" text-anchor="start">Q</text></g><g class="lamp" data-out="Qn"><circle cx="280" cy="152" r="8"/><text class="v" x="280" y="156">0</text><text x="294" y="157" class="b" text-anchor="start">Q′</text></g></svg></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>S′</th>
+<th>R′</th>
+<th>Q</th>
+<th>Q′</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1</td>
+<td>Q</td>
+<td>Q′</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>set</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>reset</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td><strong>not allowed</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Slide correction</p>
+<p>The flip-flop note (page 3) labels the NAND inputs S and R, and then calls <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>R</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S=1,R=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> “SET” although it gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mord tx">.</span></span></span></span> Those names are swapped. In a NAND latch a <strong>0 on the set input</strong> gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord tx">,</span></span></span></span> which is why the inputs should be called <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">S&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">R&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span> The truth table itself is right.</p>
+</div>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>NOR latch</th>
+<th>NAND latch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Works on</td>
+<td>1 (active-HIGH)</td>
+<td>0 (active-LOW)</td>
+</tr>
+<tr>
+<td>Resting inputs</td>
+<td>00</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Not allowed</td>
+<td>11, both outputs 0</td>
+<td>00, both outputs 1</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="gated" data-sec="Gated SR latch"><div class="sh"><h2>Gated SR latch</h2><span class="src long">SR flip-flop note · Flip-flops 4</span><button class="bm" data-bm="gated" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Add two AND gates in front. While the clock (or enable) is 0, both AND outputs are 0, so the latch holds. While it is 1, S and R pass through.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;S&quot;,&quot;CLK&quot;,&quot;R&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q&quot;,&quot;Qn&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;S&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;a&quot;]},{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;CLK&quot;,&quot;R&quot;],&quot;outs&quot;:[&quot;b&quot;]},{&quot;type&quot;:&quot;NOR&quot;,&quot;ins&quot;:[&quot;b&quot;,&quot;Qn&quot;],&quot;outs&quot;:[&quot;Q&quot;]},{&quot;type&quot;:&quot;NOR&quot;,&quot;ins&quot;:[&quot;Q&quot;,&quot;a&quot;],&quot;outs&quot;:[&quot;Qn&quot;]}],&quot;init&quot;:[1,0,0],&quot;seq&quot;:1,&quot;start&quot;:{&quot;Q&quot;:0,&quot;Qn&quot;:1},&quot;clk&quot;:null,&quot;say&quot;:[[&quot;CLK'&quot;,&quot;CLK = 0: closed. Q holds, whatever S and R do&quot;],[&quot;SR&quot;,&quot;Not allowed&quot;],[&quot;S&quot;,&quot;Open: set&quot;],[&quot;R&quot;,&quot;Open: reset&quot;],[&quot;1&quot;,&quot;Open, but S = R = 0: hold&quot;]]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 22 522 210" style="--w:522px" role="group" aria-label="Sequential circuit"><g class="w" data-n="S"><path d="M32 48H136"/></g><g class="w" data-n="R"><path d="M32 208H136"/></g><g class="w" data-n="CLK"><path d="M120 64H136M32 128H120M120 192H136M120 64V192"/><circle class="jt" cx="120" cy="128" r="3"/></g><g class="w" data-n="Q"><path d="M336 72H424M280 128H352M280 176H288M280 128V176M352 72V128"/><circle class="jt" cx="352" cy="72" r="3"/></g><g class="w" data-n="Qn"><path d="M272 80H288M272 144H352M336 184H424M272 80V144M352 144V184"/><circle class="jt" cx="352" cy="184" r="3"/></g><g class="w" data-n="a"><path d="M184 56H256M256 192H288M256 56V192"/></g><g class="w" data-n="b"><path d="M240 64H288M184 200H240M240 64V200"/></g><g class="gt" data-g="a"><path class="gb" d="M136 40H168A16 16 0 0 1 168 72H136Z"/></g><g class="gt" data-g="b"><path class="gb" d="M136 184H168A16 16 0 0 1 168 216H136Z"/></g><g class="gt" data-g="Q"><path class="gb" d="M286 56H303.2Q320 56 328 72Q320 88 303.2 88H286Q299.5 72 286 56Z"/><path class="ln" d="M288 64H291.1"/><path class="ln" d="M288 80H291.1"/><circle class="gb" cx="332" cy="72" r="4"/></g><g class="gt" data-g="Qn"><path class="gb" d="M286 168H303.2Q320 168 328 184Q320 200 303.2 200H286Q299.5 184 286 168Z"/><path class="ln" d="M288 176H291.1"/><path class="ln" d="M288 192H291.1"/><circle class="gb" cx="332" cy="184" r="4"/></g><g class="sw" data-in="S" data-base="S" tabindex="0" role="switch" aria-checked="false" aria-label="Input S"><rect class="hit" x="-18" y="33" width="56" height="30"/><text x="7" y="53" class="b" text-anchor="end">S</text><circle cx="24" cy="48" r="8"/><text class="v" x="24" y="52">0</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="113" width="56" height="30"/><text x="7" y="133" class="b" text-anchor="end">CLK</text><circle cx="24" cy="128" r="8"/><text class="v" x="24" y="132">0</text></g><g class="sw" data-in="R" data-base="R" tabindex="0" role="switch" aria-checked="false" aria-label="Input R"><rect class="hit" x="-18" y="193" width="56" height="30"/><text x="7" y="213" class="b" text-anchor="end">R</text><circle cx="24" cy="208" r="8"/><text class="v" x="24" y="212">0</text></g><g class="lamp" data-out="Q"><circle cx="432" cy="72" r="8"/><text class="v" x="432" y="76">0</text><text x="446" y="77" class="b" text-anchor="start">Q</text></g><g class="lamp" data-out="Qn"><circle cx="432" cy="184" r="8"/><text class="v" x="432" y="188">0</text><text x="446" y="189" class="b" text-anchor="start">Q′</text></g></svg></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>CLK</th>
+<th>S</th>
+<th>R</th>
+<th>Next Q</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>X</td>
+<td>X</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0 (reset)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1 (set)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>not allowed</td>
+</tr>
+</tbody></table></div>
+<p>This circuit is <strong>level triggered</strong>: it listens the whole time CLK is 1.</p>
+</section>
+<section class="sheet" id="d-latch" data-sec="D latch"><div class="sh"><h2>D latch</h2><span class="src">Lecture 22 · 23</span><button class="bm" data-bm="d-latch" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Drive R with the opposite of S. Now S = R = 1 can never happen, and there is only one data input, <strong>D</strong>.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;D&quot;,&quot;EN&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q&quot;,&quot;Qn&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;NOT&quot;,&quot;ins&quot;:[&quot;D&quot;],&quot;outs&quot;:[&quot;n&quot;]},{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;D&quot;,&quot;EN&quot;],&quot;outs&quot;:[&quot;a&quot;]},{&quot;type&quot;:&quot;AND&quot;,&quot;ins&quot;:[&quot;EN&quot;,&quot;n&quot;],&quot;outs&quot;:[&quot;b&quot;]},{&quot;type&quot;:&quot;NOR&quot;,&quot;ins&quot;:[&quot;b&quot;,&quot;Qn&quot;],&quot;outs&quot;:[&quot;Q&quot;]},{&quot;type&quot;:&quot;NOR&quot;,&quot;ins&quot;:[&quot;Q&quot;,&quot;a&quot;],&quot;outs&quot;:[&quot;Qn&quot;]}],&quot;init&quot;:[1,0],&quot;seq&quot;:1,&quot;start&quot;:{&quot;Q&quot;:0,&quot;Qn&quot;:1},&quot;clk&quot;:null,&quot;say&quot;:[[&quot;EN'&quot;,&quot;EN = 0: closed. Q holds&quot;],[&quot;1&quot;,&quot;EN = 1: open. Q follows D&quot;]]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 22 666 214" style="--w:666px" role="group" aria-label="Sequential circuit"><g class="w" data-n="n"><path d="M176 208H280"/></g><g class="w" data-n="Q"><path d="M480 72H568M424 128H496M424 176H432M424 128V176M496 72V128"/><circle class="jt" cx="496" cy="72" r="3"/></g><g class="w" data-n="Qn"><path d="M416 80H432M416 144H496M480 184H568M416 80V144M496 144V184"/><circle class="jt" cx="496" cy="184" r="3"/></g><g class="w" data-n="EN"><path d="M264 64H280M32 128H264M264 192H280M264 64V192"/><circle class="jt" cx="264" cy="128" r="3"/></g><g class="w" data-n="a"><path d="M328 56H400M400 192H432M400 56V192"/></g><g class="w" data-n="b"><path d="M384 64H432M328 200H384M384 64V200"/></g><g class="w" data-n="D"><path d="M32 48H280M120 208H136M120 48V208"/><circle class="jt" cx="120" cy="48" r="3"/></g><g class="gt" data-g="n"><path class="gb" d="M140 195L168 208L140 221Z"/><path class="ln" d="M136 208H140"/><circle class="gb" cx="172" cy="208" r="4"/></g><g class="gt" data-g="a"><path class="gb" d="M280 40H312A16 16 0 0 1 312 72H280Z"/></g><g class="gt" data-g="b"><path class="gb" d="M280 184H312A16 16 0 0 1 312 216H280Z"/></g><g class="gt" data-g="Q"><path class="gb" d="M430 56H447.2Q464 56 472 72Q464 88 447.2 88H430Q443.5 72 430 56Z"/><path class="ln" d="M432 64H435.1"/><path class="ln" d="M432 80H435.1"/><circle class="gb" cx="476" cy="72" r="4"/></g><g class="gt" data-g="Qn"><path class="gb" d="M430 168H447.2Q464 168 472 184Q464 200 447.2 200H430Q443.5 184 430 168Z"/><path class="ln" d="M432 176H435.1"/><path class="ln" d="M432 192H435.1"/><circle class="gb" cx="476" cy="184" r="4"/></g><g class="sw" data-in="D" data-base="D" tabindex="0" role="switch" aria-checked="false" aria-label="Input D"><rect class="hit" x="-18" y="33" width="56" height="30"/><text x="7" y="53" class="b" text-anchor="end">D</text><circle cx="24" cy="48" r="8"/><text class="v" x="24" y="52">0</text></g><g class="sw" data-in="EN" data-base="EN" tabindex="0" role="switch" aria-checked="false" aria-label="Input EN"><rect class="hit" x="-18" y="113" width="56" height="30"/><text x="7" y="133" class="b" text-anchor="end">EN</text><circle cx="24" cy="128" r="8"/><text class="v" x="24" y="132">0</text></g><g class="lamp" data-out="Q"><circle cx="576" cy="72" r="8"/><text class="v" x="576" y="76">0</text><text x="590" y="77" class="b" text-anchor="start">Q</text></g><g class="lamp" data-out="Qn"><circle cx="576" cy="184" r="8"/><text class="v" x="576" y="188">0</text><text x="590" y="189" class="b" text-anchor="start">Q′</text></g><text class="nl" text-anchor="start" x="187" y="202">D′</text></svg></div></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>EN</th>
+<th>D</th>
+<th>Q</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>X</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>Because Q follows D while EN = 1, the D latch is called <strong>transparent</strong>.</p>
+</section>
+<section class="sheet" id="waveform" data-sec="Reading a latch waveform"><div class="sh"><h2>Reading a latch waveform</h2><span class="src">Practice</span><button class="bm" data-bm="waveform" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Rule for a level-triggered latch: <strong>look at the inputs the whole time EN is 1.</strong> While EN is 0, draw a flat line.</p>
+<figure class="fig " data-clk="{&quot;x&quot;:[97,129.2,166,207.4,281,317.8,354.6,391.4],&quot;W&quot;:475,&quot;n&quot;:[&quot;1: D = 1 → Q copies D → Q = &lt;b&gt;1&lt;/b&gt;&quot;,&quot;2: D = 0 → Q copies D → Q = &lt;b&gt;0&lt;/b&gt;&quot;,&quot;3: D = 1 → Q copies D → Q = &lt;b&gt;1&lt;/b&gt;&quot;,&quot;4: EN falls to 0. The latch closes and keeps Q = &lt;b&gt;1&lt;/b&gt;&quot;,&quot;5: D = 0 → Q copies D → Q = &lt;b&gt;0&lt;/b&gt;&quot;,&quot;6: D = 1 → Q copies D → Q = &lt;b&gt;1&lt;/b&gt;&quot;,&quot;7: D = 0 → Q copies D → Q = &lt;b&gt;0&lt;/b&gt;&quot;,&quot;8: EN falls to 0. The latch closes and keeps Q = &lt;b&gt;0&lt;/b&gt;&quot;]}"><div class="scroll"><svg text-anchor="middle" class="d clk" viewBox="0 0 475 168" style="--w:475px" role="img" aria-label="Timing diagram of EN, D, Q. 1: D = 1 → Q copies D → Q = 1. 2: D = 0 → Q copies D → Q = 0. 3: D = 1 → Q copies D → Q = 1. 4: EN falls to 0. The latch closes and keeps Q = 1. 5: D = 0 → Q copies D → Q = 0. 6: D = 1 → Q copies D → Q = 1. 7: D = 0 → Q copies D → Q = 0. 8: EN falls to 0. The latch closes and keeps Q = 0"><defs><clipPath id="sq1"><rect x="0" y="0" width="475" height="168"/></clipPath></defs><rect class="cb" x="0" y="20" width="0" height="142"/><path class="gr" d="M97 20V162"/><text class="sm" x="97" y="15">1</text><path class="gr" d="M129.2 20V162"/><text class="sm" x="129.2" y="15">2</text><path class="gr" d="M166 20V162"/><text class="sm" x="166" y="15">3</text><path class="gr" d="M207.4 20V162"/><text class="sm" x="207.4" y="15">4</text><path class="gr" d="M281 20V162"/><text class="sm" x="281" y="15">5</text><path class="gr" d="M317.8 20V162"/><text class="sm" x="317.8" y="15">6</text><path class="gr" d="M354.6 20V162"/><text class="sm" x="354.6" y="15">7</text><path class="gr" d="M391.4 20V162"/><text class="sm" x="391.4" y="15">8</text><text class="b" text-anchor="end" x="39" y="55">EN</text><text class="b" text-anchor="end" x="39" y="99">D</text><text class="b" text-anchor="end" x="39" y="143">Q</text><g><path class="si" d="M51 62H97V38H207.4V62H281V38H391.4V62H465"/><path class="si" d="M51 106H74V82H129.2V106H166V82H239.6V106H317.8V82H354.6V106H414.4V82H446.6V106H465"/></g><g class="ans" clip-path="url(#sq1)"><path class="sg" d="M51 150H97V126H129.2V150H166V126H281V150H317.8V126H354.6V150H465"/></g></svg></div><figcaption>D latch. Q copies every change of D while EN = 1, and ignores D while EN = 0.</figcaption></figure>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Latch-এর আসল কথা হলো <strong>feedback</strong>। দুইটা gate একে অন্যের output ধরে রাখে, তাই input সরিয়ে নিলেও Q আগের মানেই থাকে। এটাকেই memory বলে।</p>
+<p>NOR latch-এ <strong>1</strong> দিলে কাজ হয়, NAND latch-এ <strong>0</strong> দিলে কাজ হয়। এই একটা কথা মনে রাখলে দুই table-ই নিজে লিখতে পারবে।</p>
+<p>S = R = 1 (NOR) দিলে Q আর Q′ দুটোই 0 হয়ে যায়, কিন্তু এরা সবসময় উল্টো থাকার কথা। তাই এই অবস্থা <strong>invalid</strong>।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/logic.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/seq.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+</body></html>

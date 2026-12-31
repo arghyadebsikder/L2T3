@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shift registers · CSE223 · L2T3</title>
+<meta name="description" content="SISO, SIPO, PISO and PIPO registers with their tables, bidirectional and universal registers, ring and Johnson counters">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/digital-logic-design-cse223/final/shift-registers/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/digital-logic-design-cse223/final/shift-registers/"><meta property="og:title" content="Shift registers · CSE223 · L2T3"><meta property="og:description" content="SISO, SIPO, PISO and PIPO registers with their tables, bidirectional and universal registers, ring and Johnson counters"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse223" data-p="final" data-s="shift-registers">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#what">What a shift register is</a><a href="#siso">SISO: serial in, serial out</a><a href="#sipo">SIPO: serial in, parallel out</a><a href="#piso">PISO: parallel in, serial out</a><a href="#pipo">PIPO: parallel in, parallel out</a><a href="#uses">Applications</a><a href="#bidirectional">Bidirectional: left and right</a><a href="#universal">Universal shift register</a><a href="#ring">Ring counter</a><a href="#johnson">Johnson counter</a><a href="#practice">Fill in the table yourself</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE223 · Lesson 7</p><h1>Shift registers</h1><p class="lead">One flip-flop stores one bit. Put four in a row, output to input, and the bits walk one step along the row at every clock pulse.</p><div class="acts"><button class="chip" data-pin="cse223/final/shift-registers" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#what">What a shift register is</a></li><li><a href="#siso">SISO: serial in, serial out</a></li><li><a href="#sipo">SIPO: serial in, parallel out</a></li><li><a href="#piso">PISO: parallel in, serial out</a></li><li><a href="#pipo">PIPO: parallel in, parallel out</a></li><li><a href="#uses">Applications</a></li><li><a href="#bidirectional">Bidirectional: left and right</a></li><li><a href="#universal">Universal shift register</a></li><li><a href="#ring">Ring counter</a></li><li><a href="#johnson">Johnson counter</a></li><li><a href="#practice">Fill in the table yourself</a></li></ul></details></div><section class="sheet" id="what" data-sec="What a shift register is"><div class="sh"><h2>What a shift register is</h2><span class="src">Slides 2–4</span><button class="bm" data-bm="what" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>A <strong>register</strong> is a group of flip-flops that stores a binary word, one bit in each. In a <strong>shift register</strong> the output of each D flip-flop feeds the next one and all share one clock, so every pulse moves the data by one place.</p>
+<p>Data can go in and come out <strong>serially</strong> (one bit per pulse) or in <strong>parallel</strong> (all bits at once). That gives four types.</p>
+<figure class="fig "><div class="scroll"><svg text-anchor="middle" class="d " viewBox="0 0 546 302" style="--w:546px" role="img" aria-label="The four register types: SISO, SIPO, PISO and PIPO, with arrows for serial and parallel data"><text x="120" y="14" class="b">SISO</text><rect x="44" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="63" y="80" class="sm">Q₃</text><rect x="82" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="101" y="80" class="sm">Q₂</text><rect x="120" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="139" y="80" class="sm">Q₁</text><rect x="158" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="177" y="80" class="sm">Q₀</text><path class="ln" d="M6 75L42 75"/><path class="ah" d="M42 75L33 79L33 71Z"/><path class="ln" d="M196 75L232 75"/><path class="ah" d="M232 75L223 79L223 71Z"/><text x="120" y="112" class="sm">one wire in, one wire out</text><text x="420" y="14" class="b">SIPO</text><rect x="344" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="363" y="80" class="sm">Q₃</text><path class="ln" d="M363 92L363 116"/><path class="ah" d="M363 116L359 107L367 107Z"/><rect x="382" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="401" y="80" class="sm">Q₂</text><path class="ln" d="M401 92L401 116"/><path class="ah" d="M401 116L397 107L405 107Z"/><rect x="420" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="439" y="80" class="sm">Q₁</text><path class="ln" d="M439 92L439 116"/><path class="ah" d="M439 116L435 107L443 107Z"/><rect x="458" y="58" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="477" y="80" class="sm">Q₀</text><path class="ln" d="M477 92L477 116"/><path class="ah" d="M477 116L473 107L481 107Z"/><path class="ln" d="M306 75L342 75"/><path class="ah" d="M342 75L333 79L333 71Z"/><text x="420" y="134" class="sm">one wire in, four wires out</text><text x="120" y="172" class="b">PISO</text><rect x="44" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="63" y="238" class="sm">Q₃</text><path class="ln" d="M63 190L63 214"/><path class="ah" d="M63 214L59 205L67 205Z"/><rect x="82" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="101" y="238" class="sm">Q₂</text><path class="ln" d="M101 190L101 214"/><path class="ah" d="M101 214L97 205L105 205Z"/><rect x="120" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="139" y="238" class="sm">Q₁</text><path class="ln" d="M139 190L139 214"/><path class="ah" d="M139 214L135 205L143 205Z"/><rect x="158" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="177" y="238" class="sm">Q₀</text><path class="ln" d="M177 190L177 214"/><path class="ah" d="M177 214L173 205L181 205Z"/><path class="ln" d="M196 233L232 233"/><path class="ah" d="M232 233L223 237L223 229Z"/><text x="120" y="270" class="sm">four wires in, one wire out</text><text x="420" y="172" class="b">PIPO</text><rect x="344" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="363" y="238" class="sm">Q₃</text><path class="ln" d="M363 190L363 214"/><path class="ah" d="M363 214L359 205L367 205Z"/><path class="ln" d="M363 250L363 274"/><path class="ah" d="M363 274L359 265L367 265Z"/><rect x="382" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="401" y="238" class="sm">Q₂</text><path class="ln" d="M401 190L401 214"/><path class="ah" d="M401 214L397 205L405 205Z"/><path class="ln" d="M401 250L401 274"/><path class="ah" d="M401 274L397 265L405 265Z"/><rect x="420" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="439" y="238" class="sm">Q₁</text><path class="ln" d="M439 190L439 214"/><path class="ah" d="M439 214L435 205L443 205Z"/><path class="ln" d="M439 250L439 274"/><path class="ah" d="M439 274L435 265L443 265Z"/><rect x="458" y="216" width="38" height="34" rx="0" style="fill:var(--soft);stroke:var(--fg);stroke-width:1.5"/><text x="477" y="238" class="sm">Q₀</text><path class="ln" d="M477 190L477 214"/><path class="ah" d="M477 214L473 205L481 205Z"/><path class="ln" d="M477 250L477 274"/><path class="ah" d="M477 274L473 265L481 265Z"/><text x="420" y="292" class="sm">four wires in, four wires out</text></svg></div></figure>
+<table class="stk">
+<thead>
+<tr>
+<th>Type</th>
+<th>In</th>
+<th>Out</th>
+<th>Pulses for 4 bits</th>
+<th>Main use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Type">SISO</td>
+<td data-l="In">serial</td>
+<td data-l="Out">serial</td>
+<td data-l="Pulses for 4 bits">4 to fill, 3 more to read</td>
+<td data-l="Main use">time delay</td>
+</tr>
+<tr>
+<td data-l="Type">SIPO</td>
+<td data-l="In">serial</td>
+<td data-l="Out">parallel</td>
+<td data-l="Pulses for 4 bits">4</td>
+<td data-l="Main use">serial to parallel converter (receiver)</td>
+</tr>
+<tr>
+<td data-l="Type">PISO</td>
+<td data-l="In">parallel</td>
+<td data-l="Out">serial</td>
+<td data-l="Pulses for 4 bits">1 to load, 3 more to read</td>
+<td data-l="Main use">parallel to serial converter (sender)</td>
+</tr>
+<tr>
+<td data-l="Type">PIPO</td>
+<td data-l="In">parallel</td>
+<td data-l="Out">parallel</td>
+<td data-l="Pulses for 4 bits">1</td>
+<td data-l="Main use">temporary storage</td>
+</tr>
+</tbody></table>
+</section>
+<section class="sheet" id="siso" data-sec="SISO: serial in, serial out"><div class="sh"><h2>SISO: serial in, serial out</h2><span class="src">Slides 5–9, 14</span><button class="bm" data-bm="siso" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Data enters at the left <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">D_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord tx">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">)</span></span></span></span> and moves right. The serial output is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Q_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span></p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;D&quot;,&quot;CLK&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;D&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q3&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;Q3&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q2&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;Q2&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q1&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;Q1&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q0&quot;]}],&quot;init&quot;:[1,0],&quot;seq&quot;:1,&quot;start&quot;:{},&quot;clk&quot;:&quot;CLK&quot;,&quot;read&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;names&quot;:{&quot;D&quot;:&quot;In&quot;,&quot;Q0&quot;:&quot;Q₀ out&quot;}}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 -12 720 236" style="--w:720px" role="group" aria-label="Sequential circuit"><g class="w" data-n="Q0"><path d="M576 96H616"/></g><g class="w" data-n="D"><path d="M32 96H88"/></g><g class="w" data-n="Q3"><path d="M168 96H224M192 32V96"/><circle class="jt" cx="192" cy="96" r="3"/></g><g class="w" data-n="Q2"><path d="M304 96H360M328 32V96"/><circle class="jt" cx="328" cy="96" r="3"/></g><g class="w" data-n="Q1"><path d="M440 96H496M464 32V96"/><circle class="jt" cx="464" cy="96" r="3"/></g><g class="w" data-n="CLK"><path d="M72 144H88M200 144H224M320 144H360M472 144H496M72 176H472M32 200H72M72 144V200M200 144V176M320 144V176M472 144V176"/><circle class="jt" cx="72" cy="176" r="3"/><circle class="jt" cx="200" cy="176" r="3"/><circle class="jt" cx="320" cy="176" r="3"/></g><g class="blk" data-g="Q3"><rect class="gb" x="88" y="80" width="80" height="80" rx="4"/><text class="b" x="128" y="125">FF3</text><text class="pn" text-anchor="start" x="93" y="100">D</text><path class="ln" d="M88 138L98 144L88 150"/><circle class="gb" cx="84" cy="144" r="4"/><text class="pn" text-anchor="end" x="163" y="100">Q</text><text class="pn" text-anchor="end" x="163" y="148">Q′</text></g><g class="blk" data-g="Q2"><rect class="gb" x="224" y="80" width="80" height="80" rx="4"/><text class="b" x="264" y="125">FF2</text><text class="pn" text-anchor="start" x="229" y="100">D</text><path class="ln" d="M224 138L234 144L224 150"/><circle class="gb" cx="220" cy="144" r="4"/><text class="pn" text-anchor="end" x="299" y="100">Q</text><text class="pn" text-anchor="end" x="299" y="148">Q′</text></g><g class="blk" data-g="Q1"><rect class="gb" x="360" y="80" width="80" height="80" rx="4"/><text class="b" x="400" y="125">FF1</text><text class="pn" text-anchor="start" x="365" y="100">D</text><path class="ln" d="M360 138L370 144L360 150"/><circle class="gb" cx="356" cy="144" r="4"/><text class="pn" text-anchor="end" x="435" y="100">Q</text><text class="pn" text-anchor="end" x="435" y="148">Q′</text></g><g class="blk" data-g="Q0"><rect class="gb" x="496" y="80" width="80" height="80" rx="4"/><text class="b" x="536" y="125">FF0</text><text class="pn" text-anchor="start" x="501" y="100">D</text><path class="ln" d="M496 138L506 144L496 150"/><circle class="gb" cx="492" cy="144" r="4"/><text class="pn" text-anchor="end" x="571" y="100">Q</text><text class="pn" text-anchor="end" x="571" y="148">Q′</text></g><g class="sw" data-in="D" data-base="D" tabindex="0" role="switch" aria-checked="false" aria-label="Input D"><rect class="hit" x="-18" y="81" width="56" height="30"/><text x="7" y="101" class="b" text-anchor="end">In</text><circle cx="24" cy="96" r="8"/><text class="v" x="24" y="100">0</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="185" width="56" height="30"/><text x="7" y="205" class="b" text-anchor="end">CLK</text><circle cx="24" cy="200" r="8"/><text class="v" x="24" y="204">0</text></g><g class="lamp" data-out="Q3"><circle cx="192" cy="24" r="8"/><text class="v" x="192" y="28">0</text><text x="192" y="11" class="b" text-anchor="middle">Q₃</text></g><g class="lamp" data-out="Q2"><circle cx="328" cy="24" r="8"/><text class="v" x="328" y="28">0</text><text x="328" y="11" class="b" text-anchor="middle">Q₂</text></g><g class="lamp" data-out="Q1"><circle cx="464" cy="24" r="8"/><text class="v" x="464" y="28">0</text><text x="464" y="11" class="b" text-anchor="middle">Q₁</text></g><g class="lamp" data-out="Q0"><circle cx="624" cy="96" r="8"/><text class="v" x="624" y="100">0</text><text x="638" y="101" class="b" text-anchor="start">Q₀ out</text></g></svg></div><figcaption>Set In, then give a clock pulse. Try the word 1101 with its last bit first: 1, 0, 1, 1.</figcaption></figure>
+<p><strong>Storing 1101, LSB first</strong> (the slide’s example). The bits go in as 1, 0, 1, 1.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Pulse</th>
+<th>In</th>
+<th>Q₃</th>
+<th>Q₂</th>
+<th>Q₁</th>
+<th>Q₀</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>cleared</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>1101 is stored</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>reading out</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>last bit is out</td>
+</tr>
+</tbody></table></div>
+<p>Follow the bold 1: it moves one column to the right at every pulse. For <strong>1111</strong> the four rows are 1000, 1100, 1110, 1111.</p>
+<figure class="fig " data-clk="{&quot;x&quot;:[152.5,244.5,336.5,428.5,520.5,612.5,704.5],&quot;W&quot;:760.5,&quot;n&quot;:[&quot;1: Q₃Q₂Q₁Q₀ = &lt;b&gt;1000&lt;/b&gt;&quot;,&quot;2: Q₃Q₂Q₁Q₀ = &lt;b&gt;0100&lt;/b&gt;&quot;,&quot;3: Q₃Q₂Q₁Q₀ = &lt;b&gt;1010&lt;/b&gt;&quot;,&quot;4: Q₃Q₂Q₁Q₀ = &lt;b&gt;1101&lt;/b&gt;&quot;,&quot;5: Q₃Q₂Q₁Q₀ = &lt;b&gt;0110&lt;/b&gt;&quot;,&quot;6: Q₃Q₂Q₁Q₀ = &lt;b&gt;0011&lt;/b&gt;&quot;,&quot;7: Q₃Q₂Q₁Q₀ = &lt;b&gt;0001&lt;/b&gt;&quot;]}"><div class="scroll"><svg text-anchor="middle" class="d clk" viewBox="0 0 760.5 300" style="--w:761px" role="img" aria-label="Timing diagram of CLK, In, Q3, Q2, Q1, Q0. 1: Q₃Q₂Q₁Q₀ = 1000. 2: Q₃Q₂Q₁Q₀ = 0100. 3: Q₃Q₂Q₁Q₀ = 1010. 4: Q₃Q₂Q₁Q₀ = 1101. 5: Q₃Q₂Q₁Q₀ = 0110. 6: Q₃Q₂Q₁Q₀ = 0011. 7: Q₃Q₂Q₁Q₀ = 0001"><defs><clipPath id="sq1"><rect x="0" y="0" width="760.5" height="300"/></clipPath></defs><rect class="cb" x="0" y="20" width="0" height="274"/><path class="gr" d="M152.5 20V294"/><text class="sm" x="152.5" y="15">1</text><path class="gr" d="M244.5 20V294"/><text class="sm" x="244.5" y="15">2</text><path class="gr" d="M336.5 20V294"/><text class="sm" x="336.5" y="15">3</text><path class="gr" d="M428.5 20V294"/><text class="sm" x="428.5" y="15">4</text><path class="gr" d="M520.5 20V294"/><text class="sm" x="520.5" y="15">5</text><path class="gr" d="M612.5 20V294"/><text class="sm" x="612.5" y="15">6</text><path class="gr" d="M704.5 20V294"/><text class="sm" x="704.5" y="15">7</text><text class="b" text-anchor="end" x="48.5" y="55">CLK</text><text class="b" text-anchor="end" x="48.5" y="99">In</text><text class="b" text-anchor="end" x="48.5" y="143">Q₃</text><text class="b" text-anchor="end" x="48.5" y="187">Q₂</text><text class="b" text-anchor="end" x="48.5" y="231">Q₁</text><text class="b" text-anchor="end" x="48.5" y="275">Q₀</text><g><path class="si" d="M60.5 62H106.5V38H152.5V62H198.5V38H244.5V62H290.5V38H336.5V62H382.5V38H428.5V62H474.5V38H520.5V62H566.5V38H612.5V62H658.5V38H704.5V62H750.5"/><path class="ah" d="M152.5 55l-4.5 -9h9z"/><path class="ah" d="M244.5 55l-4.5 -9h9z"/><path class="ah" d="M336.5 55l-4.5 -9h9z"/><path class="ah" d="M428.5 55l-4.5 -9h9z"/><path class="ah" d="M520.5 55l-4.5 -9h9z"/><path class="ah" d="M612.5 55l-4.5 -9h9z"/><path class="ah" d="M704.5 55l-4.5 -9h9z"/><path class="si" d="M60.5 82H170.9V106H262.9V82H446.9V106H750.5"/></g><g class="ans" clip-path="url(#sq1)"><path class="sg" d="M60.5 150H152.5V126H244.5V150H336.5V126H520.5V150H750.5"/><path class="sg" d="M60.5 194H244.5V170H336.5V194H428.5V170H612.5V194H750.5"/><path class="sg" d="M60.5 238H336.5V214H428.5V238H520.5V214H704.5V238H750.5"/><path class="sg" d="M60.5 282H428.5V258H520.5V282H612.5V258H750.5"/></g></svg></div><figcaption>Each output is the same picture as the one above it, one clock later. That is why a SISO register makes a <strong>time delay</strong> of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> clock periods.</figcaption></figure>
+</section>
+<section class="sheet" id="sipo" data-sec="SIPO: serial in, parallel out"><div class="sh"><h2>SIPO: serial in, parallel out</h2><span class="src">Slides 17–19</span><button class="bm" data-bm="sipo" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The same row of flip-flops, but now all four outputs are used. Wait <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> pulses, then read the whole word at once.</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Pulse</th>
+<th>In</th>
+<th>Q₃</th>
+<th>Q₂</th>
+<th>Q₁</th>
+<th>Q₀</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td><strong>0</strong></td>
+<td><strong>1</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Read the question’s direction</p>
+<p>Some questions let the data enter at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Q_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and move toward <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Q_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span> Then the first bit sent ends up in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Q_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span> <a href="../../../digital-logic-design-cse223/final/solved-fall-26/#2c">Fall 26 Q2(c)</a> is like that. The method is the same: shift every column by one place, then write the new bit in the empty place.</p>
+</div>
+</section>
+<section class="sheet" id="piso" data-sec="PISO: parallel in, serial out"><div class="sh"><h2>PISO: parallel in, serial out</h2><span class="src">Slides 20–22</span><button class="bm" data-bm="piso" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Now each flip-flop needs a choice: take the <strong>neighbour’s bit</strong> (shift) or the <strong>parallel bit</strong> (load). A 2 × 1 MUX in front of each D input makes the choice. On the slide the MUX is drawn as two AND gates and an OR gate.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;SL&quot;,&quot;D3&quot;,&quot;D2&quot;,&quot;D1&quot;,&quot;D0&quot;,&quot;CLK&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;MUX1&quot;,&quot;ins&quot;:[&quot;D3&quot;,&quot;0&quot;,&quot;SL&quot;],&quot;outs&quot;:[&quot;m3&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;m3&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q3&quot;]},{&quot;type&quot;:&quot;MUX1&quot;,&quot;ins&quot;:[&quot;#D2&quot;,&quot;Q3&quot;,&quot;#SL&quot;],&quot;outs&quot;:[&quot;m2&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;m2&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q2&quot;]},{&quot;type&quot;:&quot;MUX1&quot;,&quot;ins&quot;:[&quot;#D1&quot;,&quot;Q2&quot;,&quot;#SL&quot;],&quot;outs&quot;:[&quot;m1&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;m1&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q1&quot;]},{&quot;type&quot;:&quot;MUX1&quot;,&quot;ins&quot;:[&quot;#D0&quot;,&quot;Q1&quot;,&quot;#SL&quot;],&quot;outs&quot;:[&quot;m0&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;m0&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q0&quot;]}],&quot;init&quot;:[0,1,1,0,1,0],&quot;seq&quot;:1,&quot;start&quot;:{},&quot;clk&quot;:&quot;CLK&quot;,&quot;say&quot;:[[&quot;SL&quot;,&quot;Shift mode: the word moves right, Q₀ is the serial output&quot;],[&quot;1&quot;,&quot;Load mode: the next pulse copies D₃D₂D₁D₀&quot;]],&quot;read&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;names&quot;:{&quot;SL&quot;:&quot;S/L′&quot;}}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-33 -12 1143 356" style="--w:1143px" role="group" aria-label="Sequential circuit"><g class="w" data-n="m3"><path d="M168 112H216"/></g><g class="w" data-n="m2"><path d="M432 112H480"/></g><g class="w" data-n="m1"><path d="M696 112H744"/></g><g class="w" data-n="m0"><path d="M960 112H1008"/></g><g class="w" data-n="D3"><path d="M40 96H80M32 128H40M40 96V128"/></g><g class="w" data-n="Q3"><path d="M328 40H448M296 112H320M320 128H344M328 176H448M320 112V128M328 32V40M328 128V176M448 40V176"/><circle class="jt" cx="328" cy="128" r="3"/></g><g class="w" data-n="Q2"><path d="M592 40H712M560 112H584M584 128H608M592 176H712M584 112V128M592 32V40M592 128V176M712 40V176"/><circle class="jt" cx="592" cy="128" r="3"/></g><g class="w" data-n="Q1"><path d="M856 40H976M824 112H848M848 128H872M856 176H976M848 112V128M856 32V40M856 128V176M976 40V176"/><circle class="jt" cx="856" cy="128" r="3"/></g><g class="w" data-n="Q0"><path d="M1088 112H1096M1096 32V112"/></g><g class="w" data-n="SL"><path d="M72 64H184M32 72H72M128 160H184M72 64V72M128 144V160M184 64V160"/></g><g class="w" data-n="CLK"><path d="M200 160H216M464 160H480M728 160H744M992 160H1008M200 192H992M32 320H200M200 160V320M464 160V192M728 160V192M992 160V192"/><circle class="jt" cx="200" cy="192" r="3"/><circle class="jt" cx="464" cy="192" r="3"/><circle class="jt" cx="728" cy="192" r="3"/></g><g class="w st"><path d="M68 128H80"/><text class="b" text-anchor="end" x="64" y="133">0</text></g><g class="w st" data-n="D2"><path d="M332 96H344"/><text class="nlb" text-anchor="end" x="328" y="101">D₂</text></g><g class="w st" data-n="SL"><path d="M392 144V156"/><text class="nlb" text-anchor="middle" x="392" y="170">S/L′</text></g><g class="w st" data-n="D1"><path d="M596 96H608"/><text class="nlb" text-anchor="end" x="592" y="101">D₁</text></g><g class="w st" data-n="SL"><path d="M656 144V156"/><text class="nlb" text-anchor="middle" x="656" y="170">S/L′</text></g><g class="w st" data-n="D0"><path d="M860 96H872"/><text class="nlb" text-anchor="end" x="856" y="101">D₀</text></g><g class="w st" data-n="SL"><path d="M920 144V156"/><text class="nlb" text-anchor="middle" x="920" y="170">S/L′</text></g><g class="blk" data-g="m3"><rect class="gb" x="80" y="80" width="88" height="64" rx="4"/><text class="b" x="124" y="112">MUX</text><text class="pn" text-anchor="start" x="85" y="100">I₀</text><text class="pn" text-anchor="start" x="85" y="132">I₁</text><text class="pn" text-anchor="end" x="163" y="116">Y</text><text class="pn" x="128" y="139">S</text></g><g class="blk" data-g="Q3"><rect class="gb" x="216" y="96" width="80" height="80" rx="4"/><text class="b" x="256" y="141">FF3</text><text class="pn" text-anchor="start" x="221" y="116">D</text><path class="ln" d="M216 154L226 160L216 166"/><circle class="gb" cx="212" cy="160" r="4"/><text class="pn" text-anchor="end" x="291" y="116">Q</text><text class="pn" text-anchor="end" x="291" y="164">Q′</text></g><g class="blk" data-g="m2"><rect class="gb" x="344" y="80" width="88" height="64" rx="4"/><text class="b" x="388" y="112">MUX</text><text class="pn" text-anchor="start" x="349" y="100">I₀</text><text class="pn" text-anchor="start" x="349" y="132">I₁</text><text class="pn" text-anchor="end" x="427" y="116">Y</text><text class="pn" x="392" y="139">S</text></g><g class="blk" data-g="Q2"><rect class="gb" x="480" y="96" width="80" height="80" rx="4"/><text class="b" x="520" y="141">FF2</text><text class="pn" text-anchor="start" x="485" y="116">D</text><path class="ln" d="M480 154L490 160L480 166"/><circle class="gb" cx="476" cy="160" r="4"/><text class="pn" text-anchor="end" x="555" y="116">Q</text><text class="pn" text-anchor="end" x="555" y="164">Q′</text></g><g class="blk" data-g="m1"><rect class="gb" x="608" y="80" width="88" height="64" rx="4"/><text class="b" x="652" y="112">MUX</text><text class="pn" text-anchor="start" x="613" y="100">I₀</text><text class="pn" text-anchor="start" x="613" y="132">I₁</text><text class="pn" text-anchor="end" x="691" y="116">Y</text><text class="pn" x="656" y="139">S</text></g><g class="blk" data-g="Q1"><rect class="gb" x="744" y="96" width="80" height="80" rx="4"/><text class="b" x="784" y="141">FF1</text><text class="pn" text-anchor="start" x="749" y="116">D</text><path class="ln" d="M744 154L754 160L744 166"/><circle class="gb" cx="740" cy="160" r="4"/><text class="pn" text-anchor="end" x="819" y="116">Q</text><text class="pn" text-anchor="end" x="819" y="164">Q′</text></g><g class="blk" data-g="m0"><rect class="gb" x="872" y="80" width="88" height="64" rx="4"/><text class="b" x="916" y="112">MUX</text><text class="pn" text-anchor="start" x="877" y="100">I₀</text><text class="pn" text-anchor="start" x="877" y="132">I₁</text><text class="pn" text-anchor="end" x="955" y="116">Y</text><text class="pn" x="920" y="139">S</text></g><g class="blk" data-g="Q0"><rect class="gb" x="1008" y="96" width="80" height="80" rx="4"/><text class="b" x="1048" y="141">FF0</text><text class="pn" text-anchor="start" x="1013" y="116">D</text><path class="ln" d="M1008 154L1018 160L1008 166"/><circle class="gb" cx="1004" cy="160" r="4"/><text class="pn" text-anchor="end" x="1083" y="116">Q</text><text class="pn" text-anchor="end" x="1083" y="164">Q′</text></g><g class="sw" data-in="SL" data-base="SL" tabindex="0" role="switch" aria-checked="false" aria-label="Input SL"><rect class="hit" x="-18" y="57" width="56" height="30"/><text x="7" y="77" class="b" text-anchor="end">S/L′</text><circle cx="24" cy="72" r="8"/><text class="v" x="24" y="76">0</text></g><g class="sw" data-in="D3" data-base="D3" tabindex="0" role="switch" aria-checked="false" aria-label="Input D3"><rect class="hit" x="-18" y="113" width="56" height="30"/><text x="7" y="133" class="b" text-anchor="end">D₃</text><circle cx="24" cy="128" r="8"/><text class="v" x="24" y="132">0</text></g><g class="sw" data-in="D2" data-base="D2" tabindex="0" role="switch" aria-checked="false" aria-label="Input D2"><rect class="hit" x="-18" y="153" width="56" height="30"/><text x="7" y="173" class="b" text-anchor="end">D₂</text><circle cx="24" cy="168" r="8"/><text class="v" x="24" y="172">0</text></g><g class="sw" data-in="D1" data-base="D1" tabindex="0" role="switch" aria-checked="false" aria-label="Input D1"><rect class="hit" x="-18" y="193" width="56" height="30"/><text x="7" y="213" class="b" text-anchor="end">D₁</text><circle cx="24" cy="208" r="8"/><text class="v" x="24" y="212">0</text></g><g class="sw" data-in="D0" data-base="D0" tabindex="0" role="switch" aria-checked="false" aria-label="Input D0"><rect class="hit" x="-18" y="233" width="56" height="30"/><text x="7" y="253" class="b" text-anchor="end">D₀</text><circle cx="24" cy="248" r="8"/><text class="v" x="24" y="252">0</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="305" width="56" height="30"/><text x="7" y="325" class="b" text-anchor="end">CLK</text><circle cx="24" cy="320" r="8"/><text class="v" x="24" y="324">0</text></g><g class="lamp" data-out="Q3"><circle cx="328" cy="24" r="8"/><text class="v" x="328" y="28">0</text><text x="328" y="11" class="b" text-anchor="middle">Q₃</text></g><g class="lamp" data-out="Q2"><circle cx="592" cy="24" r="8"/><text class="v" x="592" y="28">0</text><text x="592" y="11" class="b" text-anchor="middle">Q₂</text></g><g class="lamp" data-out="Q1"><circle cx="856" cy="24" r="8"/><text class="v" x="856" y="28">0</text><text x="856" y="11" class="b" text-anchor="middle">Q₁</text></g><g class="lamp" data-out="Q0"><circle cx="1096" cy="24" r="8"/><text class="v" x="1096" y="28">0</text><text x="1096" y="11" class="b" text-anchor="middle">Q₀</text></g></svg></div><figcaption>First pulse with S/L′ = 0 loads 1101. Then set S/L′ = 1 and pulse again: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Q_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> sends 1, 0, 1, 1.</figcaption></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Pulse</th>
+<th>Mode</th>
+<th>Q₃</th>
+<th>Q₂</th>
+<th>Q₁</th>
+<th>Q₀</th>
+<th>Serial out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>load</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>shift</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>shift</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>shift</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Slide correction</p>
+<p>Slide 20 says the Shift/Load line is 0 in <strong>both</strong> modes. The name is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>h</mi><mi>i</mi><mi>f</mi><mi>t</mi><mi mathvariant="normal">/</mi><mover accent="true"><mrow><mi>L</mi><mi>o</mi><mi>a</mi><mi>d</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">Shift/\overline{Load}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1444em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">hi</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">t</span><span class="mord">/</span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="mord mathnormal">o</span><span class="mord mathnormal">a</span><span class="mord mathnormal">d</span></span></span><span style="top:-3.8144em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mord tx">:</span></span></span></span> <strong>0 loads and 1 shifts</strong>. In shift mode the line must be 1, so that AND gates 1, 3 and 5 open and gates 2, 4 and 6 close.</p>
+</div>
+<p>Papers sometimes define the control the other way. In <a href="../../../digital-logic-design-cse223/final/solved-spring-26/#3a">Spring 26 Q3(a)</a>, S = 1 loads and S = 0 shifts. Another PISO question is <a href="../../../digital-logic-design-cse223/final/solved-fall-25/#3a">Fall 25 Q3(a)</a>.</p>
+</section>
+<section class="sheet" id="pipo" data-sec="PIPO: parallel in, parallel out"><div class="sh"><h2>PIPO: parallel in, parallel out</h2><span class="src">Slides 23–25</span><button class="bm" data-bm="pipo" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>No connection between the flip-flops at all. One clock edge copies all four inputs.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;D3&quot;,&quot;D2&quot;,&quot;D1&quot;,&quot;CLK&quot;,&quot;D0&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;D3&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q3&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;D2&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q2&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;D1&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q1&quot;]},{&quot;type&quot;:&quot;DN&quot;,&quot;ins&quot;:[&quot;D0&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q0&quot;]}],&quot;init&quot;:[1,0,1,0,1],&quot;seq&quot;:1,&quot;start&quot;:{},&quot;clk&quot;:&quot;CLK&quot;,&quot;read&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 10 370 394" style="--w:370px" role="group" aria-label="Sequential circuit"><g class="w" data-n="Q3"><path d="M200 40H272"/></g><g class="w" data-n="Q2"><path d="M200 136H272"/></g><g class="w" data-n="Q1"><path d="M200 232H272"/></g><g class="w" data-n="Q0"><path d="M200 328H272"/></g><g class="w" data-n="D3"><path d="M32 40H120"/></g><g class="w" data-n="D2"><path d="M32 136H120"/></g><g class="w" data-n="D1"><path d="M32 232H120"/></g><g class="w" data-n="D0"><path d="M32 328H120"/></g><g class="w" data-n="CLK"><path d="M96 88H120M96 184H120M96 280H120M32 376H120M96 88V376"/><circle class="jt" cx="96" cy="184" r="3"/><circle class="jt" cx="96" cy="280" r="3"/><circle class="jt" cx="96" cy="376" r="3"/></g><g class="blk" data-g="Q3"><rect class="gb" x="120" y="24" width="80" height="80" rx="4"/><text class="b" x="160" y="69">FF3</text><text class="pn" text-anchor="start" x="125" y="44">D</text><path class="ln" d="M120 82L130 88L120 94"/><circle class="gb" cx="116" cy="88" r="4"/><text class="pn" text-anchor="end" x="195" y="44">Q</text><text class="pn" text-anchor="end" x="195" y="92">Q′</text></g><g class="blk" data-g="Q2"><rect class="gb" x="120" y="120" width="80" height="80" rx="4"/><text class="b" x="160" y="165">FF2</text><text class="pn" text-anchor="start" x="125" y="140">D</text><path class="ln" d="M120 178L130 184L120 190"/><circle class="gb" cx="116" cy="184" r="4"/><text class="pn" text-anchor="end" x="195" y="140">Q</text><text class="pn" text-anchor="end" x="195" y="188">Q′</text></g><g class="blk" data-g="Q1"><rect class="gb" x="120" y="216" width="80" height="80" rx="4"/><text class="b" x="160" y="261">FF1</text><text class="pn" text-anchor="start" x="125" y="236">D</text><path class="ln" d="M120 274L130 280L120 286"/><circle class="gb" cx="116" cy="280" r="4"/><text class="pn" text-anchor="end" x="195" y="236">Q</text><text class="pn" text-anchor="end" x="195" y="284">Q′</text></g><g class="blk" data-g="Q0"><rect class="gb" x="120" y="312" width="80" height="80" rx="4"/><text class="b" x="160" y="357">FF0</text><text class="pn" text-anchor="start" x="125" y="332">D</text><path class="ln" d="M120 370L130 376L120 382"/><circle class="gb" cx="116" cy="376" r="4"/><text class="pn" text-anchor="end" x="195" y="332">Q</text><text class="pn" text-anchor="end" x="195" y="380">Q′</text></g><g class="sw" data-in="D3" data-base="D3" tabindex="0" role="switch" aria-checked="false" aria-label="Input D3"><rect class="hit" x="-18" y="25" width="56" height="30"/><text x="7" y="45" class="b" text-anchor="end">D₃</text><circle cx="24" cy="40" r="8"/><text class="v" x="24" y="44">0</text></g><g class="sw" data-in="D2" data-base="D2" tabindex="0" role="switch" aria-checked="false" aria-label="Input D2"><rect class="hit" x="-18" y="121" width="56" height="30"/><text x="7" y="141" class="b" text-anchor="end">D₂</text><circle cx="24" cy="136" r="8"/><text class="v" x="24" y="140">0</text></g><g class="sw" data-in="D1" data-base="D1" tabindex="0" role="switch" aria-checked="false" aria-label="Input D1"><rect class="hit" x="-18" y="217" width="56" height="30"/><text x="7" y="237" class="b" text-anchor="end">D₁</text><circle cx="24" cy="232" r="8"/><text class="v" x="24" y="236">0</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="361" width="56" height="30"/><text x="7" y="381" class="b" text-anchor="end">CLK</text><circle cx="24" cy="376" r="8"/><text class="v" x="24" y="380">0</text></g><g class="sw" data-in="D0" data-base="D0" tabindex="0" role="switch" aria-checked="false" aria-label="Input D0"><rect class="hit" x="-18" y="313" width="56" height="30"/><text x="7" y="333" class="b" text-anchor="end">D₀</text><circle cx="24" cy="328" r="8"/><text class="v" x="24" y="332">0</text></g><g class="lamp" data-out="Q3"><circle cx="280" cy="40" r="8"/><text class="v" x="280" y="44">0</text><text x="294" y="45" class="b" text-anchor="start">Q₃</text></g><g class="lamp" data-out="Q2"><circle cx="280" cy="136" r="8"/><text class="v" x="280" y="140">0</text><text x="294" y="141" class="b" text-anchor="start">Q₂</text></g><g class="lamp" data-out="Q1"><circle cx="280" cy="232" r="8"/><text class="v" x="280" y="236">0</text><text x="294" y="237" class="b" text-anchor="start">Q₁</text></g><g class="lamp" data-out="Q0"><circle cx="280" cy="328" r="8"/><text class="v" x="280" y="332">0</text><text x="294" y="333" class="b" text-anchor="start">Q₀</text></g></svg></div></figure>
+</section>
+<section class="sheet" id="uses" data-sec="Applications"><div class="sh"><h2>Applications</h2><span class="src">Slides 10–11</span><button class="bm" data-bm="uses" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<ul>
+<li><strong>Temporary storage</strong> of data.</li>
+<li><strong>Data transfer</strong> and simple data manipulation.</li>
+<li><strong>Time delay:</strong> SISO and PIPO.</li>
+<li><strong>Serial to parallel:</strong> SIPO, at the receiving end of a line.</li>
+<li><strong>Parallel to serial:</strong> PISO, at the sending end.</li>
+<li><strong>Counters:</strong> ring and Johnson counters.</li>
+</ul>
+</section>
+<section class="sheet" id="bidirectional" data-sec="Bidirectional: left and right"><div class="sh"><h2>Bidirectional: left and right</h2><span class="src">Slide 26</span><button class="bm" data-bm="bidirectional" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Shifting a binary number changes its value:</p>
+<div class="cols">
+<div class="ex"><p class="t">Shift left = × 2</p>
+<p>0011 (3) → 0110 (6)<br>A 0 enters at the right.</p>
+</div>
+<div class="ex"><p class="t">Shift right = ÷ 2</p>
+<p>0110 (6) → 0011 (3)<br>A 0 enters at the left.</p>
+</div>
+</div>
+<p>A <strong>bidirectional</strong> register can do both. A control line Right/Left′ opens one of two AND gates in front of each flip-flop: one gate brings the bit from the left neighbour, the other from the right neighbour.</p>
+</section>
+<section class="sheet" id="universal" data-sec="Universal shift register"><div class="sh"><h2>Universal shift register</h2><span class="src">Slides 27–28</span><button class="bm" data-bm="universal" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>It can hold, shift right, shift left and load in parallel. Each flip-flop has a <strong>4 × 1 MUX</strong> in front of its D input, and all the MUXes share the two mode lines <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">S_1S_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord tx">.</span></span></span></span></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>S₁</th>
+<th>S₀</th>
+<th>What each D gets</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>its own Q</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>Q of the left neighbour</td>
+<td>shift right</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>Q of the right neighbour</td>
+<td>shift left</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>the parallel input</td>
+<td>load</td>
+</tr>
+</tbody></table></div>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;L&quot;,&quot;R&quot;,&quot;P&quot;,&quot;S1&quot;,&quot;S0&quot;,&quot;CLK&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;MUX2&quot;,&quot;ins&quot;:[&quot;Q&quot;,&quot;L&quot;,&quot;R&quot;,&quot;P&quot;,&quot;S1&quot;,&quot;S0&quot;],&quot;outs&quot;:[&quot;m&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;m&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q&quot;]}],&quot;init&quot;:[0,1,0,0,0,0],&quot;seq&quot;:1,&quot;start&quot;:{},&quot;clk&quot;:&quot;CLK&quot;,&quot;say&quot;:[[&quot;S1'S0'&quot;,&quot;00: hold&quot;],[&quot;S1'S0&quot;,&quot;01: shift right, take the left neighbour&quot;],[&quot;S1S0'&quot;,&quot;10: shift left, take the right neighbour&quot;],[&quot;1&quot;,&quot;11: load the parallel input&quot;]],&quot;read&quot;:[&quot;Q&quot;],&quot;names&quot;:{&quot;L&quot;:&quot;Left&quot;,&quot;R&quot;:&quot;Right&quot;,&quot;P&quot;:&quot;Input&quot;}}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-42 18 468 302" style="--w:468px" role="group" aria-label="Sequential circuit"><g class="w" data-n="Q"><path d="M72 32H328M72 64H88M312 112H352M72 32V64M328 32V112"/><circle class="jt" cx="328" cy="112" r="3"/></g><g class="w" data-n="R"><path d="M32 128H88"/></g><g class="w" data-n="m"><path d="M176 112H232"/></g><g class="w" data-n="L"><path d="M32 88H72M72 96H88M72 88V96"/></g><g class="w" data-n="P"><path d="M72 160H88M32 168H72M72 160V168"/></g><g class="w" data-n="S1"><path d="M32 224H120M120 176V224"/></g><g class="w" data-n="S0"><path d="M32 256H152M152 176V256"/></g><g class="w" data-n="CLK"><path d="M200 160H232M32 296H200M200 160V296"/></g><g class="blk" data-g="m"><rect class="gb" x="88" y="48" width="88" height="128" rx="4"/><text class="b" x="132" y="109">4 × 1</text><text class="b" x="132" y="125">MUX</text><text class="pn" text-anchor="start" x="93" y="68">I₀</text><text class="pn" text-anchor="start" x="93" y="100">I₁</text><text class="pn" text-anchor="start" x="93" y="132">I₂</text><text class="pn" text-anchor="start" x="93" y="164">I₃</text><text class="pn" text-anchor="end" x="171" y="116">Y</text><text class="pn" x="120" y="171">S₁</text><text class="pn" x="152" y="171">S₀</text></g><g class="blk" data-g="Q"><rect class="gb" x="232" y="96" width="80" height="80" rx="4"/><text class="b" x="272" y="133">one</text><text class="b" x="272" y="149">stage</text><text class="pn" text-anchor="start" x="237" y="116">D</text><path class="ln" d="M232 154L242 160L232 166"/><text class="pn" text-anchor="end" x="307" y="116">Q</text><text class="pn" text-anchor="end" x="307" y="164">Q′</text></g><g class="sw" data-in="L" data-base="L" tabindex="0" role="switch" aria-checked="false" aria-label="Input L"><rect class="hit" x="-18" y="73" width="56" height="30"/><text x="7" y="93" class="b" text-anchor="end">Left</text><circle cx="24" cy="88" r="8"/><text class="v" x="24" y="92">0</text></g><g class="sw" data-in="R" data-base="R" tabindex="0" role="switch" aria-checked="false" aria-label="Input R"><rect class="hit" x="-18" y="113" width="56" height="30"/><text x="7" y="133" class="b" text-anchor="end">Right</text><circle cx="24" cy="128" r="8"/><text class="v" x="24" y="132">0</text></g><g class="sw" data-in="P" data-base="P" tabindex="0" role="switch" aria-checked="false" aria-label="Input P"><rect class="hit" x="-18" y="153" width="56" height="30"/><text x="7" y="173" class="b" text-anchor="end">Input</text><circle cx="24" cy="168" r="8"/><text class="v" x="24" y="172">0</text></g><g class="sw" data-in="S1" data-base="S1" tabindex="0" role="switch" aria-checked="false" aria-label="Input S1"><rect class="hit" x="-18" y="209" width="56" height="30"/><text x="7" y="229" class="b" text-anchor="end">S₁</text><circle cx="24" cy="224" r="8"/><text class="v" x="24" y="228">0</text></g><g class="sw" data-in="S0" data-base="S0" tabindex="0" role="switch" aria-checked="false" aria-label="Input S0"><rect class="hit" x="-18" y="241" width="56" height="30"/><text x="7" y="261" class="b" text-anchor="end">S₀</text><circle cx="24" cy="256" r="8"/><text class="v" x="24" y="260">0</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="281" width="56" height="30"/><text x="7" y="301" class="b" text-anchor="end">CLK</text><circle cx="24" cy="296" r="8"/><text class="v" x="24" y="300">0</text></g><g class="lamp" data-out="Q"><circle cx="360" cy="112" r="8"/><text class="v" x="360" y="116">0</text><text x="374" y="117" class="b" text-anchor="start">Q</text></g></svg></div><figcaption>One stage of the universal register. A 4-bit register is four of these side by side.</figcaption></figure>
+<div class="box"><p class="t">Slide correction</p>
+<p>Slide 27 says the universal register “shifts only in one direction”. It shifts in <strong>both</strong> directions, as the slide’s own first sentence and its diagram show.</p>
+</div>
+</section>
+<section class="sheet" id="ring" data-sec="Ring counter"><div class="sh"><h2>Ring counter</h2><span class="src">Slides 29–31</span><button class="bm" data-bm="ring" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Connect the last output back to the first input. The pattern goes round and round.</p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;CLK&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q0&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q3&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q3&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q2&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q2&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q1&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q1&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q0&quot;]}],&quot;init&quot;:[0],&quot;seq&quot;:1,&quot;start&quot;:{&quot;Q3&quot;:1},&quot;clk&quot;:&quot;CLK&quot;,&quot;read&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 -12 622 252" style="--w:622px" role="group" aria-label="Sequential circuit"><g class="w" data-n="Q3"><path d="M168 112H224M192 32V112"/><circle class="jt" cx="192" cy="112" r="3"/></g><g class="w" data-n="Q2"><path d="M304 112H360M328 32V112"/><circle class="jt" cx="328" cy="112" r="3"/></g><g class="w" data-n="Q1"><path d="M440 112H496M464 32V112"/><circle class="jt" cx="464" cy="112" r="3"/></g><g class="w" data-n="Q0"><path d="M72 80H584M72 112H88M576 112H584M72 80V112M584 32V112"/><circle class="jt" cx="584" cy="80" r="3"/></g><g class="w" data-n="CLK"><path d="M72 160H88M200 160H224M320 160H360M472 160H496M72 192H472M32 216H72M72 160V216M200 160V192M320 160V192M472 160V192"/><circle class="jt" cx="72" cy="192" r="3"/><circle class="jt" cx="200" cy="192" r="3"/><circle class="jt" cx="320" cy="192" r="3"/></g><g class="blk" data-g="Q3"><rect class="gb" x="88" y="96" width="80" height="80" rx="4"/><text class="b" x="128" y="141">FF3</text><text class="pn" text-anchor="start" x="93" y="116">D</text><path class="ln" d="M88 154L98 160L88 166"/><text class="pn" text-anchor="end" x="163" y="116">Q</text><text class="pn" text-anchor="end" x="163" y="164">Q′</text></g><g class="blk" data-g="Q2"><rect class="gb" x="224" y="96" width="80" height="80" rx="4"/><text class="b" x="264" y="141">FF2</text><text class="pn" text-anchor="start" x="229" y="116">D</text><path class="ln" d="M224 154L234 160L224 166"/><text class="pn" text-anchor="end" x="299" y="116">Q</text><text class="pn" text-anchor="end" x="299" y="164">Q′</text></g><g class="blk" data-g="Q1"><rect class="gb" x="360" y="96" width="80" height="80" rx="4"/><text class="b" x="400" y="141">FF1</text><text class="pn" text-anchor="start" x="365" y="116">D</text><path class="ln" d="M360 154L370 160L360 166"/><text class="pn" text-anchor="end" x="435" y="116">Q</text><text class="pn" text-anchor="end" x="435" y="164">Q′</text></g><g class="blk" data-g="Q0"><rect class="gb" x="496" y="96" width="80" height="80" rx="4"/><text class="b" x="536" y="141">FF0</text><text class="pn" text-anchor="start" x="501" y="116">D</text><path class="ln" d="M496 154L506 160L496 166"/><text class="pn" text-anchor="end" x="571" y="116">Q</text><text class="pn" text-anchor="end" x="571" y="164">Q′</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="201" width="56" height="30"/><text x="7" y="221" class="b" text-anchor="end">CLK</text><circle cx="24" cy="216" r="8"/><text class="v" x="24" y="220">0</text></g><g class="lamp" data-out="Q3"><circle cx="192" cy="24" r="8"/><text class="v" x="192" y="28">0</text><text x="192" y="11" class="b" text-anchor="middle">Q₃</text></g><g class="lamp" data-out="Q2"><circle cx="328" cy="24" r="8"/><text class="v" x="328" y="28">0</text><text x="328" y="11" class="b" text-anchor="middle">Q₂</text></g><g class="lamp" data-out="Q1"><circle cx="464" cy="24" r="8"/><text class="v" x="464" y="28">0</text><text x="464" y="11" class="b" text-anchor="middle">Q₁</text></g><g class="lamp" data-out="Q0"><circle cx="584" cy="24" r="8"/><text class="v" x="584" y="28">0</text><text x="584" y="11" class="b" text-anchor="middle">Q₀</text></g></svg></div><figcaption>Start with a single 1 (preset). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> flip-flops give <strong>MOD-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></strong>: here 4 states.</figcaption></figure>
+<p>It is <strong>self-decoding</strong>: the position of the 1 tells you the state, so no decoder is needed. The slide starts with two 1s: 1001, 1100, 0110, 0011, and then 1001 again.</p>
+</section>
+<section class="sheet" id="johnson" data-sec="Johnson counter"><div class="sh"><h2>Johnson counter</h2><span class="src">Slides 32–33</span><button class="bm" data-bm="johnson" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Also called a <strong>twisted ring</strong> counter. The only change: feed back <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">Q&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> of the last flip-flop instead of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mord tx">.</span></span></span></span></p>
+<figure class="fig " data-ckt="{&quot;in&quot;:[&quot;CLK&quot;],&quot;comp&quot;:{},&quot;out&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;],&quot;g&quot;:[{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q0n&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q3&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q3&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q2&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q2&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q1&quot;]},{&quot;type&quot;:&quot;DP&quot;,&quot;ins&quot;:[&quot;Q1&quot;,&quot;CLK&quot;],&quot;outs&quot;:[&quot;Q0&quot;,&quot;Q0n&quot;]}],&quot;init&quot;:[0],&quot;seq&quot;:1,&quot;start&quot;:{},&quot;clk&quot;:&quot;CLK&quot;,&quot;read&quot;:[&quot;Q3&quot;,&quot;Q2&quot;,&quot;Q1&quot;,&quot;Q0&quot;]}"><div class="scroll"><svg text-anchor="middle" class="d ckt" viewBox="-24 -12 622 252" style="--w:622px" role="group" aria-label="Sequential circuit"><g class="w" data-n="Q3"><path d="M168 112H224M192 32V112"/><circle class="jt" cx="192" cy="112" r="3"/></g><g class="w" data-n="Q2"><path d="M304 112H360M328 32V112"/><circle class="jt" cx="328" cy="112" r="3"/></g><g class="w" data-n="Q1"><path d="M440 112H496M464 32V112"/><circle class="jt" cx="464" cy="112" r="3"/></g><g class="w" data-n="Q0"><path d="M576 112H584M584 32V112"/></g><g class="w" data-n="CLK"><path d="M72 160H88M200 160H224M320 160H360M472 160H496M72 192H472M32 216H72M72 160V216M200 160V192M320 160V192M472 160V192"/><circle class="jt" cx="72" cy="192" r="3"/><circle class="jt" cx="200" cy="192" r="3"/><circle class="jt" cx="320" cy="192" r="3"/></g><g class="w" data-n="Q0n"><path d="M56 112H88M576 160H584M56 208H584M56 112V208M584 160V208"/></g><g class="blk" data-g="Q3"><rect class="gb" x="88" y="96" width="80" height="80" rx="4"/><text class="b" x="128" y="141">FF3</text><text class="pn" text-anchor="start" x="93" y="116">D</text><path class="ln" d="M88 154L98 160L88 166"/><text class="pn" text-anchor="end" x="163" y="116">Q</text><text class="pn" text-anchor="end" x="163" y="164">Q′</text></g><g class="blk" data-g="Q2"><rect class="gb" x="224" y="96" width="80" height="80" rx="4"/><text class="b" x="264" y="141">FF2</text><text class="pn" text-anchor="start" x="229" y="116">D</text><path class="ln" d="M224 154L234 160L224 166"/><text class="pn" text-anchor="end" x="299" y="116">Q</text><text class="pn" text-anchor="end" x="299" y="164">Q′</text></g><g class="blk" data-g="Q1"><rect class="gb" x="360" y="96" width="80" height="80" rx="4"/><text class="b" x="400" y="141">FF1</text><text class="pn" text-anchor="start" x="365" y="116">D</text><path class="ln" d="M360 154L370 160L360 166"/><text class="pn" text-anchor="end" x="435" y="116">Q</text><text class="pn" text-anchor="end" x="435" y="164">Q′</text></g><g class="blk" data-g="Q0"><rect class="gb" x="496" y="96" width="80" height="80" rx="4"/><text class="b" x="536" y="141">FF0</text><text class="pn" text-anchor="start" x="501" y="116">D</text><path class="ln" d="M496 154L506 160L496 166"/><text class="pn" text-anchor="end" x="571" y="116">Q</text><text class="pn" text-anchor="end" x="571" y="164">Q′</text></g><g class="sw" data-in="CLK" data-base="CLK" tabindex="0" role="switch" aria-checked="false" aria-label="Input CLK"><rect class="hit" x="-18" y="201" width="56" height="30"/><text x="7" y="221" class="b" text-anchor="end">CLK</text><circle cx="24" cy="216" r="8"/><text class="v" x="24" y="220">0</text></g><g class="lamp" data-out="Q3"><circle cx="192" cy="24" r="8"/><text class="v" x="192" y="28">0</text><text x="192" y="11" class="b" text-anchor="middle">Q₃</text></g><g class="lamp" data-out="Q2"><circle cx="328" cy="24" r="8"/><text class="v" x="328" y="28">0</text><text x="328" y="11" class="b" text-anchor="middle">Q₂</text></g><g class="lamp" data-out="Q1"><circle cx="464" cy="24" r="8"/><text class="v" x="464" y="28">0</text><text x="464" y="11" class="b" text-anchor="middle">Q₁</text></g><g class="lamp" data-out="Q0"><circle cx="584" cy="24" r="8"/><text class="v" x="584" y="28">0</text><text x="584" y="11" class="b" text-anchor="middle">Q₀</text></g></svg></div><figcaption>It fills with 1s from the left, then empties with 0s. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> flip-flops give <strong>MOD-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span></strong>: here 8 states.</figcaption></figure>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Pulse</th>
+<th>Q₃</th>
+<th>Q₂</th>
+<th>Q₁</th>
+<th>Q₀</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<div class="box"><p class="t">Slide correction</p>
+<p>In the drawing on slide 33 the feedback wire leaves from the Q side of the last flip-flop. That would make a ring counter. The Johnson counter needs the wire from <strong>Q′</strong>, as the slide’s own table shows.</p>
+</div>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th></th>
+<th>Ring</th>
+<th>Johnson</th>
+<th>Binary counter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Feedback</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> of the last</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">Q&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> of the last</td>
+<td>none</td>
+</tr>
+<tr>
+<td>States with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> flip-flops</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td>Decoding</td>
+<td>none needed</td>
+<td>2-input gates</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>-input gates</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="practice" data-sec="Fill in the table yourself"><div class="sh"><h2>Fill in the table yourself</h2><span class="src">Practice</span><button class="bm" data-bm="practice" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Choose a type, type a word, and pulse the clock. The table is written row by row.</p>
+<div class="sim" data-sim="sreg" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p>Shift register-এর table লেখার সহজ নিয়ম: প্রতিটা pulse-এ আগের row টা <strong>এক ঘর ডানে সরাও</strong>, তারপর বাম পাশের খালি ঘরে নতুন input bit বসাও। ব্যস।</p>
+<p><strong>SIPO</strong>: একটা একটা করে ঢোকে, একসাথে বের হয় (receiver)। <strong>PISO</strong>: একসাথে ঢোকে, একটা একটা করে বের হয় (sender)। নামের প্রথম অংশ সবসময় input, পরের অংশ output।</p>
+<p>Ring আর Johnson-এর তফাত শুধু একটা তারে: ring-এ শেষ <strong>Q</strong> ফেরত যায়, Johnson-এ শেষ <strong>Q′</strong> ফেরত যায়।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/logic.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/seq.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-dldf.js?v=mybksvq3" defer></script>
+</body></html>

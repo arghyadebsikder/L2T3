@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cost, benefit, payback and NPV · CSE227 · L2T3</title>
+<meta name="description" content="Direct and indirect costs, tangible and intangible benefits, payback period, present value and NPV with a calculator and past questions">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16181b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=mybksvq3">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/cost-benefit/"><link rel="apple-touch-icon" href="../../../assets/img/touch.png">
+<meta property="og:site_name" content="L2T3"><meta property="og:type" content="website"><meta property="og:url" content="https://l2t3.arghya.online/systems-analysis-and-design-cse227/final/cost-benefit/"><meta property="og:title" content="Cost, benefit, payback and NPV · CSE227 · L2T3"><meta property="og:description" content="Direct and indirect costs, tangible and intangible benefits, payback period, present value and NPV with a calculator and past questions"><meta property="og:image" content="https://l2t3.arghya.online/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson" data-c="cse227" data-p="final" data-s="cost-benefit">
+<header id="top"></header>
+<script src="../../../assets/js/manifest.js?v=mybksvq3"></script><script src="../../../assets/js/shell.js?v=mybksvq3"></script>
+<div class="wrap"><nav class="toc" aria-label="On this page"><a href="#kinds">Costs and benefits</a><a href="#techniques">Three techniques</a><a href="#payback">Payback period</a><a href="#npv">Present value and NPV</a><a href="#calculator">Calculator</a><a href="#past">Past questions</a></nav>
+<main>
+<div class="sheet"><p class="tag">CSE227 · Lesson 2</p><h1>Cost, benefit, payback and NPV</h1><p class="lead">Economic feasibility in numbers. When does the money come back, and what is the project really worth today?</p><div class="acts"><button class="chip" data-pin="cse227/final/cost-benefit" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.8 6 3.300 3.500H6.500L9.800 10zM12 13.500V20"/></svg><span class="l">Pin to home</span></button></div><details class="more tocm" style="margin:18px 0 0"><summary>On this page</summary><ul style="margin-top:0"><li><a href="#kinds">Costs and benefits</a></li><li><a href="#techniques">Three techniques</a></li><li><a href="#payback">Payback period</a></li><li><a href="#npv">Present value and NPV</a></li><li><a href="#calculator">Calculator</a></li><li><a href="#past">Past questions</a></li></ul></details></div><section class="sheet" id="kinds" data-sec="Costs and benefits"><div class="sh"><h2>Costs and benefits</h2><span class="src">Slides 24–25</span><button class="bm" data-bm="kinds" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p><strong>Cost–benefit analysis</strong> finds out whether the returns of a system justify its cost.</p>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Costs</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Direct</strong></td>
+<td>computer, software, space, people, material, travel, training</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>time spent by people, data gathering</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>Benefits</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Direct</strong> (tangible, can be measured)</td>
+<td>less stock, earlier payment, less waste, faster and higher production</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>more work done with the same people</td>
+</tr>
+<tr>
+<td><strong>Intangible</strong> (hard to measure)</td>
+<td>better service, better quality, accurate and up-to-date information for the management</td>
+</tr>
+</tbody></table></div>
+<p>Costs also come at two different times:</p>
+<ul>
+<li><strong>One-time</strong> (capital): paid at the start, for example the PC.</li>
+<li><strong>Recurring</strong> (running): paid every month or year, for example maintenance.</li>
+</ul>
+</section>
+<section class="sheet" id="techniques" data-sec="Three techniques"><div class="sh"><h2>Three techniques</h2><span class="src">Slide 26</span><button class="bm" data-bm="techniques" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<table class="stk">
+<thead>
+<tr>
+<th>Technique</th>
+<th>Question it answers</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="Technique"><strong>Payback analysis</strong></td>
+<td data-l="Question it answers">When will the investment pay for itself?</td>
+<td data-l="Formula"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mtext>one-time</mtext><mspace></mspace><mtext> cost</mtext></mrow><mrow><mtext>net</mtext><mspace></mspace><mtext> benefit</mtext><mspace></mspace><mtext> per</mtext><mspace></mspace><mtext> year</mtext></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{\text{one-time}\allowbreak \text{ cost}}{\text{net}\allowbreak \text{ benefit}\allowbreak \text{ per}\allowbreak \text{ year}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.2253em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">net</span></span><span class="mspace allowbreak"></span><span class="mord text"><span class="mord"> benefit</span></span><span class="mspace allowbreak"></span><span class="mord text"><span class="mord"> per</span></span><span class="mspace allowbreak"></span><span class="mord text"><span class="mord"> year</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">one-time</span></span><span class="mspace allowbreak"></span><span class="mord text"><span class="mord"> cost</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+</tr>
+<tr>
+<td data-l="Technique"><strong>Net present value</strong></td>
+<td data-l="Question it answers">What is the total profit worth in today’s money?</td>
+<td data-l="Formula"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mtext>net benefit</mtext><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac></mstyle><mo>−</mo><mtext>one-time</mtext><mspace></mspace><mtext> cost</mtext></mrow><annotation encoding="application/x-tex">\sum\dfrac{\text{net benefit}}{(1+r)^n}-\text{one-time}\allowbreak \text{ cost}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">net benefit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord text"><span class="mord">one-time</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord text"><span class="mord"> cost</span></span></span></span></span></td>
+</tr>
+<tr>
+<td data-l="Technique"><strong>Return on investment</strong></td>
+<td data-l="Question it answers">How many percent do we earn?</td>
+<td data-l="Formula"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mtext>total</mtext><mspace></mspace><mtext> benefit</mtext><mo>−</mo><mtext>total cost</mtext></mrow><mtext>total cost</mtext></mfrac></mstyle><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\dfrac{\text{total}\allowbreak \text{ benefit}-\text{total cost}}{\text{total cost}}\times100\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">total cost</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">total</span></span><span class="mspace allowbreak"></span><span class="mord text"><span class="mord"> benefit</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">total cost</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">100%</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>In all of them use the <strong>net</strong> benefit:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>net benefit</mtext><mo>=</mo><mtext>benefit</mtext><mo>−</mo><mtext>recurring</mtext><mspace></mspace><mtext> cost</mtext></mrow><annotation encoding="application/x-tex">\text{net benefit}=\text{benefit}-\text{recurring}\allowbreak \text{ cost}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">net benefit</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">benefit</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">recurring</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord text"><span class="mord"> cost</span></span></span></span></span></span>
+</section>
+<section class="sheet" id="payback" data-sec="Payback period"><div class="sh"><h2>Payback period</h2><span class="src">Slides 27–30</span><button class="bm" data-bm="payback" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>The <strong>payback period (PBP)</strong> is the time that passes until the benefits have covered the costs.</p>
+<p><strong>The hostel example</strong></p>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Calculation</th>
+<th>Rs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l="">PC, printer, UPS + analyst and programmer</td>
+<td data-l="Calculation">70,000 + 60,000</td>
+<td data-l="Rs"><strong>130,000</strong> (one time)</td>
+</tr>
+<tr>
+<td data-l="">Stationery, maintenance</td>
+<td data-l="Calculation"></td>
+<td data-l="Rs">2,000 per month</td>
+</tr>
+<tr>
+<td data-l="">Less stock (5% of the mess bill)</td>
+<td data-l="Calculation">45 × 0.05 × 30 × 400</td>
+<td data-l="Rs">27,000</td>
+</tr>
+<tr>
+<td data-l="">Transport saved</td>
+<td data-l="Calculation"></td>
+<td data-l="Rs">800</td>
+</tr>
+<tr>
+<td data-l="">Early payment to vendors</td>
+<td data-l="Calculation">37.5 × 400 × 30 × 0.012</td>
+<td data-l="Rs">5,400</td>
+</tr>
+<tr>
+<td data-l="">Early collection from students</td>
+<td data-l="Calculation">40 × 1350 × 0.01</td>
+<td data-l="Rs">540</td>
+</tr>
+<tr>
+<td data-l=""><strong>Direct saving per month</strong></td>
+<td data-l="Calculation"></td>
+<td data-l="Rs"><strong>33,740</strong></td>
+</tr>
+<tr>
+<td data-l=""><strong>Net saving per month</strong></td>
+<td data-l="Calculation">33,740 − 2,000</td>
+<td data-l="Rs"><strong>31,740</strong></td>
+</tr>
+</tbody></table>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>PBP</mtext><mo>=</mo><mfrac><mrow><mn>130</mn><mtext> </mtext><mn>000</mn></mrow><mrow><mn>31</mn><mtext> </mtext><mn>740</mn></mrow></mfrac><mo>=</mo><mn mathvariant="bold">4.1</mn><mtext> months</mtext></mrow><annotation encoding="application/x-tex">\text{PBP}=\frac{130\,000}{31\,740}=\mathbf{4.1}\text{ months}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">PBP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">31</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">740</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">130</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathbf">4.1</span></span><span class="mord text"><span class="mord"> months</span></span></span></span></span></span>
+<p><strong>With interest on the capital</strong> (1.5% per month):</p>
+<div class="eqs"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.015</mn><mo>×</mo><mn>130</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mn>1950</mn></mrow><annotation encoding="application/x-tex">0.015\times130\,000=1950</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.015</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">130</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1950</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>PBP</mtext><mo>=</mo><mfrac><mrow><mn>130</mn><mtext> </mtext><mn>000</mn></mrow><mrow><mn>31</mn><mtext> </mtext><mn>740</mn><mo>−</mo><mn>1950</mn></mrow></mfrac><mo>=</mo><mn mathvariant="bold">4.4</mn><mtext> months</mtext></mrow><annotation encoding="application/x-tex">\text{PBP}=\frac{130\,000}{31\,740-1950}=\mathbf{4.4}\text{ months}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">PBP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">31</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">740</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1950</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">130</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathbf">4.4</span></span><span class="mord text"><span class="mord"> months</span></span></span></span></span></span></div>
+</section>
+<section class="sheet" id="npv" data-sec="Present value and NPV"><div class="sh"><h2>Present value and NPV</h2><span class="src">Slides 31–32</span><button class="bm" data-bm="npv" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>Money that comes later is worth <strong>less</strong> today, because money in hand could already earn interest.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>present</mtext><mspace></mspace><mtext> value</mtext><mo>=</mo><mfrac><mi>x</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{present}\allowbreak \text{ value}=\frac{x}{(1+r)^n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">present</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord"> value</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0436em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> = benefit, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> = interest (discount) rate for one period, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> = number of periods.</p>
+<p><strong>The hostel example</strong> with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">r=1.5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">1.5%</span></span></span></span> per month:</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Month</th>
+<th>Net benefit</th>
+<th>Present value</th>
+<th>Added up</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>−130,000</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>31,740</td>
+<td>31,271</td>
+<td>31,271</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31,740</td>
+<td>30,809</td>
+<td>62,080</td>
+</tr>
+<tr>
+<td>3</td>
+<td>31,740</td>
+<td>30,354</td>
+<td>92,434</td>
+</tr>
+<tr>
+<td>4</td>
+<td>31,740</td>
+<td>29,905</td>
+<td>122,339</td>
+</tr>
+<tr>
+<td>5</td>
+<td>31,740</td>
+<td>29,463</td>
+<td><strong>151,802</strong></td>
+</tr>
+</tbody></table></div>
+<p>The sum passes 130,000 during month 5. So the payback is still less than 5 months.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>NPV</mtext><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mfrac><mtext>net benefit</mtext><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mo>−</mo><mtext>one-time</mtext><mspace></mspace><mtext> cost</mtext></mrow><annotation encoding="application/x-tex">\text{NPV}=\sum_{n}\frac{\text{net benefit}}{(1+r)^n}-\text{one-time}\allowbreak \text{ cost}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">NPV</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.6214em;vertical-align:-1.25em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">net benefit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord text"><span class="mord">one-time</span></span><span class="mspace allowbreak"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord text"><span class="mord"> cost</span></span></span></span></span></span>
+<div class="tw"><table class="duo">
+<thead>
+<tr>
+<th>NPV</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>&gt; 0</strong></td>
+<td>the project earns more than the discount rate: <strong>feasible</strong></td>
+</tr>
+<tr>
+<td><strong>= 0</strong></td>
+<td>no gain, no loss</td>
+</tr>
+<tr>
+<td><strong>&lt; 0</strong></td>
+<td>the money would earn more elsewhere: <strong>not feasible</strong></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="sheet" id="calculator" data-sec="Calculator"><div class="sh"><h2>Calculator</h2><span class="src">Practice</span><button class="bm" data-bm="calculator" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<p>It starts with the numbers of <a href="../../../systems-analysis-and-design-cse227/final/solved-spring-26/#4a">Spring 26 Q4</a>. Type your own.</p>
+<div class="sim" data-sim="npv" data-o="{}"><noscript>This part needs JavaScript.</noscript></div>
+<div class="box"><p class="t">Four steps for the exam</p>
+<ol>
+<li><strong>One-time cost:</strong> add everything paid once.</li>
+<li><strong>Net benefit:</strong> yearly benefits − yearly costs.</li>
+<li><strong>PBP</strong> = one-time cost ÷ net benefit.</li>
+<li><strong>NPV:</strong> a table with one row for each year, then subtract the one-time cost. Finish with a sentence: feasible or not, and why.</li>
+</ol>
+</div>
+<div class="box"><p class="t">Shortcut to check your sum</p>
+<p>When the net benefit is the same every year, the present values add up to<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>net benefit</mtext><mo>×</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{net benefit}\times\frac{1-(1+r)^{-n}}{r}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">net benefit</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1343em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4483em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>Use it only to check. The examiner wants to see the table.</p>
+</div>
+</section>
+<section class="sheet" id="past" data-sec="Past questions"><div class="sh"><h2>Past questions</h2><span class="src">From the Drive</span><button class="bm" data-bm="past" aria-label="Bookmark this section" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<details class="more"><summary>Summer 25: telemedicine system for RAY</summary>
+<blockquote>
+<p>Development BDT 1,500,000 and servers BDT 300,000 (one-time). Maintenance BDT 100,000 per year. Benefits BDT 500,000 + 100,000 per year. 5 years, 10%.</p>
+</blockquote>
+<p>One-time cost <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mtext> </mtext><mn>500</mn><mtext> </mtext><mn>000</mn><mo>+</mo><mn>300</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mn>1</mn><mtext> </mtext><mn>800</mn><mtext> </mtext><mn>000</mn></mrow><annotation encoding="application/x-tex">=1\,500\,000+300\,000=1\,800\,000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">300</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">800</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mord tx">.</span></span></span></span> Net benefit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>600</mn><mtext> </mtext><mn>000</mn><mo>−</mo><mn>100</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mn>500</mn><mtext> </mtext><mn>000</mn></mrow><annotation encoding="application/x-tex">=600\,000-100\,000=500\,000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">600</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mord tx">.</span></span></span></span></p>
+<p><strong>a)</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>PBP</mtext><mo>=</mo><mn>1</mn><mtext> </mtext><mn>800</mn><mtext> </mtext><mn>000</mn><mo>÷</mo><mn>500</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mn mathvariant="bold">3.6</mn></mrow><annotation encoding="application/x-tex">\text{PBP}=1\,800\,000\div500\,000=\mathbf{3.6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">PBP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">800</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">3.6</span></span></span></span></span> years</p>
+<p><strong>b)</strong></p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Year</th>
+<th>Net benefit</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1.1</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">1/(1.1)^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1.1</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></th>
+<th>Present value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>500,000</td>
+<td>0.9091</td>
+<td>454,545</td>
+</tr>
+<tr>
+<td>2</td>
+<td>500,000</td>
+<td>0.8264</td>
+<td>413,223</td>
+</tr>
+<tr>
+<td>3</td>
+<td>500,000</td>
+<td>0.7513</td>
+<td>375,657</td>
+</tr>
+<tr>
+<td>4</td>
+<td>500,000</td>
+<td>0.6830</td>
+<td>341,507</td>
+</tr>
+<tr>
+<td>5</td>
+<td>500,000</td>
+<td>0.6209</td>
+<td>310,461</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td></td>
+<td></td>
+<td><strong>1,895,393</strong></td>
+</tr>
+</tbody></table></div>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>NPV</mtext><mo>=</mo><mn>1</mn><mtext> </mtext><mn>895</mn><mtext> </mtext><mn>393</mn><mo>−</mo><mn>1</mn><mtext> </mtext><mn>800</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mrow><mo>+</mo><mn mathvariant="bold">95</mn><mtext> </mtext><mn mathvariant="bold">393</mn></mrow></mrow><annotation encoding="application/x-tex">\text{NPV}=1\,895\,393-1\,800\,000=\mathbf{+95\,393}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">NPV</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">895</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">393</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">800</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">+</span><span class="mord mathbf">95</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">393</span></span></span></span></span> BDT. Positive, so the project is feasible.</p>
+</details>
+<details class="more"><summary>Spring 25: present value of 8 months</summary>
+<blockquote>
+<p>Cash inflows of $5,000 per month for 4 months, then $6,000 per month for 4 months. Interest 3% per month. Find the total present value.</p>
+</blockquote>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Month</th>
+<th>Inflow ($)</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1.03</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">1/(1.03)^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1.03</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></th>
+<th>Present value ($)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>5,000</td>
+<td>0.9709</td>
+<td>4,854.37</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5,000</td>
+<td>0.9426</td>
+<td>4,712.98</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5,000</td>
+<td>0.9151</td>
+<td>4,575.71</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5,000</td>
+<td>0.8885</td>
+<td>4,442.44</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6,000</td>
+<td>0.8626</td>
+<td>5,175.65</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6,000</td>
+<td>0.8375</td>
+<td>5,024.91</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6,000</td>
+<td>0.8131</td>
+<td>4,878.55</td>
+</tr>
+<tr>
+<td>8</td>
+<td>6,000</td>
+<td>0.7894</td>
+<td>4,736.46</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>44,000</td>
+<td></td>
+<td><strong>38,401.05</strong></td>
+</tr>
+</tbody></table></div>
+<p>The company will receive $44,000, but it is worth only <strong>$38,401</strong> today.</p>
+</details>
+<details class="more"><summary>Fall 25 (Mid): DIMS, 7 years</summary>
+<p>Solved on the Mid page: <a href="../../../systems-analysis-and-design-cse227/mid/solved-fall-25/#4a">payback</a> and <a href="../../../systems-analysis-and-design-cse227/mid/solved-fall-25/#4b">NPV</a>. PBP = 4 years, NPV = +477,630 BDT.</p>
+</details>
+<details class="more"><summary>Quiz 2(c): library system, Tk. 200,000, 10%, 3 years</summary>
+<p>The yearly cash inflows are missing in the copy of the question. The method, shown here with an <strong>assumed</strong> inflow of Tk. 90,000 each year:</p>
+<div class="tw"><table class="keep">
+<thead>
+<tr>
+<th>Year</th>
+<th>Inflow (assumed)</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1.1</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">1/(1.1)^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1.1</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></th>
+<th>Present value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>90,000</td>
+<td>0.9091</td>
+<td>81,818</td>
+</tr>
+<tr>
+<td>2</td>
+<td>90,000</td>
+<td>0.8264</td>
+<td>74,380</td>
+</tr>
+<tr>
+<td>3</td>
+<td>90,000</td>
+<td>0.7513</td>
+<td>67,618</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td></td>
+<td></td>
+<td><strong>223,817</strong></td>
+</tr>
+</tbody></table></div>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>NPV</mtext><mo>=</mo><mn>223</mn><mtext> </mtext><mn>817</mn><mo>−</mo><mn>200</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mo>+</mo><mn>23</mn><mtext> </mtext><mn>817</mn></mrow><annotation encoding="application/x-tex">\text{NPV}=223\,817-200\,000=+23\,817</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">NPV</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">223</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">817</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">200</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">23</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">817</span><span class="mord tx">.</span></span></span></span> Positive, so with these inflows the library should build the system.</p>
+</details>
+<details class="more"><summary>Theory: is a hospital system feasible? (Spring 24 and Fall 24)</summary>
+<blockquote>
+<p>The hospital loses or duplicates patient data, appointments clash, bills have mistakes, and the pharmacy runs out of stock. Assess operational, technical and economic feasibility, with benefits and challenges.</p>
+</blockquote>
+<table class="stk">
+<thead>
+<tr>
+<th></th>
+<th>Why it is feasible</th>
+<th>Challenge</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-l=""><strong>Operational</strong></td>
+<td data-l="Why it is feasible">Appointments, records and pharmacy stock in one system end the clashes, the lost files and the double work</td>
+<td data-l="Challenge">Doctors and clerks are used to paper</td>
+<td data-l="What to do">Training in small groups, start with one department, keep paper for one month</td>
+</tr>
+<tr>
+<td data-l=""><strong>Technical</strong></td>
+<td data-l="Why it is feasible">Standard web software, a central database, cloud servers and barcode scanners exist already</td>
+<td data-l="Challenge">Old data is scattered over many departments</td>
+<td data-l="What to do">Clean and import the data step by step, connect the old systems, make daily backups</td>
+</tr>
+<tr>
+<td data-l=""><strong>Economic</strong></td>
+<td data-l="Why it is feasible">Fewer billing errors, faster collection, less expired medicine, fewer staff hours</td>
+<td data-l="Challenge">Licences, hardware, training and yearly maintenance</td>
+<td data-l="What to do">Show PBP and NPV. Begin with billing, where the money returns fastest</td>
+</tr>
+</tbody></table>
+<p><strong>Benefits:</strong> shorter waiting time, one record for each patient, no medicine shortage. <strong>Conclusion:</strong> feasible in all three senses, if the training is planned and the system is introduced department by department.</p>
+</details>
+<div class="box bn" lang="bn"><p class="t">বাংলায় বুঝি</p>
+<p><strong>Payback</strong> বলে টাকা কবে ফেরত আসবে। <strong>NPV</strong> বলে শেষ পর্যন্ত আসলে কত লাভ, আজকের টাকার হিসেবে।</p>
+<p>আজকের 100 টাকা আর পাঁচ বছর পরের 100 টাকা সমান না। তাই ভবিষ্যতের প্রতিটা টাকাকে <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1+r)^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> দিয়ে ভাগ করে আজকের দামে আনতে হয়।</p>
+<p>সবচেয়ে সাধারণ ভুল: বছরের <strong>maintenance cost</strong> বাদ দিতে ভুলে যাওয়া। আগে সবসময় net benefit বের করো, তারপর বাকিটা।</p>
+</div>
+</section>
+<nav class="next" id="next" aria-label="Previous and next"></nav>
+<div class="foot"><button data-act="theme">Light or dark</button><button onclick="print()">Print</button></div>
+</main></div>
+<script src="../../../assets/js/app.js?v=mybksvq3" defer></script>
+<script src="../../../assets/js/sims-sadf.js?v=mybksvq3" defer></script>
+</body></html>
