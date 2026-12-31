@@ -1,0 +1,6 @@
+# the build reads files with Unix line endings
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+*.png binary
+*.jpg binary

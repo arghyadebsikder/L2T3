@@ -1,0 +1,7 @@
+{"courses":[
+{"id":"cse223","code":"CSE223","name":"Digital Logic Design","short":"DLD","slug":"digital-logic-design-cse223"},
+{"id":"cse224","code":"CSE224","name":"Digital Logic Design Lab","short":"DLD Lab","slug":"digital-logic-design-lab-cse224"},
+{"id":"cse225","code":"CSE225","name":"Data Communication","short":"Data Comm","slug":"data-communication-cse225"},
+{"id":"cse227","code":"CSE227","name":"Systems Analysis and Design","short":"SAD","slug":"systems-analysis-and-design-cse227"},
+{"id":"cse228","code":"CSE228","name":"Theory of Computation","short":"TOC","slug":"theory-of-computation-cse228"}
+]}

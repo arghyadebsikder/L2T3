@@ -1,0 +1,51 @@
+/* Programmable logic arrays: PROM, PAL and PLA drawings with programming tables, live in the browser. */
+(function (G) {
+'use strict';
+const L = G.Logic || (typeof require !== 'undefined' ? require('./logic.js') : null); const esc = L.esc, nice = L.nice;
+/* product term text -> {A:1,C:0} */
+const lits = (t, V) => { const o = {}, e = L.parse(t, V); const w = x => { if (x.t === 'and') { w(x.a); w(x.b); } else if (x.t === 'v') o[x.n] = 1; else if (x.t === 'not' && x.a.t === 'v') o[x.a.n] = 0; else throw new Error('pld: not a product term: ' + t); }; w(e); return o; };
+function read(kind, body) {
+  const m = { kind, in: [], F: [], P: [], cap: '', init: {}, terms: 0 }, chk = [];
+  for (let l of body.split('\n')) { l = l.trim(); if (!l) continue; let k;
+    if ((k = l.match(/^in\s+(.+)$/))) k[1].split(/\s+/).forEach(t => { const [n, v] = t.split('='); m.in.push(n); m.init[n] = +(v || 0); });
+    else if ((k = l.match(/^cap\s+(.+)$/))) m.cap = k[1]; else if ((k = l.match(/^terms\s+(\d+)$/))) m.terms = +k[1];
+    else if ((k = l.match(/^check\s+(\S+)\s*:\s*(.+)$/))) chk.push([k[1], k[2].split(/[,\s]+/).map(Number)]);
+    else if ((k = l.match(/^(\w+)\s*:\s*([\d,\s]+)$/))) m.F.push({ n: k[1], min: k[2].split(/[,\s]+/).map(Number), c: 0 });
+    else if ((k = l.match(/^(\w+)\s*=\s*(.+)$/))) { let e = k[2].trim(), c = 0; const q = e.match(/^\((.+)\)'$/); if (q) { e = q[1]; c = 1; } m.F.push({ n: k[1], c, ts: e.split('+').map(s => s.trim()) }); }
+    else throw new Error('pld: cannot read ' + l); }
+  const V = m.in, add = t => { const o = lits(t, V), key = V.map(v => v in o ? o[v] : '-').join(''); let i = m.P.findIndex(p => p.key === key); if (i < 0 || (kind === 'pal' && m._own)) { m.P.push({ key, t }); i = m.P.length - 1; } return i; };
+  if (kind === 'prom') { for (let i = 0; i < 1 << V.length; i++) { const b = i.toString(2).padStart(V.length, '0'); m.P.push({ key: b, t: 'm' + i }); } m.F.forEach(f => f.p = f.min); }
+  else if (kind === 'pal') m.F.forEach(f => { f.p = []; const own = []; f.ts.forEach(t => { const o = lits(t, V), key = V.map(v => v in o ? o[v] : '-').join(''); m.P.push({ key, t }); own.push(m.P.length - 1); }); while (own.length < m.terms) { m.P.push({ key: null, t: 'not used' }); own.push(m.P.length - 1); } f.p = own; });
+  else m.F.forEach(f => f.p = f.ts.map(add));
+  chk.forEach(([n, on]) => { const f = m.F.find(x => x.n === n); for (let i = 0; i < 1 << V.length; i++) { const r = evalF(m, L.asg(V, i)); if (r.F[m.F.indexOf(f)] !== +on.includes(i)) throw new Error(`pld check failed: ${n} at ${i}`); } }); return m;
+}
+const evalF = (m, v) => { const P = m.P.map(p => p.key === null ? 0 : +[...p.key].every((c, i) => c === '-' || +c === v[m.in[i]])); return { P, F: m.F.map(f => (f.p.some(i => P[i]) ? 1 : 0) ^ f.c) }; };
+function svg(m) {
+  const n = m.in.length, pal = m.kind === 'pal', fixA = m.kind === 'prom'; const x0 = 38, dp = 30, dv = 74, rh = m.P.length > 8 ? 26 : 34, y0 = 104; const ax = (i, inv) => x0 + i * dv + (inv ? dp : 0), xE = x0 + (n - 1) * dv + dp + 24; let s = ''; const gp = i => pal ? m.F.findIndex(f => f.p.includes(i)) * 14 : 0; const ry = i => y0 + i * rh + gp(i); const yB = ry(m.P.length - 1) + 20;
+  const X = (x, y) => `<path class="px" d="M${x - 5} ${y - 5}L${x + 5} ${y + 5}M${x + 5} ${y - 5}L${x - 5} ${y + 5}"/>`, dot = (x, y) => `<circle class="pd" cx="${x}" cy="${y}" r="3.6"/>`;
+  m.in.forEach((v, i) => { const a = ax(i), b = ax(i, 1); s += `<g class="w" data-i="${v}" data-v="1"><path d="M${a} 34V${yB}"/></g><g class="w" data-i="${v}" data-v="0"><path d="M${b} 72V${yB}"/></g><path class="ln" d="M${a} 50H${b}V54"/><path class="gb" d="M${b - 8} 54H${b + 8}L${b} 66Z"/><circle class="gb" cx="${b}" cy="69" r="3"/><text class="nlb" x="${a - 9}" y="${88}" text-anchor="middle">${nice(v)}</text><text class="nlb" x="${b + 11}" y="${88}" text-anchor="middle">${nice(v)}′</text>`; });
+  const gx = xE + 6, gw = 26;
+  m.P.forEach((p, i) => { const y = ry(i), off = p.key === null; s += `<g class="w" data-p="${i}"><path d="M${x0 - 14} ${y}H${gx}"/></g>`; if (!off) [...p.key].forEach((c, j) => { if (c !== '-') s += (fixA ? dot : X)(ax(j, c === '0'), y); }); else m.in.forEach((v, j) => { s += `<g class="po">${X(ax(j), y)}${X(ax(j, 1), y)}</g>`; }); s += `<path class="gb" d="M${gx} ${y - 11}H${gx + 14}A11 11 0 0 1 ${gx + 14} ${y + 11}H${gx}Z"/>`; });
+  let W, H; const xo = gx + gw;
+  if (pal) { const lw = Math.max(...m.P.map(p => p.t.length)) * 8 + 14, xO = xo + lw + 10; m.F.forEach((f, k) => { const a = ry(f.p[0]), b = ry(f.p[f.p.length - 1]), t = a - 13, h = b - a + 26, mid = (a + b) / 2; f.p.forEach(i => { s += `<g class="w" data-p="${i}"><path d="M${xo - 1} ${ry(i)}H${xO + 6}"/></g><text class="nlb" text-anchor="start" x="${xo + 6}" y="${ry(i) - 5}">${esc(m.P[i].t.replace(/'/g, '′'))}</text>`; }); s += `<path class="gb" d="M${xO} ${t}H${xO + 14}Q${xO + 34} ${t} ${xO + 46} ${mid}Q${xO + 34} ${t + h} ${xO + 14} ${t + h}H${xO}Q${xO + 12} ${mid} ${xO} ${t}Z"/>`; s += `<g class="w" data-f="${k}"><path d="M${xO + 46} ${mid}H${xO + 70}"/></g><g class="lamp" data-f="${k}"><circle cx="${xO + 78}" cy="${mid}" r="8"/><text class="v" x="${xO + 78}" y="${mid + 4}">0</text><text class="b" text-anchor="start" x="${xO + 92}" y="${mid + 5}">${nice(f.n)}</text></g>`; }); W = xO + 124; H = yB + 12; }
+  else { const lw = Math.max(...m.P.map(p => p.t.length)) * 8 + 12, xF = k => xo + lw + 26 + k * 54, xr = xF(m.F.length - 1) + 18; m.P.forEach((p, i) => { s += `<g class="w" data-p="${i}"><path d="M${xo - 1} ${ry(i)}H${xr}"/></g><text class="nlb" text-anchor="start" x="${xo + 6}" y="${ry(i) - 5}">${esc(p.t.replace(/'/g, '′').replace(/^m(\d+)$/, (a, b) => nice('m' + b)))}</text>`; }); const anyC = m.kind === 'pla'; const yO = yB + 6; m.F.forEach((f, k) => { const x = xF(k); s += `<g class="w" data-o="${k}"><path d="M${x} ${y0 - 18}V${yO + 4}M${x} ${yO + 34}V${yO + 46}"/></g>`; f.p.forEach(i => s += X(x, ry(i))); s += `<path class="gb" d="M${x - 14} ${yO}Q${x} ${yO + 9} ${x + 14} ${yO}V${yO + 12}Q${x + 14} ${yO + 26} ${x} ${yO + 36}Q${x - 14} ${yO + 26} ${x - 14} ${yO + 12}Z"/>`; let y = yO + 46; if (anyC) { s += `<path class="ln" fill="none" d="M${x - 14} ${y}Q${x} ${y + 9} ${x + 14} ${y}"/><path class="gb" d="M${x - 14} ${y + 5}Q${x} ${y + 14} ${x + 14} ${y + 5}V${y + 15}Q${x + 14} ${y + 28} ${x} ${y + 38}Q${x - 14} ${y + 28} ${x - 14} ${y + 15}Z"/><path class="ln" d="M${x + 8} ${y + 3}V${y - 5}H${x + 17}"/><text class="b" text-anchor="start" x="${x + 20}" y="${y}">${f.c}</text>`; y += 38; } s += `<g class="w" data-f="${k}"><path d="M${x} ${y}V${y + 12}"/></g><g class="lamp" data-f="${k}"><circle cx="${x}" cy="${y + 20}" r="8"/><text class="v" x="${x}" y="${y + 24}">0</text><text class="b" x="${x}" y="${y + 44}">${nice(f.n)}</text></g>`; H = y + 52; }); W = xr + 14; }
+  m.in.forEach((v, i) => { const a = ax(i); s += `<g class="sw" data-i="${v}" tabindex="0" role="switch" aria-checked="false" aria-label="Input ${v}"><rect class="hit" x="${a - 22}" y="0" width="44" height="42"/><text class="b" text-anchor="end" x="${a - 12}" y="31">${nice(v)}</text><circle cx="${a}" cy="26" r="8"/><text class="v" x="${a}" y="30">0</text></g>`; });
+  const D = { kind: m.kind, in: m.in, init: m.init, P: m.P, F: m.F.map(f => ({ n: f.n, p: f.p, c: f.c })) };
+  return { W, H, svg: `<svg text-anchor="middle" class="d ckt pld" viewBox="0 0 ${W} ${H}" style="--w:${W}px" role="group" aria-label="${m.kind.toUpperCase()} array: ${esc(m.F.map(f => f.n + ' = ' + (f.ts ? (f.c ? '(' + f.ts.join(' + ') + ')′' : f.ts.join(' + ')) : 'minterms ' + f.min.join(', '))).join('; '))}">${s}</svg>`, data: D };
+}
+/* programming table: 1, 0 and – for inputs, 1 and – for outputs */
+function table(m, bold) {
+  const h = (t, x = '') => `<th${x}>${t}</th>`; const pal = m.kind === 'pal', pla = m.kind === 'pla'; const rows = m.P.map((p, i) => ({ p, i })).filter(r => r.p.key !== null); let r = '';
+  rows.forEach(({ p, i }, q) => { const own = m.F.findIndex(f => f.p.includes(i)); r += `<tr><td>${q + 1}</td><td>${esc(p.t.replace(/'/g, '′')).replace(/^m(\d+)$/, (a, b) => nice('m' + b))}</td>${[...p.key].map(c => `<td>${c === '-' ? '–' : c}</td>`).join('')}${pal ? `<td>${m.F[own].p[0] === i ? nice(m.F[own].n) : ''}</td>` : m.F.map(f => `<td>${f.p.includes(i) ? '1' : '–'}</td>`).join('')}</tr>`; });
+  if (pla) r += `<tr><td></td><td>T/C</td>${m.in.map(() => '<td></td>').join('')}${m.F.map(f => `<td><b>${f.c ? 'C' : 'T'}</b></td>`).join('')}</tr>`;
+  return `<table class="keep tt"><thead><tr>${h('No.')}${h(m.kind === 'prom' ? 'Row' : 'Product term')}${m.in.map(v => h(nice(v))).join('')}${pal ? h('Goes to') : m.F.map(f => h(nice(f.n))).join('')}</tr></thead><tbody>${r}</tbody></table>`;
+}
+G.Pld = { read, svg, table, evalF }; if (typeof module !== 'undefined') module.exports = G.Pld;
+if (typeof document === 'undefined') return;
+function attach(fig) {
+  if (fig._pl) return; fig._pl = 1; const D = JSON.parse(fig.dataset.pld), v = Object.assign({}, D.init); const paint = () => { const r = evalF(D, v); fig.querySelectorAll('.w[data-i]').forEach(w => w.classList.toggle('on', v[w.dataset.i] === +w.dataset.v)); fig.querySelectorAll('.w[data-p]').forEach(w => w.classList.toggle('on', !!r.P[w.dataset.p])); fig.querySelectorAll('.w[data-o]').forEach(w => w.classList.toggle('on', !!(r.F[w.dataset.o] ^ D.F[w.dataset.o].c))); fig.querySelectorAll('.w[data-f]').forEach(w => w.classList.toggle('on', !!r.F[w.dataset.f])); fig.querySelectorAll('.lamp').forEach(w => { const b = r.F[w.dataset.f]; w.classList.toggle('on', !!b); w.querySelector('.v').textContent = b; }); fig.querySelectorAll('.sw').forEach(w => { const b = v[w.dataset.i]; w.classList.toggle('on', !!b); w.setAttribute('aria-checked', !!b); w.querySelector('.v').textContent = b; }); };
+  const tog = g => { v[g.dataset.i] ^= 1; paint(); }; fig.querySelectorAll('.sw').forEach(g => { g.addEventListener('click', () => tog(g)); g.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tog(g); } }); }); paint();
+}
+G.Pld.attach = attach; const init = r => r.querySelectorAll('[data-pld]').forEach(attach); G.Pld.init = init;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init(document)); else init(document);
+})(typeof window !== 'undefined' ? window : globalThis);
