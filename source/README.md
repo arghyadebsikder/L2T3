@@ -125,5 +125,6 @@ The build and `app.js` choose the form: a normal table when it fits, cards when 
 - `content/` lessons and solved papers, `content/courses.json` the list of courses
 - `assets/css/site.css` the whole design, light, dark and print
 - `assets/js/shell.js` header, `app.js` pins, marker, own text selection on touch screens, copy, bookmarks, search, `sims-*.js` simulations
+- `content/simulations.md` the list behind `/simulations/`: title, short text and search words. A new simulation in a lesson needs a line here
 - `lib/` the drawing and checking code for diagrams, and `textext.js`, which turns a formula into text for search and copying
 - `build.mjs` turns all of it into `site/`
