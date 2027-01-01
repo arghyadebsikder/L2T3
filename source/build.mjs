@@ -226,10 +226,10 @@ ${scripts(up, ['app'])}
 const jump = (title, to, any) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="canonical" href="${to}${any ? 'mid/' : ''}"><script>${any ? "var p='mid';try{if(JSON.parse(localStorage.getItem('l2t3:part'))==='final')p='final'}catch(e){}" : ''}location.replace('${to}'+${any ? "p+'/'+" : ''}(location.protocol==='file:'?'index.html':'')+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${to}${any ? 'mid/' : ''}"></noscript></head><body><p><a href="${to}${any ? 'mid/' : ''}">${esc(title)}</a></p></body></html>`;
 for (const c of courses) { const n = `${c.code} ${c.name}`; write(`${c.slug}/index.html`, jump(n, './', 1)); write(`${c.id}/index.html`, jump(n, `../${c.slug}/`, 1)); for (const part of ['mid', 'final']) { write(`${c.id}/${part}/index.html`, jump(n, `../../${c.slug}/${part}/`)); /* /cse223/mid/k-maps/ */ for (const x of [...c.parts[part].items, ...c.parts[part].solved]) write(`${c.id}/${part}/${x.s}/index.html`, jump(`${x.t} · ${c.code}`, `../../../${c.slug}/${part}/${x.s}/`)); } }
 /* home */
-write('index.html', `${head('L2T3 · Lessons and solved papers', 'Level 2 Term 3 CSE at Daffodil International University: lessons made from class slides and solved past papers', '')}
+write('index.html', `${head('Level 2 Term 3 CSE 69 Batch · Lessons and solved papers', 'Level 2 Term 3 CSE at Daffodil International University: lessons made from class slides and solved past papers', '')}
 <body class="home">
 ${shell('')}
-<div class="wrap"><main><h1>L2T3</h1><p class="lead">Class slides as readable lessons, plus solved past papers. CSE, Daffodil International University.</p>
+<div class="wrap"><main><h1>Level 2 Term 3 CSE 69 Batch</h1><p class="lead">Class slides as readable lessons, plus solved past papers. CSE, Daffodil International University.</p>
 <div id="home-pins"></div>
 ${SIMS.length ? `<a class="simhero" href="simulations/">${ico('sim')}<span><b>Simulations</b><small>${SIMS.length} small labs: K-map, CRC, critical path, NFA to DFA and more. Change the values and see what happens.</small></span>${ico('r')}</a>` : ''}
 <div class="sec-t hd"><span>Courses</span><span class="ex2" role="group" aria-label="Exam"><button class="chip" data-part="mid" aria-pressed="true">Mid</button><button class="chip" data-part="final" aria-pressed="false">Final</button></span></div>
