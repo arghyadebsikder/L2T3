@@ -148,7 +148,7 @@ if (root) {
   const press = t => t.closest(NO) || (!t.closest('a,mark,.hl') && /pointer|grab|resize/.test(getComputedStyle(t).cursor));
   d.addEventListener('touchstart', e => {
     if (e.touches.length === 1) { if (drag) reset(); } else { clearTimeout(tm); st = null; if (drag) done(); return; }
-    clearTimeout(tm); st = null; if (!e.target.closest || e.target.closest('#pen,#sel,.panel,.scrim,#up')) return;
+    clearTimeout(tm); st = null; if (!e.target.closest || e.target.closest('#pen,#sel,.panel,.scrim,#side')) return;
     const t = e.changedTouches[0]; st = { x: t.clientX, y: t.clientY, t: Date.now(), y0: scrollY, on: e.target }; if (root.contains(e.target) && !press(e.target)) tm = setTimeout(begin, 320);
   }, { passive: true });
   d.addEventListener('touchmove', e => { if (drag) return; const t = e.touches[0]; if (st && Math.hypot(t.clientX - st.x, t.clientY - st.y) > 12) { clearTimeout(tm); st.far = true; } }, { passive: true });
@@ -225,7 +225,18 @@ if (me) {
   const show = () => { up.hidden = !(mode || scrollY > 600); up.setAttribute('aria-label', word.textContent || 'Go to the top'); up.title = up.getAttribute('aria-label'); };
   const tell = (m, t, ms) => { mode = m; word.textContent = t; $('.i', up).classList.toggle('dn', m === 'back'); clearTimeout(ut); if (m) ut = setTimeout(() => tell('', ''), ms); show(); };
   up.onclick = () => { if (mode === 'back' && far !== null) { const y = far; far = null; tell('', ''); hold = 0; scrollTo({ top: y, behavior: 'instant' }); return; } const y = scrollY; b.classList.remove('hide'); scrollTo({ top: 0, behavior: y < 4000 && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'instant' }); if (y > 600) { far = y; tell('back', 'Back to where I was', 7000); } };
-  b.append(up);
+  const side = el('div'); side.id = 'side'; side.append(up); b.append(side);
+  /* full screen. A browser leaves it when another page opens, so the wish is kept and the first tap there turns it on again. Not offered where the browser cannot do it (iPhone) */
+  if (d.fullscreenEnabled || d.webkitFullscreenEnabled) {
+    const fs = el('button'); fs.id = 'fs'; fs.type = 'button'; side.prepend(fs); const is = () => d.fullscreenElement || d.webkitFullscreenElement; let going = false;
+    const wish = v => { try { if (v === undefined) return sessionStorage.getItem('l2t3:fs') === '1'; if (v) sessionStorage.setItem('l2t3:fs', '1'); else sessionStorage.removeItem('l2t3:fs'); } catch (e) { /* no storage */ } return false; };
+    const draw = () => { const on = !!is(); fs.innerHTML = S.i(on ? 'small' : 'full'); fs.title = on ? 'Leave full screen' : 'Full screen'; fs.setAttribute('aria-label', fs.title); fs.setAttribute('aria-pressed', on); };
+    const enter = () => { try { const q = H.requestFullscreen ? H.requestFullscreen({ navigationUI: 'hide' }) : H.webkitRequestFullscreen(); if (q && q.catch) q.catch(() => {}); } catch (e) { /* not allowed */ } };
+    fs.onclick = () => { if (is()) { wish(false); (d.exitFullscreen || d.webkitExitFullscreen).call(d); } else { wish(true); enter(); } };
+    const change = () => { draw(); if (!is() && !going && !d.hidden) wish(false); }; d.addEventListener('fullscreenchange', change); d.addEventListener('webkitfullscreenchange', change);
+    addEventListener('beforeunload', () => { going = true; }); addEventListener('pagehide', () => { going = true; }); addEventListener('pageshow', () => { going = false; draw(); });
+    d.addEventListener('click', e => { if (wish() && !is() && !fs.contains(e.target) && !e.target.closest('a[href]')) enter(); }); draw();
+  }
   addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) > 8) { b.classList.toggle('hide', y > y0 && y > 140 && !pen && !shut && !end()); y0 = y; } show(); clearTimeout(tm); tm = setTimeout(note, 250); }, { passive: true });
   addEventListener('pagehide', () => { clearTimeout(tm); note(); }); d.addEventListener('visibilitychange', () => { if (d.hidden) { clearTimeout(tm); note(); } });
   /* turning the phone changes every line, so go to the same paragraph again */

@@ -531,8 +531,8 @@ table.tmd td{white-space:nowrap;padding:5px 10px}
  #dock [aria-disabled=true]{opacity:.3}
  .wrap{padding-bottom:86px}
  .chip{min-width:42px;justify-content:center}
- body.hide #up{opacity:0;pointer-events:none;transform:translateY(12px)}
- body.lesson #up{bottom:calc(66px + env(safe-area-inset-bottom))}
+ body.hide #side{opacity:0;transform:translateY(12px)}body.hide #side button{pointer-events:none}
+ body.lesson #side{bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 /* turned phone: low screen, so everything in one row */
 @media screen and (max-height:500px) and (orientation:landscape) and (pointer:coarse) and (min-width:640px){
@@ -654,8 +654,9 @@ table.tmd td{white-space:nowrap;padding:5px 10px}
 .simc{padding-right:14px;display:flex;flex-direction:column}.simc small{margin-top:3px;line-height:1.4}.simc .w{margin-top:auto;padding-top:9px;font-size:13px}
 .simp .tag a{text-underline-offset:3px}.simp .next{margin-top:30px}.simp .next a{border:1px solid var(--line);border-radius:10px}
 /* back to the very top; after opening a lesson it says so in words */
-#up{position:fixed;z-index:25;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;box-shadow:0 3px 14px rgba(0,0,0,.14);transition:opacity .2s ease,transform .2s ease}
-#up[hidden]{display:none}#up span:empty{display:none}#up .dn{transform:rotate(180deg)}body.penning #up{display:none}
+#side{position:fixed;z-index:25;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+#side button{pointer-events:auto;height:44px;min-width:44px;padding:0 11px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;box-shadow:0 3px 14px rgba(0,0,0,.14)}
+#side [hidden]{display:none}#up span:empty{display:none}#up .dn{transform:rotate(180deg)}body.penning #side{display:none}
 #pen.plain .more{border:0;margin:0;padding:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{#top,#dock,#up,#sel,#pen,.toast,.toc,.next,.bm,.acts,.foot,.tocm,.fa-run,.sim,.jump,.fig>.zoom,.fig.wide>.zoom,.rl-t,.tester,.step-bar{display:none!important}.scroll,.tw{overflow:visible!important;-webkit-mask:none!important;mask:none!important}svg.d{min-width:0!important}.box,.ask,blockquote{border:1px solid #ccc}h2,h3,.sh{break-after:avoid}mark,.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}body,body.lesson{background:#fff}.sheet{padding:0;margin:0 0 18px;break-inside:auto}.ask,.ex,.fig,tr,.box,blockquote,.algn,.katex-display,.flow li,.inv,.ui{break-inside:avoid}.learn,p:has(+.fig),p:has(+.tw),p:has(+table),p:has(+.cols),p:has(+.flow),.box>.t{break-after:avoid}table{font-size:14.5px}table.keep{font-size:14px}table.keep th,table.keep td{padding:4px 8px}details.more>summary::after{display:none}.wrap{padding-left:0!important;padding-right:0!important}}
+@media print{#top,#dock,#side,#sel,#pen,.toast,.toc,.next,.bm,.acts,.foot,.tocm,.fa-run,.sim,.jump,.fig>.zoom,.fig.wide>.zoom,.rl-t,.tester,.step-bar{display:none!important}.scroll,.tw{overflow:visible!important;-webkit-mask:none!important;mask:none!important}svg.d{min-width:0!important}.box,.ask,blockquote{border:1px solid #ccc}h2,h3,.sh{break-after:avoid}mark,.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}body,body.lesson{background:#fff}.sheet{padding:0;margin:0 0 18px;break-inside:auto}.ask,.ex,.fig,tr,.box,blockquote,.algn,.katex-display,.flow li,.inv,.ui{break-inside:avoid}.learn,p:has(+.fig),p:has(+.tw),p:has(+table),p:has(+.cols),p:has(+.flow),.box>.t{break-after:avoid}table{font-size:14.5px}table.keep{font-size:14px}table.keep th,table.keep td{padding:4px 8px}details.more>summary::after{display:none}.wrap{padding-left:0!important;padding-right:0!important}}
