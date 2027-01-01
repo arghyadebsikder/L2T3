@@ -1,9 +1,9 @@
 <div align="center">
 
-# L2T3
+# Level 2 Term 3 CSE 69 Batch
 
 **The whole semester in one place.**<br>
-Lessons, simulations and solved past papers for Level 2 Term 3, CSE, Daffodil International University.
+Lessons, simulations and solved past papers for CSE at Daffodil International University.
 
 ### [Open the website → l2t3.arghya.online](https://l2t3.arghya.online)
 
@@ -23,10 +23,10 @@ So here is everything in one place, and you can see and play with the ideas, not
 
 - **74 lessons** for Mid and Final, made from the class slides
 - **24 solved papers**, step by step: Fall 26, Spring 26 and Fall 25
-- **Simulations**: counters, flip-flops, CRC, ALOHA, critical path, automata, Turing machines and more
+- **63 simulations**, sorted by subject and searchable, at [l2t3.arghya.online/simulations](https://l2t3.arghya.online/simulations/): counters, flip-flops, CRC, ALOHA, critical path, automata, Turing machines and more
 - **Bangla explanations** for the tricky parts
-- **63 simulations** in one place, with search, at [l2t3.arghya.online/simulations](https://l2t3.arghya.online/simulations/)
-- **Opens where you left off** in every lesson
+- **Opens where you left off** in every lesson, with a button to go back to the top
+- **Full screen** button where the browser allows it (not on iPhone)
 - **Highlighter, bookmarks and pins**, saved in your browser
 - **Copy anything**, with formulas and tables as clean text, also on a phone
 - **Search**, dark mode, phone and PC. No login
@@ -81,4 +81,4 @@ Then open `source/site/index.html`. The build checks links, formulas, circuits a
 
 The solutions are model answers, not official ones. The lessons are based on the slides of our course teachers, and the questions come from [ourdiu.com](https://ourdiu.com/questions). Always check with your teacher when in doubt.
 
-Made by [Arghya Deb Sikder](https://github.com/arghyadebsikder) for the batch.
+Made by [Arghya Deb Sikder](https://github.com/arghyadebsikder) for CSE 69 Batch.
