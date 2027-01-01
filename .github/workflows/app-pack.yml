@@ -1,0 +1,29 @@
+name: Pack for the StudyShelf app
+
+# After each change to the site, puts a packed copy in the "app-pack" release,
+# which the StudyShelf app downloads (about 2 MB).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-pack
+  cancel-in-progress: true
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/pack.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app-pack >/dev/null 2>&1 || gh release create app-pack --title "App pack" \
+            --notes "The site, packed for the StudyShelf app. Updated automatically." --latest=false
+          gh release upload app-pack l2t3-pack.zip l2t3-pack.json --clobber
